@@ -1,18 +1,5 @@
 # CrossWatch – FAQ & Troubleshooting
 
-
-> ⚠️ **Alpha/Beta Warning**
-> CrossWatch is in **ALPHA/BETA**, meaning it can—and probably will—have bugs. Use it only if you’re aware of the risks.
-
-
-> **TL;DR**  
-> - Back up `/config` before doing anything risky.  
-> - Back up Jellyfin / Plex / Trakt / SIMKL cause things can go quickly when using the wrong settings
-> - Use the built-in Troubleshoot actions after every change in pairs or/and feature changes.
-> - Two-way sync can propagate mistakes instantly. Think twice, click once.
-
----
-
 ## Basics
 
 **What is CrossWatch?**  
