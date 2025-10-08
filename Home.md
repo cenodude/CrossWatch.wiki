@@ -1,16 +1,23 @@
-# CrossWatch – FAQ & Troubleshooting
+# CrossWatch
+Sync your watchlists, ratings, history, and playlists across Plex, Trakt, SIMKL, and Jellyfin. Ships with a clean FastAPI UI and a pair‑based orchestrator.
 
-## Basics
+## Highlights
+- **Pairs:** connect *source → target* (or **two‑way** when supported)
+- **Per‑feature control:** Watchlist • Ratings • History • Playlists (enable/add/remove)
+- **Safety rails:** dry‑run, verify‑after‑write, drop‑guard, tombstones, blackbox (anti‑flap)
+- **Scheduling:** hourly / every N hours / at a daily time (timezone aware)
+- **Scrobbler:** optional Plex watcher → Trakt sink
 
-**What is CrossWatch?**  
-A self-hosted sync engine that keeps your Plex / Jellyfin / Trakt / Simkl (and friends) watchlists & ratings aligned. Clean web UI, JSON state on disk, and a simple container.
+## Quick Links
+- [[Getting Started]]
+- [[Configuration]]
+- [[User Interface]]
+- [[Pairs & Features]]
+- [[Scheduling]]
+- [[Scrobbler]]
+- [[Troubleshooting]]
+- [[Contributing]]
+- [[FAQ]]
+- [[Appendix – Example Pair]]
 
-**What’s stable right now?**  
-- Watchlist sync (1-way or 2-way)  
-- Live scrobbling (Plex → Trakt)  
-- Ratings sync
-- Watch history
-- playlists: present but **intentionally disabled** until hardened
-
-**Where does CrossWatch store my stuff?**  
-Inside the container at `/config` (mounted from your host), e.g.:
+---
