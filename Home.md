@@ -100,7 +100,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - Above these ranges you may see slower planning, large state files, and long first-run times.
 - Heavy backfills (full history/ratings) can take hours. Prefer incremental windows when possible.
 
-> TL;DR: small/medium home setups = fine. Massive media hoards = use with caution.
+> Small/medium home setups = fine. Massive media hoards = use with caution.
 
 ---
 
@@ -115,6 +115,6 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 ---
 
 ### Next steps
-- Read the wiki: [[Getting Started]] · [[Pairs & Features]] · [[Configuration]]  
+- Read the wiki: [[Getting Started]]
 - File issues here: https://github.com/cenodude/CrossWatch/issues  
 - Back up before experiments. Don’t say I didn’t warn you. 😉
