@@ -1,5 +1,36 @@
 # Getting Started
 
+---
+
+## 🐳 Run as Container
+
+```bash
+docker run -d   --name crosswatch   -p 8787:8787   -v /path/to/config:/config   -e TZ=Europe/Amsterdam   ghcr.io/cenodude/crosswatch:latest
+```
+
+or
+
+```yaml
+# docker-compose.yml
+services:
+  crosswatch:
+    image: ghcr.io/cenodude/crosswatch:latest
+    container_name: crosswatch
+    ports:
+      - "8787:8787"          # host:container
+    environment:
+      - TZ=Europe/Amsterdam
+    volumes:
+      - /path/to/config:/config
+    restart: unless-stopped
+```
+> The container exposes the web UI at:  
+> 👉 http://localhost:8787
+
+By default `CONFIG_BASE` will be `/config` inside the container.  
+Your `config.json`, `state.json`, `statistics.json`, etc. will all be stored there.
+
+
 > Minimal steps to see the UI and run a test sync.
 
 1. **Launch** the FastAPI app (docker/venv). Open `http://localhost:8787/`.
