@@ -10,70 +10,108 @@ This modal defines what a **pair** does. Left = source, right = target. Enable o
 ## 2) Tabs
 Tabs appear only when **both** providers support the feature.
 
-### Globals (pair‑scoped guardrails - enabled for all Pairs!)
-- **Dry run** — plan only; no writes.
-- **Verify after write** — re‑check a small sample post‑write.
-- **Drop guard** — blocks runs when the source snapshot looks empty.
-- **Allow mass delete** — permit bulk removals (still governed by remove toggles).
-- **Tombstone TTL (days)** — keep delete markers to avoid ping‑pong.
-- **Include observed deletes** — treat passive/observed deletes as real.
-- **Blackbox** — stability shield:
-  - **Enabled / Pair scoped** — isolate per‑pair.
-  - **Promote after (days)** — how fast items enter blackbox after repeated issues.
-  - **Unresolved days** — grace before blackboxing.
-  - **Cooldown days** — decay before release.
+## Pair Config
 
-These map to `sync.*` in `config.json`.
+Options are grouped by the selected **feature**.
+
+### Globals
+Core safety and behavior toggles applied to the current pair.
+
+| Control | What it does | Notes |
+|---|---|---|
+| **Dry run** | Simulates the run — **no writes** happen. | Ideal for first-time testing. |
+| **Verify after write** | Re-checks a small sample after writes. | Adds a little runtime; improves confidence. |
+| **Drop guard** | Protects against empty source snapshots. | Prevents wiping the target if the source momentarily reports 0 items. |
+| **Allow mass delete** | Permits bulk removals when required. | Use with care. |
+| **Tombstone retention (days)** | How long to keep delete markers. | Avoids re-adding recently removed items. |
+| **Include observed deletes** | Treats provider-observed deletes as intentional. | Helps reflect removals done outside the app. |
+
+**Blackbox** (advanced staging)
+- **Enabled** — Turn the Blackbox staging area on.
+- **Pair-scoped** — Keep Blackbox state isolated per pair.
+- **Promote after (days)** — Move items out of Blackbox after N days.
+- **Unresolved days** — How long to keep items with missing IDs/details.
+- **Cooldown (days)** — Grace period after churn to prevent flip-flopping.
+
+> Blackbox is a **quarantine/staging area** for uncertain changes (e.g., unresolved IDs or rapid changes). It reduces flapping and gives providers time to converge before promoting changes.
+
+---
+
+### Watchlist
+Basic enablement and behavior for “plan-to-watch” items.
+
+| Control | What it does |
+|---|---|
+| **Enable** | Turns watchlist sync on/off for this pair. |
+| **Add** | Adds items missing on the target. |
+| **Remove** | Removes items not present on the source. |
+
+**Jellyfin specifics** (no native watchlist)
+- **Mode** – Choose **Favorites**, **Playlist**, or **Collections** as the watchlist mechanism.
+- **Name** – For playlist/collection mode, set the name (default “Watchlist”).
+
+> Tip: Prefer **Favorites** or **Collections** for simplicity and stability.
+
+---
+
+### Ratings
+Control rating synchronization and scope.
+
+| Control | What it does |
+|---|---|
+| **Enable** | Turns ratings sync on/off. |
+| **Add / Update** | Adds new ratings or updates existing ones on the target. |
+| **Remove (clear)** | Clears ratings on the target. |
+
+**Scope**
+- **All** – Movies, shows, and episodes.
+- Or pick specific types: **Movies**, **Shows**, **Episodes**.
+
+**History window**
+- **Mode** – **All** (everything) or **From a date**.
+- **From date** – Only sync ratings from this date onward (useful for backfills).
+
+**Heads-up for some providers**
+- On certain services, rating a **movie** can also mark it **completed** and surface it in “recently watched” or “my list”. Prefer narrow windows when backfilling large libraries.
+
+---
+
+### History
+Add-only synchronization of plays.
+
+| Control | What it does |
+|---|---|
+| **Enable** | Turns history sync on/off. |
+| **Add** | Adds missing plays to the target. |
+| **Remove** | Disabled to protect your watch history. |
+
+> Deletions are deliberately disabled to avoid accidental loss of history.
+
+---
+
+### Playlists (experimental)
+Sync of ordered lists.
+
+| Control | What it does |
+|---|---|
+| **Enable** | Turns playlists sync on/off. |
+| **Add** | Adds missing items to playlists. |
+| **Remove** | Removes items not present on the source. |
+
+> Marked **Experimental** — behavior may evolve over time.
+
+---
+
+### When a section is disabled
+All dependent controls are visually disabled to prevent accidental edits.
+
+## UI troubleshooting
+- **Turned Debug to Full but logs are quiet** → Some flags apply on the next run or after a service restart.
+- **Pair modal doesn’t save** → Check your connection to the service and try again.
+- **Errors after saving** → Review your server URL/user/library scope and try a small dry-run first.
 
 ### Providers (advanced tuning - enabled for all Pairs!)
 **Plex** — `rating_workers`, `history_workers`, `watchlist_allow_pms_fallback`, `discover query limit`, `write delay (ms)`, `GUID priority` (CSV).
-
 **Jellyfin** — TLS verify, `watchlist/history/ratings` limits + delays.
-
 **Trakt** — Watchlist: `use ETag`, `batch size`, `log rate limits`, `freeze details`, `shadow TTL (h)`; Ratings: `per page`, `max pages`, `chunk size`; History: `per page`, `max pages`, `unresolved freeze`.
-
 **SIMKL** — no extra knobs here.
-
-All edits persist to `config.json` on **Save**.
-
-### Watchlist
-- **Enable / Add / Remove**.
-
-- **Advanced (Jellyfin)** — `Mode: Favorites | Playlist | Collections`; `Name` when using Playlist. Jellyfin has no native watchlist; pick your poison.
-
-### Ratings
-- **Enable / Add (update) / Remove (clear)**.
-- **Scope** — `All` or any mix of `Movies`, `Shows`, `Episodes`.
-
-- **History window** — `Mode: All | From a date…` (+ `From date` when chosen).
-
-- **SIMKL note** — rating a movie on Simkl auto‑marks **Completed**; small windows recommended for backfills.
-
-### History
-- **Enable / Add** — write plays. **Remove** is disabled by design. Advanced: (coming later).
-
-### Playlists (experimental)
-- **Enable / Add / Remove**. Advanced: (coming later).
-
-## 3) Save & persistence
-**Save** writes:
-
-1) Provider tuning back to `config.json` (`plex.*`, `jellyfin.*`, `trakt.*`, and `sync.*` for Globals).
-
-2) The pair via REST (`/api/pairs` or `/api/pairs/:id`), with a legacy bridge fallback.
-
-## 4) Payload example
-```jsonc
-{
-  "source": "PLEX",
-  "target": "TRAKT",
-  "mode": "one-way",
-  "enabled": true,
-  "features": {
-    "watchlist": { "enable": true, "add": true, "remove": false },
-    "ratings":   { "enable": true, "add": true, "remove": false, "types": ["movies","shows","episodes"], "mode": "all", "from_date": "" },
-    "history":   { "enable": true, "add": true, "remove": false },
-    "playlists": { "enable": false, "add": true, "remove": false }
-  }
-}
-```
