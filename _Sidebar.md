@@ -4,6 +4,7 @@
 * [[Configuration]]
 * [[Orchestrator]]
 * [[Authentication Providers]]
+* [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
 * [[Scheduling]]
