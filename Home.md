@@ -62,12 +62,13 @@ This project is unstable and may break.<br>
 
 CrossWatch is intentionally lightweight: no database, JSON files only. That keeps it simple but caps scale.
 - **Not for very large libraries.** JSON state and provider rate limits become the bottleneck.
-- **Soft size guidance** (varies by hardware; SSD + 2 GB RAM recommended):
+- **Soft size guidance** (varies by hardware; SSD + 2 GB RAM recommended for):
   - **Watchlist:** stable up to ~2,500 items total across providers.
   - **History (plays):** stable up to ~10,000 play events total.
   - **Ratings:** stable up to ~10,000 ratings total.
 - Above these ranges you may see slower planning, large state files, and long first-run times.
 - Heavy backfills (full history/ratings) can take hours. Prefer incremental windows when possible.
+- **Ratings** can take a long time, we dont use any caching for ratings (by design)
 
 > Small/medium home setups = fine. Massive media hoards = use with caution.
 
@@ -82,6 +83,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - **Container can freeze** on heavy backfills or low-memory hosts. **Restart the container**.
 - **SIMKL & Jellyfin** are still maturing; edge cases are expected.
 - **Two-way modes** are provider-capability dependent; conflict policies are evolving.
+- **Statistics** will not always displays the correct number. Needs some improvements. 
 
 ---
 
