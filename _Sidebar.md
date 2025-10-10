@@ -3,6 +3,7 @@
 * [[Getting Started]]
 * [[Configuration]]
 * [[Orchestrator]]
+* [[Authentication Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
 * [[Scheduling]]
