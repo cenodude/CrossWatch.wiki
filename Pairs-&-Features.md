@@ -1,5 +1,3 @@
-# Pairs & Features
-
 This modal defines what a **pair** does. Left = source, right = target. Enable only what you need.
 
 ## 1) Header
