@@ -4,7 +4,7 @@
 - **Normalize** – Map to canonical IDs for cross-provider matches.
 - **Stabilize** – Use shadows/tombstones and caching to avoid flapping.
 
-## Contract (conceptual)
+## Contract
 - **Index** returns a normalized snapshot for a feature.
 - **Apply** performs writes and reports successes/failures.
 - Providers aim to be **idempotent** and resilient (retries/backoff).
