@@ -10,6 +10,7 @@
 * [[Pairs & Features]]
 * [[Scheduling]]
 * [[Scrobbler]]
+* [[Webhooks]]
 * [[Troubleshooting]]
 * [[Contributing]]
 * [[FAQ]]
