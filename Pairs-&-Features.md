@@ -1,11 +1,11 @@
 This modal defines what a **pair** does. Left = source, right = target. Enable only what you need.
 
-## 1) Header
+## Header
 - **Enabled** — master switch for this pair.
 - **Source / Target** — provider pickers.
 - **Mode** — `One‑way` or `Two‑way` (only if both sides expose `capabilities.bidirectional=true`).
 
-## 2) Tabs
+## Tabs
 Tabs appear only when **both** providers support the feature.
 
 ## Pair Config
