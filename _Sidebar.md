@@ -2,6 +2,7 @@
 * [[Home]]
 * [[Getting Started]]
 * [[Configuration]]
+* [[Orchestrator]]
 * [[User Interface]]
 * [[Pairs & Features]]
 * [[Scheduling]]
