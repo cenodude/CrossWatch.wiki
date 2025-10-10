@@ -10,6 +10,7 @@
 * [[Contributing]]
 * [[FAQ]]
 * [[Appendix – Example Pair]]
+* [[Blueprint]]
 
 ---
 [Repository](https://github.com/cenodude/CrossWatch)
