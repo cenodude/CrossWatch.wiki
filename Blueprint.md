@@ -5,7 +5,7 @@
 - **Runtime controls** – Debug level, write batching, and cache windows for faster runs and better diagnostics.
 - **Provider scoping** – Server URLs, users, and libraries for platforms like Plex and Jellyfin.
 
-## Runtime settings (plain English)
+## Runtime settings
 These affect how sync runs behave globally:
 - **Debug level** – Off, On, On + module details, or Full (includes network details). Use Full only for troubleshooting.
 - **Snapshot cache (TTL)** – Reuses “present” views for a short time to speed up repeated runs.
