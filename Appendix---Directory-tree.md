@@ -18,20 +18,20 @@ config.json
 | Path | What it is | Safe to delete? |
 |---|---|:---:|
 | `.cw_state/jellyfin.health.shadow.json` | Shadow snapshot/cache for JELLYFIN (speeds up comparisons). | yes |
-| `.cw_state/jellyfin_watchlist.flap.json` | Project-generated state or cache file. | maybe |
+| `.cw_state/jellyfin_watchlist.flap.json` | Project-generated state or cache file. | yes |
 | `.cw_state/simkl.activities.shadow.json` | Shadow snapshot/cache for SIMKL (speeds up comparisons). | yes |
 | `.cw_state/simkl.history.shadow.json` | Shadow snapshot/cache for SIMKL (speeds up comparisons). | yes |
 | `.cw_state/simkl.watchlist.shadow.json` | Shadow snapshot/cache for SIMKL (speeds up comparisons). | yes |
 | `.cw_state/simkl.watermarks.json` | Watermarks for incremental sync (per-bucket `from_date` cursors) for SIMKL. | yes |
-| `.cw_state/simkl_history.flap.json` | Project-generated state or cache file. | maybe |
-| `.cw_state/simkl_history.unresolved.pending.json` | Tombstones (do-not-readd markers). | maybe |
-| `.cw_state/simkl_watchlist.flap.json` | Project-generated state or cache file. | maybe |
-| `.cw_state/trakt_watchlist.flap.json` | Project-generated state or cache file. | maybe |
+| `.cw_state/simkl_history.flap.json` | Project-generated state or cache file. | yes |
+| `.cw_state/simkl_history.unresolved.pending.json` | Tombstones (do-not-readd markers). | yes |
+| `.cw_state/simkl_watchlist.flap.json` | Project-generated state or cache file. | yes |
+| `.cw_state/trakt_watchlist.flap.json` | Project-generated state or cache file. | yes |
 | `.cw_state/trakt_watchlist.shadow.json` | Shadow snapshot/cache for TRAKT (speeds up comparisons). | yes |
 | `last_sync.json` | Summary of the last synchronization (timings, counts, exit code). | yes |
 | `state.json` | Provider snapshot: movies/shows per provider (used to plan sync deltas). | yes |
-| `statistics.json` | Project-generated state or cache file. | maybe |
-| `tombstones.json` | Global tombstones (do-not-readd markers) to avoid re-add loops. | maybe |
+| `statistics.json` | Project-generated state or cache file. | yes |
+| `tombstones.json` | Global tombstones (do-not-readd markers) to avoid re-add loops. | yes |
 
 ### Notes
 - **Shadows** = snapshot/cache files that speed up planning.
