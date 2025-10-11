@@ -16,6 +16,7 @@
 * [[FAQ]]
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
+* [[Appendix - Directory tree]]
 
 ---
 [Repository](https://github.com/cenodude/CrossWatch)
