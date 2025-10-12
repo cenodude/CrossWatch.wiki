@@ -1,5 +1,5 @@
 # What it is, what you need, how to use it
-**TL;DR:** Analyzer scans your libraries (PLEX, JELLYFIN, TRAKT, SIMKL), finds **broken or missing matches/IDs**, and tells you **where** to fix them (usually **in Plex/Jellyfin**). No magic sync hacks—just clear pointers.
+Analyzer scans your libraries (PLEX, JELLYFIN, TRAKT, SIMKL), finds **broken or missing matches/IDs**, and tells you **where** to fix them (usually **in Plex/Jellyfin**). No magic sync hacks—just clear pointers.
 
 ---
 
