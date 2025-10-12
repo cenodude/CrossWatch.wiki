@@ -11,6 +11,7 @@
 * [[Scheduling]]
 * [[Scrobbler]]
 * [[Webhooks]]
+* [[Analyzer]]
 * [[Troubleshooting]]
 * [[Contributing]]
 * [[FAQ]]
