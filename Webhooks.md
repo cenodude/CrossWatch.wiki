@@ -1,6 +1,8 @@
 ## What they are
 Real-time notifications from other services (e.g., a play starts, an item is added). No need to poll; they POST a small JSON payload to your endpoint.
 
+**DO NOT USE WEBHOOK AT THE MOMENT, USE THE WATCHER. ITS BETTER AND WORKS.. WEBHOOK DOES NOT WORK**
+
 ## Supported providers
 Plex with Trakt. 
 
