@@ -1,83 +1,64 @@
-# Webhooks (Plex ➜ Trakt)
+# Webhooks (Plex & Jellyfin → Trakt)
 
-## What they are
-Real-time notifications from other services (e.g., *play*, *pause*, *stop*). No polling: providers POST a small payload to your endpoint and we act immediately.
-
----
-
-## Supported providers
-- **Plex ➜ Trakt** scrobbling via `POST /webhook/trakt`
-
-> Content-types accepted:  
-> `multipart/form-data` (Plex default), `application/x-www-form-urlencoded` (with a `payload` field), and raw `application/json`.
+Real‑time notifications from your media server to CrossWatch. No polling — your server POSTs a small payload and CrossWatch updates Trakt immediately.
 
 ---
 
-## Security & verification
-- **Signed requests (Plex)** – Set `plex.webhook_secret` in `config.json`. We verify `X-Plex-Signature = base64(HMAC-SHA1(secret, raw_body))`.
-- **HTTPS** – Expose the endpoint over HTTPS (proxy/ingress recommended).
-- **Filters** – Optional allow-list for usernames and a specific Plex Server UUID.
+## Quick checklist
+1) **Trakt is connected** (tokens present).  
+2) **CrossWatch running over HTTP(s)
+3) **Pick ONE path** per server:
+   - Plex users: use `/webhook/plextrakt` **or** the built‑in Watcher (if you don’t have Plex Pass, use the Watcher).
+   - Jellyfin users: use `/webhook/jellyfintrakt` (Webhook plugin).
 
 ---
 
-## Events we handle
-- `media.play` → Trakt **start**
-- `media.resume` → Trakt **start**
-- `media.pause` → Trakt **pause**
-- `media.stop` / `media.scrobble` → Trakt **stop** (with guardrails)
+## Configure Plex → /webhook/plextrakt
 
-**Typical payload fields**
-- `Account.title` (username), `Server.uuid`, `Metadata` (type/movie/episode, title, year, guids), progress (`viewOffset` / `duration`)
+- **Webhook URL:**  
+  `https://<your-crosswatch-host>/webhook/plextrakt`
+
+No extra headers needed — Plex sends `multipart/form-data` with a `payload` part automatically.
+
+---
+## Configure Jellyfin → /webhook/jellyfintrakt
+
+Requires the **Webhook** plugin.
+**Steps (Server Dashboard):**  
+1. **Dashboard → Plugins → Webhook → Add Generic Destination**  
+2. **Webhook URL:**  
+   `https://<your-crosswatch-host>/webhook/jellyfintrakt`  
+3. **Notification types (enable):**
+   - *Playback Start*
+   - *Playback Stop*
+   - *(Optional)* Playback Progress — only if you want mid‑play updates; not required for scrobbling.
+4. **Users:** select the Jellyfin user(s) to scrobble.
+5. **Send all properties (ignores template):** **ON** (recommended).
+6. **Request headers:** add one header  
+   - **Key:** `Content-Type`  
+   - **Value:** `application/json`
+7. **Save**.
+
+That’s it — Jellyfin will POST a JSON body per event.
 
 ---
 
-## Behavior & rules (parity with the watcher)
-- **Debounce** pauses: ignore micro-pauses shorter than `scrobble.webhook.pause_debounce_seconds` (default **5s**).
-- **Late start suppression**: drop `start` when progress ≥ `scrobble.webhook.suppress_start_at` (default **99%**).
-- **STOP demotion**:
-  - If progress `< scrobble.trakt.stop_pause_threshold` (default **80%**) → send **pause** instead of stop.
-  - Always **stop** when progress ≥ `scrobble.trakt.force_stop_at` (default **95%**).
-  - Large last-minute jumps may be demoted to **pause** to avoid false “watched”.
-- **Progress regress clamp**: tolerate small backwards jumps up to `scrobble.trakt.regress_tolerance_percent` (default **5%**).
-- **Dedup**: identical events within 1s are ignored.
-- **ID resolution**:
-  - Prefers **show-friendly IDs** for episodes (`tvdb → tmdb → imdb`), **movie-friendly** for films (`tmdb → imdb → tvdb`).
-  - If a Trakt 404 occurs, tries alternatives (episode IDs, show IDs + S/E, title/year) and finally an **episode GUID search**.
-
----
-
-## Endpoint
-```
-POST /webhook/trakt
-```
-
-**Success response:** HTTP 200 JSON with `{ ok: true, action: "/scrobble/..." }`  
-**Ignored:** HTTP 200 `{ ok: true, ignored: true }` (filtered user/server, unknown media type, dedup, etc.)
-
----
-
-## Observability
-
-**Console logs** show `SCROBBLE` lines.  
-From the API:
-```
-GET  /debug/watch/logs?tags=SCROBBLE&tail=200
-```
-Shows recent webhook/scrobble logs (same buffer the UI uses).
+## Behavior & rules
+- **Debounce pauses:** ignore micro‑pauses shorter than `scrobble.webhook.pause_debounce_seconds` (default **5s**).
+- **Late start suppression:** drop *start* when progress ≥ `scrobble.webhook.suppress_start_at` (default **99%**).
+- **STOP demotion:**  
+  - if progress `< scrobble.trakt.stop_pause_threshold` (default **80%**) → send **pause** instead of stop;  
+  - **always stop** when progress ≥ `scrobble.trakt.force_stop_at` (default **95%**);  
+  - large last‑minute jumps may still be demoted to pause.
+- **Regression clamp:** small backwards jumps up to `scrobble.trakt.regress_tolerance_percent` (default **5%**) are tolerated.
+- **Dedup:** identical events within **1s** are ignored.
+- **ID resolution:** smart fallbacks to avoid Trakt 404s (episode IDs → show IDs + S/E → title/year; final guid search).
 
 ---
 
 ## Troubleshooting
-
-- **401/403 (webhook)** – Missing/invalid `X-Plex-Signature` or wrong `plex.webhook_secret`.
-- **404 (Trakt)** – ID mismatch. We auto-retry with alternative IDs and title/year; if it persists, check that Plex GUIDs (tmdb/tvdb/imdb) are present on the item.
-- **200 + ignored** – Filtered by `username_whitelist` or `server_uuid`, duplicate event, unknown media type.
-- **No logs** – Ensure your route is mounted (`/docs`), `scrobble.enabled=true`, `mode="webhook"`, and use the API log endpoint above.
-- **429/5xx (Trakt)** – We back off and retry once automatically.
-
----
-
-## Notes
-- Endpoint only mutates Trakt; it doesn’t change Plex libraries.
-- Episode matching: we prefer show IDs + season/episode when episode-level IDs are missing.
-- All thresholds and filters are runtime-configurable via settings
+- **Plex 401/403**: wrong/missing signature. Set `plex.webhook_secret` in CrossWatch and keep it private; Plex will add `X-Plex-Signature` automatically.
+- **Trakt 404**: ID mismatch. Ensure your items have tmdb/tvdb/imdb IDs; we auto‑retry with fallbacks.
+- **200 + ignored**: filtered by username/server or disabled in config.
+- **No logs**: check that your route is reachable, `scrobble.enabled=true`, and use the API log tail above.
+- **429/5xx**: we back off and retry once automatically.
