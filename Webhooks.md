@@ -27,7 +27,7 @@ Requires the **Webhook** plugin.
 **Steps (Server Dashboard):**  
 1. **Dashboard → Plugins → Webhook → Add Generic Destination**  
 2. **Webhook URL:**  
-   `https://<your-crosswatch-host>/webhook/jellyfintrakt`  
+   `http://<your-crosswatch-host>/webhook/jellyfintrakt`  
 3. **Notification types (enable):**
    - *Playback Start*
    - *Playback Stop*
