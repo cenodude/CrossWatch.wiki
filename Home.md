@@ -80,9 +80,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - **Sync progress bar** can behave oddly due to real-time updates. Use **CTRL + F5** to hard refresh (Windows).
 - **Stale UI data**: sometimes sections don’t update instantly. **CTRL + F5** (Windows) helps.
 - **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://<IP>:32400` to avoid SSL issues. Still blank? Hard-refresh with **Ctrl+F5** (Windows).
-- **Container can freeze** on heavy backfills or low-memory hosts. **Restart the container**.
 - **SIMKL & Jellyfin** are still maturing; edge cases are expected.
-- **Two-way modes** are provider-capability dependent; conflict policies are evolving.
 - **Statistics** will not always displays the correct number. Needs some improvements. 
 
 ---
