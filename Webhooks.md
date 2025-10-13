@@ -62,3 +62,9 @@ That’s it — Jellyfin will POST a JSON body per event.
 - **200 + ignored**: filtered by username/server or disabled in config.
 - **No logs**: check that your route is reachable, `scrobble.enabled=true`, and use the API log tail above.
 - **429/5xx**: we back off and retry once automatically.
+
+---
+
+## Screenshots
+<img width="815" height="154" alt="image" src="https://github.com/user-attachments/assets/2107a998-7591-472d-b63c-9b89c6ebe710" />
+
