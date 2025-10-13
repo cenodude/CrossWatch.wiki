@@ -11,23 +11,24 @@
   - Maintenance (Debug, Clear State/Cache, Reset Statistics)
 - **About** — version and links.
 
+<img width="1127" height="358" alt="image" src="https://github.com/user-attachments/assets/942eaea9-28cc-41eb-96a2-38ecaed1b45a" />
+
+
 # Interface Settings
 ## What these settings control
 - **Pairs & modes** – Pick which providers sync, the direction (one-way or two-way), and which features are active.
 - **Runtime controls** – Debug level, write batching, and cache windows for faster runs and better diagnostics.
 - **Provider scoping** – Server URLs, users, and libraries for platforms like Plex and Jellyfin.
 
-## Runtime settings
-These affect how sync runs behave globally:
-- **Debug level** – Off, On, On + module details, or Full (includes network details). Use Full only for troubleshooting.
-- **Snapshot cache (TTL)** – Reuses “present” views for a short time to speed up repeated runs.
-- **Batching & pause** – Writes happen in batches with a small delay to avoid rate limits.
-
 ## Pairs & features
 - **Pair** – Source → Target (e.g., Plex → Jellyfin).
 - **Mode** – One-way (target follows source) or Two-way (conflicts resolved by policy).
 - **Features** – Enable per pair: Watchlist, History, Ratings, Playlists.
   - For each feature, choose whether **Add** and/or **Remove** is allowed.
+
+<img width="804" height="338" alt="image" src="https://github.com/user-attachments/assets/25502f9c-67e5-446d-8406-5b2743ecee77" />
+<img width="830" height="580" alt="image" src="https://github.com/user-attachments/assets/ac81493d-445f-45f2-aead-7234a217ecef" />
+
 
 ## Important knobs you’ll see
 - **Debug level** – How chatty logs are.
