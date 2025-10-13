@@ -1,35 +1,83 @@
-## What they are
-Real-time notifications from other services (e.g., a play starts, an item is added). No need to poll; they POST a small JSON payload to your endpoint.
+# Webhooks (Plex ➜ Trakt)
 
-**DO NOT USE WEBHOOK AT THE MOMENT, USE THE WATCHER. ITS BETTER AND WORKS.. WEBHOOK DOES NOT WORK**
+## What they are
+Real-time notifications from other services (e.g., *play*, *pause*, *stop*). No polling: providers POST a small payload to your endpoint and we act immediately.
+
+---
 
 ## Supported providers
-Plex with Trakt. 
+- **Plex ➜ Trakt** scrobbling via `POST /webhook/trakt`
+
+> Content-types accepted:  
+> `multipart/form-data` (Plex default), `application/x-www-form-urlencoded` (with a `payload` field), and raw `application/json`.
+
+---
 
 ## Security & verification
-- **Signed requests** – Many providers sign the payload. Configure a secret so we can verify it.
-- **Timestamps** – Old/replayed requests are rejected within a time window.
-- **HTTPS** – Always expose webhook endpoints over HTTPS.
+- **Signed requests (Plex)** – Set `plex.webhook_secret` in `config.json`. We verify `X-Plex-Signature = base64(HMAC-SHA1(secret, raw_body))`.
+- **HTTPS** – Expose the endpoint over HTTPS (proxy/ingress recommended).
+- **Filters** – Optional allow-list for usernames and a specific Plex Server UUID.
 
-## Events
-- `media.play`, `media.pause`, `media.resume`, `media.stop`
-- `item.added`, `item.removed`
-- Ratings or progress updates
+---
 
-**Typical fields**
-- Event/type, user/account, item metadata (title/year/IDs), progress (position/duration), timestamp.
+## Events we handle
+- `media.play` → Trakt **start**
+- `media.resume` → Trakt **start**
+- `media.pause` → Trakt **pause**
+- `media.stop` / `media.scrobble` → Trakt **stop** (with guardrails)
 
-## What webhooks do here
-- **Immediate updates** – Optionally reflect the change in local state.
-- **Targeted syncs** – Can nudge the Orchestrator to update only the affected item.
-- **De-duplication** – Ignore repeats with the same ID/timestamp.
+**Typical payload fields**
+- `Account.title` (username), `Server.uuid`, `Metadata` (type/movie/episode, title, year, guids), progress (`viewOffset` / `duration`)
 
-## Configuration
-- Enable webhooks in the settings
-- Optionally filter which events you accept 
+---
 
-## Webhook troubleshooting
-- **401/403** – Missing or wrong signature/secret.
-- **400** – Malformed payload; send valid JSON.
-- **Ignored** – Not in your allowed filters or a duplicate.
-- **No effect** – Unknown item; check external IDs in the payload.
+## Behavior & rules (parity with the watcher)
+- **Debounce** pauses: ignore micro-pauses shorter than `scrobble.webhook.pause_debounce_seconds` (default **5s**).
+- **Late start suppression**: drop `start` when progress ≥ `scrobble.webhook.suppress_start_at` (default **99%**).
+- **STOP demotion**:
+  - If progress `< scrobble.trakt.stop_pause_threshold` (default **80%**) → send **pause** instead of stop.
+  - Always **stop** when progress ≥ `scrobble.trakt.force_stop_at` (default **95%**).
+  - Large last-minute jumps may be demoted to **pause** to avoid false “watched”.
+- **Progress regress clamp**: tolerate small backwards jumps up to `scrobble.trakt.regress_tolerance_percent` (default **5%**).
+- **Dedup**: identical events within 1s are ignored.
+- **ID resolution**:
+  - Prefers **show-friendly IDs** for episodes (`tvdb → tmdb → imdb`), **movie-friendly** for films (`tmdb → imdb → tvdb`).
+  - If a Trakt 404 occurs, tries alternatives (episode IDs, show IDs + S/E, title/year) and finally an **episode GUID search**.
+
+---
+
+## Endpoint
+```
+POST /webhook/trakt
+```
+
+**Success response:** HTTP 200 JSON with `{ ok: true, action: "/scrobble/..." }`  
+**Ignored:** HTTP 200 `{ ok: true, ignored: true }` (filtered user/server, unknown media type, dedup, etc.)
+
+---
+
+## Observability
+
+**Console logs** show `SCROBBLE` lines.  
+From the API:
+```
+GET  /debug/watch/logs?tags=SCROBBLE&tail=200
+```
+Shows recent webhook/scrobble logs (same buffer the UI uses).
+
+---
+
+## Troubleshooting
+
+- **401/403 (webhook)** – Missing/invalid `X-Plex-Signature` or wrong `plex.webhook_secret`.
+- **404 (Trakt)** – ID mismatch. We auto-retry with alternative IDs and title/year; if it persists, check that Plex GUIDs (tmdb/tvdb/imdb) are present on the item.
+- **200 + ignored** – Filtered by `username_whitelist` or `server_uuid`, duplicate event, unknown media type.
+- **No logs** – Ensure your route is mounted (`/docs`), `scrobble.enabled=true`, `mode="webhook"`, and use the API log endpoint above.
+- **429/5xx (Trakt)** – We back off and retry once automatically.
+
+---
+
+## Notes
+- Endpoint only mutates Trakt; it doesn’t change Plex libraries.
+- Episode matching: we prefer show IDs + season/episode when episode-level IDs are missing.
+- All thresholds and filters are runtime-configurable via settings
