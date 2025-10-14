@@ -113,7 +113,7 @@ These help avoid infinite retries and provide a place to inspect items that coul
 - The adapter assumes **user‑scoped** operations. If syncing for multiple users, create separate configs/pairs (one `user_id` per pair).
 - Playlists as “watchlists” currently use a single, named playlist. Collections mode is supported but depends on consistent server permissions.
 
---
+---
 ## Safe usage pattern
 1. Configure Jellyfin under **Providers** and fill `server`, `access_token`, and `user_id`.
 2. Create a **pair** (e.g., Jellyfin → SIMKL) and **enable** one feature at a time.
