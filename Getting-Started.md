@@ -7,7 +7,6 @@ This project is unstable and may break.<br>
 <strong>Still maturing:</strong> <strong>SIMKL</strong> and <strong>Jellyfin</strong> remain in active testing.<br>
 <strong>Always back up your data before use.</strong>
 </div>
----
 
 ## 🐳 Run as Container
 
