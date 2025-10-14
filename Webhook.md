@@ -16,9 +16,29 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
 2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook** (toggle at the top).
 3. **Copy the endpoints** shown in the UI:
    - **Plex**: paste the Plex URL into *Plex Account → Webhooks* (Plex Pass required).
-   - **Jellyfin**: add a **Webhook/Notification** (Admin → Plugins/Notifications) with the Jellyfin URL.
+   - **Jellyfin**: read Configure Jellyfin below
 
 > **Jellyfin user filters:** do your **whitelisting in Jellyfin’s Webhook settings** (recommended). CrossWatch will also honor an optional username allow-list if you set it, but server-side filtering is cleaner. :contentReference[oaicite:5]{index=5}
+
+---
+## Configure Jellyfin → /webhook/jellyfintrakt
+Requires the **Webhook** plugin.
+**Steps (Server Dashboard):**  
+1. **Dashboard → Plugins → Webhook → Add Generic Destination**  
+2. **Webhook URL:**  
+   `http://<your-crosswatch-host>/webhook/jellyfintrakt`  
+3. **Notification types (enable):**
+   - *Playback Start*
+   - *Playback Stop*
+   - *(Optional)* Playback Progress — only if you want mid‑play updates; not required for scrobbling.
+4. **Users:** select the Jellyfin user(s) to scrobble.
+5. **Send all properties (ignores template):** **ON** (recommended).
+6. **Request headers:** add one header  
+   - **Key:** `Content-Type`  
+   - **Value:** `application/json`
+7. **Save**.
+
+That’s it — Jellyfin will POST a JSON body per event.
 
 ---
 ## UI fields
