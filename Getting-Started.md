@@ -30,6 +30,14 @@ services:
 By default `CONFIG_BASE` will be `/config` inside the container.  
 Your `config.json`, `state.json`, `statistics.json`, etc. will all be stored there.
 
+<div align="center">
+<strong>⚠️ EARLY DEVELOPMENT</strong><br>
+This project is unstable and may break.<br>
+<strong>What works (mostly):</strong> most <strong>Plex</strong> and <strong>Trakt</strong> features, including live scrobbling (Plex → Trakt).<br>
+<strong>Still maturing:</strong> <strong>SIMKL</strong> and <strong>Jellyfin</strong> remain in active testing.<br>
+<strong>Always back up your data before use.</strong>
+</div>
+
 
 > Minimal steps to see the UI and run a test sync.
 
