@@ -18,7 +18,6 @@
   * [[Watcher|Watcher]]
 * [[Analyzer]]
 * [[Troubleshooting]]
-* [[FAQ]]
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
 * [[Appendix - Directory tree]]
