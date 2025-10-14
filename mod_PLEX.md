@@ -98,6 +98,9 @@ This module provides fast, robust synchronization between a Plex Media Server an
 
 All of the above builds a minimal record from the history row, then progressively enriches IDs.
 
+<img width="416" height="547" alt="image" src="https://github.com/user-attachments/assets/239f83b8-d7d8-47ea-8f91-04cbd40ceba1" />
+
+
 **Risks / Caveats**
 - **False matches**: Discover search can return a close—but wrong—title, especially for regional remakes, specials, or alternate cuts. When that happens, the propagated external IDs may point to the wrong item.
 - **Episodes**: Even with show IDs enriched, season/episode inference from Discover can still be wrong for specials or mis-tagged content.
