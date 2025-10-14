@@ -74,40 +74,51 @@ This module provides fast, robust synchronization between a Plex Media Server an
 ### Watchlist
 
 **Discover-first**
-
 - Resolve by GUID/IDs (tmdb/imdb/tvdb) using Plex Discover; perform `add`/`remove` via Discover actions. No fuzzy title matching.
 
 **Optional PMS fallback**
-
 - If enabled, builds a GUID index from your PMS libraries and uses it when Discover fails.
 
 ---
-
 ## Experimental: Fallback GUID
 
-> Turn on with `plex.fallback_GUID`. Use only if you understand the trade-offs.
+### What it is 
+Sometimes Plex can’t fully identify something you watched or rated (for example, the item was removed from your PMS or a lookup returns **404**).  
+**Fallback GUID** tries a few extra ways to figure out what that item is so your sync can still work.
 
-**When does it run?**
-- **History**: After parallel fetches, any ratingKey that could not be hydrated from PMS (e.g., 404) triggers the fallback path. The module attempts to reconstruct a *minimal* item from the **raw history row** and **enrich** it with external IDs. You’ll see logs like `event=fallback_guid action=try|ok|miss`.
-- **Ratings**: If a rated item lacks external IDs, the module attempts to **enrich** the normalized row’s IDs before emitting it. Logs include `feature=ratings event=fallback_guid action=enrich_try|enrich_ok|enrich_miss`.
-
-**What extra steps are tried?**
-1. Hydrate by `ratingKey` via the Plex Metadata service to extract external IDs (separate from PMS). A `404` is a miss on that path.
-2. For episodes, also hydrate the **show** external IDs using the `grandparentRatingKey`.
-3. Optionally (when allowed by the caller), search **Plex Discover** by title/year to fill in missing external IDs and episode structure (season/episode/series title).
-
-All of the above builds a minimal record from the history row, then progressively enriches IDs.
-
+> Enable with `plex.fallback_GUID = true`.  
+> **Only use this if you accept the trade-offs below.**
 <img width="416" height="547" alt="image" src="https://github.com/user-attachments/assets/239f83b8-d7d8-47ea-8f91-04cbd40ceba1" />
 
+### When it kicks in
+- **History:** If a history row’s `ratingKey` can’t be hydrated from PMS, we rebuild a **minimal** item from the raw history row and try to **enrich** it with external IDs (IMDb/TMDb/TVDb).
+- **Ratings:** If a rated item has **no external IDs**, we try to **enrich** its IDs before using it in sync.
 
-**Risks / Caveats**
-- **False matches**: Discover search can return a close—but wrong—title, especially for regional remakes, specials, or alternate cuts. When that happens, the propagated external IDs may point to the wrong item.
-- **Episodes**: Even with show IDs enriched, season/episode inference from Discover can still be wrong for specials or mis-tagged content.
-- **Propagation**: Fallback affects *snapshot indices* used to sync to other providers. If a fallback match is wrong, downstream adds/scrobbles may target the wrong title.
-- **Network load**: Extra calls to Plex Metadata and Discover when PMS hydration fails.
+> You’ll see logs like:
+> - `feature=history event=fallback_guid action=try|ok|miss`
+> - `feature=ratings event=fallback_guid action=enrich_try|enrich_ok|enrich_miss`
 
-If you require **strict PMS-backed IDs only**, keep `fallback_GUID` **off**.
+### What it tries (in this order)
+1. **Plex Metadata by ratingKey** – ask the Plex *Metadata* service (not PMS) for external IDs. A `404` here is a miss.
+2. **Episodes: also the show** – if it’s an episode, we also hydrate the **show** external IDs via `grandparentRatingKey`.
+3. **Plex Discover title search** – **enabled by default** when `fallback_GUID` is on.  
+   If IDs are still missing, search Plex **Discover** by *title + year* to fill gaps.  
+   For episodes, this may also fill **season/episode** numbers and series title.
+
+All of this builds a minimal record from the history row and then **progressively enriches** it, so your downstream sync has usable IDs.
+
+### Why you might use it
+- Keeps sync working when items were deleted from your Plex library or have broken/missing GUIDs.
+
+### Risks & caveats
+- **Wrong matches:** Discover can choose the wrong title (remakes, specials, alternate cuts). If that happens, the **external IDs can be wrong**.
+- **Episodes:** Even with show IDs, **season/episode** from Discover can be wrong on specials or mis-tagged content.
+- **Propagation:** These IDs flow into your snapshot and then to other providers. A wrong match can cause **wrong titles** to be added/scrobbled.
+- **Extra traffic:** Adds calls to Plex Metadata and Discover when PMS hydration fails.
+
+### Recommendation
+If you need **strict PMS-backed IDs only**, **leave `plex.fallback_GUID` off**.  
+If you’re missing history/ratings because items no longer exist on your PMS, turning it **on** can help—just review results and logs.
 
 ---
 ## Performance
