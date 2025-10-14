@@ -16,7 +16,6 @@
 * [[Scrobbler]]
   * [[Webhook|Webhook]]
   * [[Watcher|Watcher]]
-* [[Webhooks]]
 * [[Analyzer]]
 * [[Troubleshooting]]
 * [[Contributing]]
