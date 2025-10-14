@@ -8,7 +8,7 @@ Live progress tracking. While you watch, the app can report:
 This keeps your “Up Next” and history correct across services and devices.
 
 ## How it works
-1. Detect playback from the source (Plex).
+1. Detect playback from the source (Plex/Jellyfin).
 2. Map the item to canonical IDs.
 3. Send periodic progress (“heartbeats”).
 4. Mark as completed once thresholds are met.
@@ -18,10 +18,6 @@ This keeps your “Up Next” and history correct across services and devices.
 - **Thresholds** – Minimum time and/or percent (e.g., ~80%).
 - **Credits handling** – Optional grace so skipping credits still counts.
 - **Minimum duration** – Ignore very short clips unless enabled.
-
-**Provider notes**
-- Sources sink (Plex): read play/pause/position; coalesce rapid scrubbing; buffer if targets are down.
-- Destinations dump (TRAKT): accept progress and completion updates; optional “check-in” that auto-completes after a timeout.
 
 **Scrobble settings**
 - Completion thresholds; heartbeat interval; offline queue & flush; per-provider on/off.
