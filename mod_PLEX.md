@@ -14,7 +14,7 @@ This module provides fast, robust synchronization between a Plex Media Server an
    - Uses a single instrumented HTTP session and optional PMS connection (base URL + token). Also scopes the active Plex user/profile (Plex Home aware).
 
 2. **Build indices (present state)**
-   - **Watchlist**: pulled from Plex Discover; writes also go through Discover, with an optional PMS fallback path. “GUID-first, ID-true matching (tmdb/imdb/tvdb), no fuzzy titles.”
+   - **Watchlist**: pulled from Plex Discover; writes also go through Discover, with an optional PMS fallback path. “GUID-first, ID-true matching (tmdb/imdb/tvdb).”
    - **History**: gathered from PMS `/history`, filtered to a user (by `accountID` or username), and normalized.
    - **Ratings**: iterates libraries (movies, shows, seasons, episodes), fetches only items with `userRating`, and normalizes.
 
@@ -42,37 +42,30 @@ This module provides fast, robust synchronization between a Plex Media Server an
 - **Experimental: `plex.fallback_GUID`** – Enables GUID fallback when PMS hydration fails or when external IDs are missing. See **Fallback GUID** below.
 
 ---
-
 ## Feature details
 
 ### History
 
 **Indexing**
-
 - Fetch rows from PMS history, filter to chosen user (`accountID` if available; else username match), de-dup, and sort by time.
 - Parallel-fetch metadata for missing keys; normalize to a minimal form including `type`, `title/series_title`, `year`, external IDs, library id, and (for episodes) `season/episode` + `show_ids`.
 - Optional filters drop items with local GUIDs or lacking external IDs, per config.
 
 **Writes**
-
 - **Add** = scrobble at a specific timestamp (requires `watched_at`).
 - **Remove** = unscrobble.
 
 ### Ratings
-
 **Indexing**
-
 - Walk movie/show libraries; include shows, seasons, and episodes.
 - For each item, fetch via ratingKey and keep only those with `userRating`, carrying `rated_at`.
 - When external IDs are missing and GUID fallback is enabled, the module tries to *enrich* IDs (see **Fallback GUID**).
 
 **Writes**
-
 - **Add** = `/:/rate?rating=1..10`.
 - **Remove** = rating `0` (clear).
 
 ### Watchlist
-
 **Discover-first**
 - Resolve by GUID/IDs (tmdb/imdb/tvdb) using Plex Discover; perform `add`/`remove` via Discover actions. No fuzzy title matching.
 
@@ -86,39 +79,34 @@ This module provides fast, robust synchronization between a Plex Media Server an
 Sometimes Plex can’t fully identify something you watched or rated (for example, the item was removed from your PMS or a lookup returns **404**).  
 **Fallback GUID** tries a few extra ways to figure out what that item is so your sync can still work.
 
-> Enable with `plex.fallback_GUID = true`.  
+> Enable with `plex.fallback_GUID = true`. or enable in UI (Edit Pairs --> Providers)
 > **Only use this if you accept the trade-offs below.**
-<img width="416" height="547" alt="image" src="https://github.com/user-attachments/assets/239f83b8-d7d8-47ea-8f91-04cbd40ceba1" />
 
 ### When it kicks in
 - **History:** If a history row’s `ratingKey` can’t be hydrated from PMS, we rebuild a **minimal** item from the raw history row and try to **enrich** it with external IDs (IMDb/TMDb/TVDb).
 - **Ratings:** If a rated item has **no external IDs**, we try to **enrich** its IDs before using it in sync.
 
-> You’ll see logs like:
-> - `feature=history event=fallback_guid action=try|ok|miss`
-> - `feature=ratings event=fallback_guid action=enrich_try|enrich_ok|enrich_miss`
-
 ### What it tries (in this order)
 1. **Plex Metadata by ratingKey** – ask the Plex *Metadata* service (not PMS) for external IDs. A `404` here is a miss.
 2. **Episodes: also the show** – if it’s an episode, we also hydrate the **show** external IDs via `grandparentRatingKey`.
-3. **Plex Discover title search** – **enabled by default** when `fallback_GUID` is on.  
-   If IDs are still missing, search Plex **Discover** by *title + year* to fill gaps.  
-   For episodes, this may also fill **season/episode** numbers and series title.
+3. **Plex Discover title search** – If IDs are still missing *and* discovery is allowed, search Plex **Discover** by *title + year* to fill gaps. For episodes, this may also fill **season/episode** numbers and series title.
 
 All of this builds a minimal record from the history row and then **progressively enriches** it, so your downstream sync has usable IDs.
 
-### Why you might use it
-- Keeps sync working when items were deleted from your Plex library or have broken/missing GUIDs.
+### Memo / Neg-Cache: `plex_fallback_memo.json`
+To avoid repeating expensive fallback work and noisy logs, the module keeps a small memo/neg-cache on disk when GUID fallback is used.
 
-### Risks & caveats
-- **Wrong matches:** Discover can choose the wrong title (remakes, specials, alternate cuts). If that happens, the **external IDs can be wrong**.
-- **Episodes:** Even with show IDs, **season/episode** from Discover can be wrong on specials or mis-tagged content.
-- **Propagation:** These IDs flow into your snapshot and then to other providers. A wrong match can cause **wrong titles** to be added/scrobbled.
-- **Extra traffic:** Adds calls to Plex Metadata and Discover when PMS hydration fails.
+- **Path:** `/config/.cw_state/plex_fallback_memo.json`
+- **Keys:** Deterministic string derived from the history row: `type|guid|parentGuid|grandparentGuid` (lowercased; empty components allowed).
+- **Values:**
+  - A **minimal normalized item** (dict) when enrichment succeeded (contains `type`, `title/series_title`, `year`, `ids`, and for episodes `show_ids`, `season`, `episode` when known).
+  - The sentinel string `__NOHIT__` when enrichment failed (prevents repeated tries on the same orphan).
+- **Read path:** On each fallback attempt, the key is checked first. If it maps to `__NOHIT__`, the attempt is skipped; if it maps to a dict, that cached result is used.
+- **Write path:** After an attempt, the result (success or no-hit) is saved under the key.
+- **Resetting:** Delete the file or remove specific keys to force the module to try again on those items.
+- **Safety:** The memo only affects fallback discovery/hydration paths; normal PMS-resolved items are unaffected.
 
-### Recommendation
-If you need **strict PMS-backed IDs only**, **leave `plex.fallback_GUID` off**.  
-If you’re missing history/ratings because items no longer exist on your PMS, turning it **on** can help—just review results and logs.
+> Tip: If you want **strict PMS-backed IDs** and zero fallback, leave `plex.fallback_GUID` off. If you enable it, the memo keeps future syncs fast and quiet by remembering both successes and known misses.
 
 ---
 ## Performance
@@ -143,5 +131,6 @@ Each entry records the minimal item, first/last attempt times, reason(s), and at
 ---
 ## Troubleshooting
 - Seeing `hydrate … -> 404` in logs means the Metadata service didn’t return GUIDs for that ratingKey; if `fallback_GUID` is on, a follow-up `fallback_guid try/ok/miss` will indicate whether we could enrich from history + Discover.
+- If sync keeps trying the same item with fallback, check **`/config/.cw_state/plex_fallback_memo.json`**. If it shows `__NOHIT__`, the item will be skipped next time. Delete the key/file to force a retry.
 - No history results? Verify `account_id` or `username` scoping and library filters.
 - Watchlist writes failing via Discover? Consider enabling PMS fallback, or increase Discover query limit modestly.
