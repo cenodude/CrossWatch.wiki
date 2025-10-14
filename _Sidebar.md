@@ -14,7 +14,7 @@
 * [[Pairs & Features]]
 * [[Scheduling]]
 * [[Scrobbler]]
-  * [Webhook|Webhook]
+  * [[Webhook|Webhook]]
   * [[Watcher|Watcher]]
 * [[Webhooks]]
 * [[Analyzer]]
