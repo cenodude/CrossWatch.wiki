@@ -8,6 +8,7 @@
   * [[mod_PLEX|mod_PLEX]]
   * [[mod_JELLYFIN|mod_JELLYFIN]]
   * [[mod_TRAKT|mod_TRAKT]]
+  * [[mod_SIMKL|mod_SIMKL]]
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
