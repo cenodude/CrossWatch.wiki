@@ -6,6 +6,7 @@
 * [[Authentication Providers]]
 * [[Synchronization Providers]]
   * [[mod_PLEX|mod_PLEX]]
+  * [[mod_JELLYFIN|mod_JELLYFIN]]
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
