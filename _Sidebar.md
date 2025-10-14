@@ -5,6 +5,8 @@
 * [[Orchestrator]]
 * [[Authentication Providers]]
 * [[Synchronization Providers]]
+  * [[PLEX|PLEX]]
+  * [[SIMKL|SIMKL]]
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
@@ -18,6 +20,7 @@
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
 * [[Appendix - Directory tree]]
+
 
 ---
 [Repository](https://github.com/cenodude/CrossWatch)
