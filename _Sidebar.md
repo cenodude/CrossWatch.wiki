@@ -7,6 +7,7 @@
 * [[Synchronization Providers]]
   * [[mod_PLEX|mod_PLEX]]
   * [[mod_JELLYFIN|mod_JELLYFIN]]
+  * [[mod_EMBY|mod_EMBY]]
   * [[mod_TRAKT|mod_TRAKT]]
   * [[mod_SIMKL|mod_SIMKL]]
 * [[Metadata Providers]]
