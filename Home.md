@@ -1,7 +1,5 @@
 ---
-**CrossWatch** is a lightweight synchronization engine that keeps your Plex, Jellyfin, Simkl, and Trakt in sync. It runs locally with a clean web UI to link accounts, configure sync pairs, run them manually or on schedule, and track stats/history. CrossWatch aims to become a one-for-all synchronization system for locally hosted environments. Its modular architecture allows new providers to be added easily. This approach keeps the system maintainable, testable, and easy to extend as new platforms emerge.
-
-
+**CrossWatch** is a lightweight synchronization engine that keeps your Plex, Jellyfin, **Emby**, Simkl, and Trakt in sync. It runs locally with a clean web UI to link accounts, configure sync pairs, run them manually or on schedule, and track stats/history. CrossWatch aims to become a one-for-all synchronization system for locally hosted environments. Its modular architecture allows new providers to be added easily. This approach keeps the system maintainable, testable, and easy to extend as new platforms emerge.
 ---
 
 <h2 align="center">🚀 Features</h2>
@@ -12,7 +10,7 @@
       <td valign="top">
         <ul style="margin:0;padding-left:1.1em">
           <li>Sync watchlists (one-/two-way)</li>
-          <li>Live scrobbling (Plex → Trakt)</li>
+          <li>Live scrobbling (Plex/Jellyfin/Emby → Trakt)</li>
           <li>Sync ratings (one-/two-way)</li>
           <li>Sync watch history (one-/two-way)</li>
           <li>Sync playlists (one-/two-way — disabled)</li>
@@ -31,6 +29,7 @@
           <li><strong>Media servers:</strong>
             <img alt="Plex" src="https://img.shields.io/badge/Plex-FFA620?logo=plex&logoColor=black&labelColor=1f2328" />
             &nbsp;<img alt="Jellyfin" src="https://img.shields.io/badge/Jellyfin-946AD9?logo=jellyfin&logoColor=white&labelColor=1f2328" />
+            &nbsp;<img alt="Emby" src="https://img.shields.io/badge/Emby-52B54B?logo=emby&logoColor=white&labelColor=1f2328" />
           </li>
         </ul>
       </td>
@@ -42,11 +41,11 @@
 ## 🧩 Architecture
 
 - **FastAPI** backend (`crosswatch.py`) at port `8787`
-- **FastAPI** frondent (`FastAPI.py`)
+- **FastAPI** frontend (`FastAPI.py`)
 - **Vanilla JS/CSS** UI served from `/assets/`
 - Pluggable **providers**:  
-  - `auth` (Plex, Jellyfin, SIMKL, TRAKT)
-  - `sync` (PLEX ⇄ Jellyfin ⇄ SIMKL ⇄ TRAKT)
+  - `auth` (Plex, Jellyfin, **Emby**, SIMKL, TRAKT)
+  - `sync` (PLEX ⇄ Jellyfin ⇄ **Emby** ⇄ SIMKL ⇄ TRAKT)
   - `metadata` (TMDb enrichment)
 - All state/config stored as JSON in `CONFIG_BASE`
 
@@ -61,7 +60,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
   - **Ratings:** stable up to ~10,000 ratings total.
 - Above these ranges you may see slower planning, large state files, and long first-run times.
 - Heavy backfills (full history/ratings) can take hours. Prefer incremental windows when possible.
-- **Ratings** can take a long time, we dont use any caching for ratings (by design)
+- **Ratings** can take a long time; we don’t cache ratings (by design).
 
 > Small/medium home setups = fine. Massive media hoards = use with caution.
 
@@ -69,12 +68,13 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 
 ## 🐛 Known Issues
 
-- **Heads-up (CrossWatch):** Some sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** is your friend for a clean reload (Windows).
-- **Sync progress bar** can behave oddly due to real-time updates. Use **CTRL + F5** to hard refresh (Windows).
-- **Stale UI data**: sometimes sections don’t update instantly. **CTRL + F5** (Windows) helps.
-- **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://<IP>:32400` to avoid SSL issues. Still blank? Hard-refresh with **Ctrl+F5** (Windows).
-- **SIMKL & Jellyfin** are still maturing; edge cases are expected.
-- **Statistics** will not always displays the correct number. Needs some improvements. 
+- Some UI sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** (Windows) for a clean reload.
+- Sync progress bar can behave oddly due to real-time updates. **Ctrl+F5** helps.
+- Stale UI data after long runs: **Ctrl+F5** again.
+- **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://<IP>:32400` to avoid SSL issues. Still blank? Hard-refresh.
+- **Emby webhooks** require **Emby Premiere**. If you don’t have it, use the **Watcher** instead.
+- **SIMKL & Jellyfin/Emby** integrations are still maturing; edge cases are expected.
+- **Statistics** may not always display the exact numbers yet.
 
 ---
 
