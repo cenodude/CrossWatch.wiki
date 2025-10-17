@@ -76,12 +76,12 @@ That’s it — Jellyfin will POST a JSON body per event.
 ---
 ## Troubleshooting
 - **Nothing happens:** Check that **Scrobble → mode = Webhook** and **Enabled** is on. Verify Trakt client ID/token are set. :contentReference[oaicite:14]{index=14}
-- **Plex firing from the wrong server:** Set **Server UUID** (or hit **Fetch**) in the Plex Filters box. :contentReference[oaicite:15]{index=15}
+- **Plex firing from the wrong server:** Set **Server UUID** (or hit **Fetch**) in the Plex Filters box.
 - **Wrong item on Trakt:** Ensure your server sends proper external IDs. Plex will fall back to search; Jellyfin should include `ProviderIds`. :contentReference[oaicite:16]{index=16} :contentReference[oaicite:17]{index=17}
-- **Signature error (Plex):** Either remove the secret in CrossWatch or make sure it matches what Plex signs with. :contentReference[oaicite:18]{index=18}
+- **Signature error (Plex):** Either remove the secret in CrossWatch or make sure it matches what Plex signs with.
 
 ---
 ## Notes
 - **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead. 
 - **Emby Premiere** is required for Emby Webhooks. No Premiere? Use the **Watcher** instead. 
-- Jellyfin and Emby user filtering is best configured **in Webhook/Notification** settings (source of truth). :contentReference[oaicite:19]{index=19}
+- Jellyfin and Emby user filtering is best configured **in Webhook/Notification** settings (source of truth).
