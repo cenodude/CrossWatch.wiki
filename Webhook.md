@@ -1,45 +1,61 @@
 # Webhook Scrobbling (Plex, Emby, Jellyfin)
 
-Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)** and **Jellyfin**. Smart rules smooth noisy events so Trakt stays clean.
+Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. Smart rules smooth noisy events so Trakt stays clean.
 
 ---
 ## What it does
-- Listens on two URLs:  
+- Listens on three URLs:  
   - **Plex →** `http://YOUR_HOST:8787/webhook/plextrakt`  
-  - **Jellyfin →** `http://YOUR_HOST:8787/webhook/jellyfintrakt`
-  - **Emby→** `http://YOUR_HOST:8787/webhook/embytrakt`
-- Maps server events to Trakt: **play/resume → start**, **pause → pause**, **stop → stop**. :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}
-- Stabilizes progress: debounces quick pauses, clamps regress jumps, and demotes sketchy **STOP** events to **PAUSE** until you’re really done. Defaults: pause debounce **5s**, suppress **start ≥99%**, demote **STOP <80%**, hard **STOP @95%+**, regress tolerance **5%**. :contentReference[oaicite:2]{index=2} :contentReference[oaicite:3]{index=3}
+  - **Jellyfin →** `http://YOUR_HOST:8787/webhook/jellyfintrakt`  
+  - **Emby →** `http://YOUR_HOST:8787/webhook/embytrakt`
+- Maps server events to Trakt: **play/resume → start**, **pause → pause**, **stop → stop**.
+- Stabilizes progress: debounces quick pauses, clamps small regress jumps, and demotes sketchy **STOP** events to **PAUSE** until you’re really done.  
+  Defaults — pause debounce **5s**, suppress **start ≥99%**, demote **STOP <80%**, hard **STOP @95%+**, regress tolerance **5%**.
 
 ---
 ## Quick start
-1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh. :contentReference[oaicite:4]{index=4}
-2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook** (toggle at the top).
-3. **Copy the endpoints** shown in the UI:
-   - **Plex**: paste the Plex URL into *Plex Account → Webhooks* (Plex Pass required).
-   - **Jellyfin and Emby*: read Configure Jellyfin/Emby below
+1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh.
+2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook**.
+3. **Copy the endpoints** shown in the UI and paste them into your server:
+   - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
+   - **Jellyfin**: see **Configure Jellyfin** below.
+   - **Emby**: see **Configure Emby** below.
 
-> **Jellyfin and Emby user filters:** do your **whitelisting in Jellyfin’s or Emby Webhook settings** (recommended). CrossWatch will also honor an optional username allow-list if you set it, but server-side filtering is cleaner. :contentReference[oaicite:5]{index=5}
+> **User filters (Jellyfin/Emby):** Prefer whitelisting users in the server’s Webhook/Notification settings. CrossWatch also supports an optional username allow‑list, but source‑side filtering is cleaner.
 
 ---
-## Configure Jellyfin → /webhook/jellyfintrakt
+## Configure Jellyfin → `/webhook/jellyfintrakt`
 Requires the **Webhook** plugin.
 **Steps (Server Dashboard):**  
 1. **Dashboard → Plugins → Webhook → Add Generic Destination**  
-2. **Webhook URL:**  
-   `http://<your-crosswatch-host>/webhook/jellyfintrakt`  
+2. **Webhook URL:** `http://<your-crosswatch-host>/webhook/jellyfintrakt`  
 3. **Notification types (enable):**
-   - *Playback Start*
-   - *Playback Stop*
-   - *(Optional)* Playback Progress — only if you want mid‑play updates; not required for scrobbling.
+   - Playback Start
+   - Playback Stop
+   - *(Optional)* Playback Progress — only if you want mid‑play updates.
 4. **Users:** select the Jellyfin user(s) to scrobble.
 5. **Send all properties (ignores template):** **ON** (recommended).
-6. **Request headers:** add one header  
-   - **Key:** `Content-Type`  
-   - **Value:** `application/json`
+6. **Request headers:** add one header — **Content-Type: application/json**
 7. **Save**.
 
-That’s it — Jellyfin will POST a JSON body per event.
+Jellyfin will POST a JSON body per event.
+
+---
+## Configure Emby → `/webhook/embytrakt`
+Requires the **Webhook** plugin and **Emby Premiere**.
+**Steps (Server Dashboard):**  
+1. **Dashboard → Plugins → Catalog → Webhook** (install/enable if needed)  
+2. **Dashboard → Plugins → Webhook → Add Destination**  
+3. **Webhook URL:** `http://<your-crosswatch-host>/webhook/embytrakt`  
+4. **Events (enable):**
+   - Playback Start
+   - Playback Stop
+   - *(Optional)* Playback Progress — mid‑play updates; not required.
+5. **Users:** select the Emby user(s) to scrobble.
+6. **Headers:** **Content-Type: application/json**
+7. **Save**.
+
+Emby will POST a JSON body per event.
 
 ---
 ## UI fields
@@ -49,39 +65,40 @@ That’s it — Jellyfin will POST a JSON body per event.
 
 ### Filters (Plex only)
 - **Username whitelist** – only scrobble events from listed Plex usernames.  
-- **Server UUID** – restrict to one Plex server. **Fetch** can auto-fill it from incoming events. :contentReference[oaicite:6]{index=6}
+- **Server UUID** – restrict to one Plex server. **Fetch** can auto-fill it from incoming events.
 
 ### Advanced
 - **Pause debounce (s)** – ignore back-to-back pauses (default **5**).  
 - **Suppress start @ (%)** – skip “start” when progress is already near the end (default **99**).  
 - **Regress tol (%)** – ignore small position jumps backward (default **5**).  
 - **Stop pause ≥ (%)** – treat STOP as PAUSE below this progress (default **80**).  
-- **Force stop @ (%)** – always STOP at/after this progress (default **95**). :contentReference[oaicite:7]{index=7} :contentReference[oaicite:8]{index=8}
+- **Force stop @ (%)** – always STOP at/after this progress (default **95**).
 
 ### Optional: Plex signature check
-- If you configure a **webhook secret**, CrossWatch will verify Plex’s `X-Plex-Signature`. Leave blank to accept unsigned payloads. :contentReference[oaicite:9]{index=9}
+- If you configure a **webhook secret**, CrossWatch verifies Plex’s `X-Plex-Signature`. Leave blank to accept unsigned payloads.
 
 ---
 ## ID handling (why Trakt finds the right item)
-- **Plex:** reads GUIDs from the payload (IMDb/TMDb/TVDb). If missing, it tries a **Trakt title+year search**, and for episodes can resolve using the **show’s IDs**; there’s a last-chance **episode search by show ID**. :contentReference[oaicite:10]{index=10}
-- **Jellyfin:** uses `ProviderIds` (and even flat `Provider_tmdb/imdb/tvdb` if that’s what your server sends). Episodes include season/episode numbers; it will build show-scoped bodies when needed. :contentReference[oaicite:11]{index=11}
+- **Plex:** reads GUIDs in payload (IMDb/TMDb/TVDb). If missing, falls back to **Trakt title+year** search; episodes can resolve via **show IDs** and episode numbers.
+- **Jellyfin:** uses `ProviderIds` (and common flattened keys like `Provider_tmdb/imdb/tvdb` if present). Episodes carry season/episode; show‑scoped resolution is supported.
+- **Emby:** same approach as Jellyfin — reads `ProviderIds` and episode context when available; falls back to title+year when IDs are missing.
 
 ---
 ## Expected behavior
 - **Near the end?** A “start” at 99% is ignored.  
-- **Tiny backtracks?** Progress regression is clamped to avoid flip-flopping.  
+- **Tiny backtracks?** Regressions are clamped to avoid flip‑flopping.  
 - **Trigger-happy remotes?** Rapid pause/unpause is debounced.  
-- **Weird STOPs?** Below 80% (or <95%) many STOPs are treated as PAUSE to avoid accidental completions. :contentReference[oaicite:12]{index=12} :contentReference[oaicite:13]{index=13}
+- **Weird STOPs?** Below 80% (or until 95%), many STOPs are treated as PAUSE to avoid accidental completions.
 
 ---
 ## Troubleshooting
-- **Nothing happens:** Check that **Scrobble → mode = Webhook** and **Enabled** is on. Verify Trakt client ID/token are set. :contentReference[oaicite:14]{index=14}
+- **Nothing happens:** Ensure **Scrobble → mode = Webhook** is enabled and Trakt auth is valid.
 - **Plex firing from the wrong server:** Set **Server UUID** (or hit **Fetch**) in the Plex Filters box.
-- **Wrong item on Trakt:** Ensure your server sends proper external IDs. Plex will fall back to search; Jellyfin should include `ProviderIds`. :contentReference[oaicite:16]{index=16} :contentReference[oaicite:17]{index=17}
-- **Signature error (Plex):** Either remove the secret in CrossWatch or make sure it matches what Plex signs with.
+- **Wrong item on Trakt:** Make sure your server sends external IDs. Plex can fall back to search; Jellyfin/Emby should provide `ProviderIds`.
+- **Signature error (Plex):** Either clear the secret in CrossWatch or ensure it matches Plex’s signing secret.
 
 ---
 ## Notes
-- **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead. 
-- **Emby Premiere** is required for Emby Webhooks. No Premiere? Use the **Watcher** instead. 
-- Jellyfin and Emby user filtering is best configured **in Webhook/Notification** settings (source of truth).
+- **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead.
+- **Emby Premiere** is required for Emby Webhooks. No Premiere? Use the **Watcher** instead.
+- For Jellyfin/Emby, user filtering is best configured **in the server’s Webhook/Notification settings**.
