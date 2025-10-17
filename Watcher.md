@@ -1,6 +1,6 @@
-# Watcher Scrobbling (Plex, no Plex Pass)
+# Watcher Scrobbling (Plex, no Plex Pass / Emby, no Premiere)
 
-Real-time, low-noise scrobbling **without Plex Pass**. The Watcher listens directly to your Plex Server and maps play/pause/stop to Trakt—no webhooks needed. :contentReference[oaicite:0]{index=0}
+Real-time, low-noise scrobbling **without Plex Pass or Premiere**. The Watcher listens directly to your Plex Server and maps play/pause/stop to Trakt—no webhooks needed. :contentReference[oaicite:0]{index=0}
 
 ---
 ## What it does
