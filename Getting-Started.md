@@ -4,7 +4,7 @@
 <strong>⚠️ EARLY DEVELOPMENT</strong><br>
 This project is unstable and may break.<br>
 <strong>What works (mostly):</strong> most <strong>Plex</strong> and <strong>Trakt</strong> features, including live scrobbling (Plex → Trakt).<br>
-<strong>Still maturing:</strong> <strong>SIMKL</strong> and <strong>Jellyfin</strong> remain in active testing.<br>
+<strong>Still maturing:</strong> <strong>SIMKL</strong> and <strong>Jellyfin/Emby</strong> remain in active testing.<br>
 <strong>Always back up your data before use.</strong>
 </div>
 
