@@ -1,4 +1,4 @@
-# Webhook Scrobbling (Plex & Jellyfin)
+# Webhook Scrobbling (Plex, Emby, Jellyfin)
 
 Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)** and **Jellyfin**. Smart rules smooth noisy events so Trakt stays clean.
 
@@ -7,6 +7,7 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
 - Listens on two URLs:  
   - **Plex →** `http://YOUR_HOST:8787/webhook/plextrakt`  
   - **Jellyfin →** `http://YOUR_HOST:8787/webhook/jellyfintrakt`
+  - **Emby→** `http://YOUR_HOST:8787/webhook/embytrakt`
 - Maps server events to Trakt: **play/resume → start**, **pause → pause**, **stop → stop**. :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}
 - Stabilizes progress: debounces quick pauses, clamps regress jumps, and demotes sketchy **STOP** events to **PAUSE** until you’re really done. Defaults: pause debounce **5s**, suppress **start ≥99%**, demote **STOP <80%**, hard **STOP @95%+**, regress tolerance **5%**. :contentReference[oaicite:2]{index=2} :contentReference[oaicite:3]{index=3}
 
@@ -16,9 +17,9 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
 2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook** (toggle at the top).
 3. **Copy the endpoints** shown in the UI:
    - **Plex**: paste the Plex URL into *Plex Account → Webhooks* (Plex Pass required).
-   - **Jellyfin**: read Configure Jellyfin below
+   - **Jellyfin and Emby*: read Configure Jellyfin/Emby below
 
-> **Jellyfin user filters:** do your **whitelisting in Jellyfin’s Webhook settings** (recommended). CrossWatch will also honor an optional username allow-list if you set it, but server-side filtering is cleaner. :contentReference[oaicite:5]{index=5}
+> **Jellyfin and Emby user filters:** do your **whitelisting in Jellyfin’s or Emby Webhook settings** (recommended). CrossWatch will also honor an optional username allow-list if you set it, but server-side filtering is cleaner. :contentReference[oaicite:5]{index=5}
 
 ---
 ## Configure Jellyfin → /webhook/jellyfintrakt
@@ -44,7 +45,7 @@ That’s it — Jellyfin will POST a JSON body per event.
 ## UI fields
 
 ### Endpoints
-- Two boxes (Plex/Jellyfin) with **Copy**. Paste each into its server’s webhook config.
+- Three boxes (Plex/Jellyfin/Emby) with **Copy**. Paste each into its server’s webhook config.
 
 ### Filters (Plex only)
 - **Username whitelist** – only scrobble events from listed Plex usernames.  
@@ -81,5 +82,6 @@ That’s it — Jellyfin will POST a JSON body per event.
 
 ---
 ## Notes
-- **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead.  
-- Jellyfin user filtering is best configured **in Jellyfin’s Webhook/Notification** settings (source of truth). :contentReference[oaicite:19]{index=19}
+- **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead. 
+- **Emby Premiere** is required for Emby Webhooks. No Premiere? Use the **Watcher** instead. 
+- Jellyfin and Emby user filtering is best configured **in Webhook/Notification** settings (source of truth). :contentReference[oaicite:19]{index=19}
