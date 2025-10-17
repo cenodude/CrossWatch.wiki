@@ -11,7 +11,7 @@
   - Maintenance (Debug, Clear State/Cache, Reset Statistics)
 - **About** — version and links.
 
-<img width="1127" height="358" alt="image" src="https://github.com/user-attachments/assets/942eaea9-28cc-41eb-96a2-38ecaed1b45a" />
+<img width="1121" height="403" alt="image" src="https://github.com/user-attachments/assets/951452b7-5dd1-4b97-933c-c8af7041ea71" />
 
 
 # Interface Settings
