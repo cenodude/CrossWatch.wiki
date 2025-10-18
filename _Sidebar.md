@@ -1,6 +1,7 @@
 # CrossWatch
 * [[Home]]
 * [[Getting Started]]
+* [[Best Practices]]
 * [[Configuration]]
 * [[Orchestrator]]
 * [[Authentication Providers]]
