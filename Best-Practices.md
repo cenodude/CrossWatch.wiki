@@ -23,7 +23,7 @@ These are **not** the same job.
 - Multiple servers? Doesn’t matter—**one tracker** keeps the full picture.
 - Ratings entered on the server can feed the tracker’s **global ecosystem**.
 
-## Why **Tracker → Media Server** usually backfires and should only be used for specific reasons
+## Why **Tracker → Media Server** usually backfires and should not be used
 - The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
 - **Superset → subset problem (missing items on the server):**
   A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV)—a **superset** of titles. Your media server only knows **what’s on disk**—a **subset**.  
