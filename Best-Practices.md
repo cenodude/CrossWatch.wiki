@@ -1,6 +1,6 @@
 # CrossWatch — Sync Best Practices
 
-> My personal best-practice playbook—opinionated, simple, and tested. Use this as your default baseline; deviate only with intent.
+> My personal best-practice playbook. Use this as your default baseline; deviate only with intent.
 
 ## Generic
 - **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record—no committee meetings, Source decides.
