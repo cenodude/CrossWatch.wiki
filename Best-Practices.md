@@ -11,10 +11,8 @@
 - **Stability:** don’t keep tweaking pairs. If you do, run **Maintenance → Reset state & statistics**.
 - **Scope:** only enable what you actually need, not everything CrossWatch can do.
 
-# Trackers vs. Media Servers: Different Jobs, Different Flows
-
-A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it—across apps and devices, forever.
-A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
+## Trackers vs. Media Servers: Different Jobs, Different Flows
+A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it—across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
 
 These are **not** the same job.
 ## Why **Media Server → Tracker** makes perfect sense
@@ -23,7 +21,7 @@ These are **not** the same job.
 - Multiple servers? Doesn’t matter—**one tracker** keeps the full picture.
 - Ratings entered on the server can feed the tracker’s **global ecosystem**.
 
-## Why **Tracker → Media Server** usually backfires and should not be used
+## Why **Tracker → Media Server** usually backfires and therefore not recommended
 - The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
 - **Superset → subset problem (missing items on the server):**
   A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV)—a **superset** of titles. Your media server only knows **what’s on disk**—a **subset**.  
@@ -86,14 +84,13 @@ Before enabling two-way or after a major change:
 ## 10) Common Pitfalls (and fixes)
 - **Re-adds every run:** ID mismatch (title/year indexing vs. external IDs). Fix: prefer external IDs; let a couple of runs settle.
 - **“It deleted my item!”** Two-way without a clear source-of-truth. Fix: set the conflict policy or drop back to one-way.
-- **Wall of log spam:** You enabled two-way history/ratings. Fix: go one-way, or accept the chatter as the cost of symmetry.
 - **Endless “almost done”:** Overlapping schedules. Fix: space runs or add jitter.
 
 ---
 ## Suggested Default Setup (safe starter)
-- **Watchlist:** start **one-way** from your tracker to your server → verify → flip to **two-way** if stable.
-- **History:** **one-way** from tracker → server.
-- **Ratings:** **one-way** from tracker → server.
+- **Watchlist:** start **one-way** from your Media server to your tracker → verify → flip to **two-way** if stable.
+- **History:** **one-way** from Media server → tracker
+- **Ratings:** **one-way** from Media server → tracker
 - **Maintenance:** if you change modes/direction, **Reset state & statistics**, then run once and review.
 
 *If in doubt, keep it one-way. Shiny toggles are not a strategy.*
