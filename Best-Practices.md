@@ -1,0 +1,99 @@
+# CrossWatch — Sync Best Practices
+
+> My personal best-practice playbook—opinionated, simple, and tested. Use this as your default baseline; deviate only with intent.
+
+## Generic
+- **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record—no committee meetings, Source decides.
+  - If **both changed** the same item since last sync → keep **Source** state; mirror to Target.
+  - **Add vs Remove:** if Source removed and Target added → **remove** (Source wins).
+- **Watchlist:** start **one-way**. If it looks sane after a few runs, switch to **two-way**.
+- **History & Ratings:** keep **one-way**. Two-way is possible but rarely worth the noise. Your default should be Media server → Tracker.
+- **Stability:** don’t keep tweaking pairs. If you do, run **Maintenance → Reset state & statistics**.
+- **Scope:** only enable what you actually need, not everything CrossWatch can do.
+
+# Trackers vs. Media Servers: Different Jobs, Different Flows
+
+A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it—across apps and devices, forever.
+A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
+
+These are **not** the same job.
+## Why **Media Server → Tracker** makes perfect sense
+- The server knows what **actually played** at home.
+- The tracker turns that into a **portable history and recommendations**.
+- Multiple servers? Doesn’t matter—**one tracker** keeps the full picture.
+- Ratings entered on the server can feed the tracker’s **global ecosystem**.
+
+## Why **Tracker → Media Server** usually backfires and should only be used for specific reasons
+- The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
+- **Superset → subset problem (missing items on the server):**
+  A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV)—a **superset** of titles. Your media server only knows **what’s on disk**—a **subset**.  
+  Syncing **Tracker → Media Server** tries to write history/ratings for items the server **doesn’t have** (streaming-only, not yet added, different cuts/editions). Results:
+  - **Ghost history:** “watched” appears later when you finally add the file—out of context.
+  - **Flip-flops:** items come/go with rescans; history toggles unpredictably.
+
+---
+## 1) Watchlist Sync
+- **Start simple:** configure **one-way** from your tracker → server (or vice versa). Verify adds/removes are expected.
+- **Graduate to two-way** only when:
+  - Both sides show **stable IDs** (IMDb/TMDb/TVDB) for the same items.
+  - A **few clean runs** show no surprise re-adds/removes.
+  - You’ve tested both **adds and deletes** in each direction.
+- **Conflict policy:** decide your **source-of-truth** up front. If both changed, which wins? 
+- **Quarantine / grace:** consider a short quarantine for new/just-removed items to avoid churn during premieres and metadata flips.
+
+## 2) History & Ratings
+- Default to **one-way** (**Media server → tracker**).
+- **Two-way** is technically possible but often **creates log noise** and “flip-flops” when providers disagree on episodes, cuts, or rating scales.
+- If you must run two-way:
+  - Pick a **source-of-truth** for conflicts.
+  - Align **rating scales** (e.g., 1–10 vs. hearts/stars) and round consistently.
+  - Expect **more chatter** in logs—this is normal.
+
+## 3) Pairs & Configuration Hygiene
+- **Do not** constantly change pair modes, directions, or features.
+- If you do change them, run **Maintenance → Reset state & statistics** so deltas are recalculated cleanly.
+
+## 4) Keep It Small and Simple
+- Start with **one provider pair** and **one feature**.
+- Add more **only when the current setup is boringly reliable**.
+- Fancy features can wait. Predictability beats clever.
+
+## 5) Scheduling & Runs
+- **Avoid overlaps:** don’t schedule new runs if a previous one is still working.
+- Use your **local timezone**; add **jitter** if you run multiple pairs to reduce simultaneous API spikes.
+- Run watchlist more frequently than history/ratings if needed; they don’t need the same cadence.
+
+## 6) Logging & Debugging
+- Stay in **normal logs** for day-to-day.
+- Turn on **debug** only while investigating.
+- Expect extra log volume with **two-way** and during the **first run** after a reset.
+
+## 7) First-Run & Change Checklist
+Before enabling two-way or after a major change:
+- ✅ Providers pass health checks (auth OK, libraries reachable).
+- ✅ A clean **one-way** run shows expected **adds/removes** only.
+- ✅ No repeated re-adds (ID mapping is stable).
+- ✅ You documented the **direction**, **conflict rule**, and **schedule**.
+
+## 8) When to Reset State
+- You altered **library filters/whitelists** or provider credentials.
+- You merged/split pairs or introduced new features to an existing pair.
+> Resetting clears the planner’s memory so the next run rebuilds deltas from zero. With delta providers (e.g., SIMKL), avoid frequent resets—they defeat incremental sync and carry a possible risk of an API ban.
+
+## 9) When **NOT** to Reset State
+- You changed pair **direction** or **mode** (one-way ⇄ two-way).
+
+## 10) Common Pitfalls (and fixes)
+- **Re-adds every run:** ID mismatch (title/year indexing vs. external IDs). Fix: prefer external IDs; let a couple of runs settle.
+- **“It deleted my item!”** Two-way without a clear source-of-truth. Fix: set the conflict policy or drop back to one-way.
+- **Wall of log spam:** You enabled two-way history/ratings. Fix: go one-way, or accept the chatter as the cost of symmetry.
+- **Endless “almost done”:** Overlapping schedules. Fix: space runs or add jitter.
+
+---
+## Suggested Default Setup (safe starter)
+- **Watchlist:** start **one-way** from your tracker to your server → verify → flip to **two-way** if stable.
+- **History:** **one-way** from tracker → server.
+- **Ratings:** **one-way** from tracker → server.
+- **Maintenance:** if you change modes/direction, **Reset state & statistics**, then run once and review.
+
+*If in doubt, keep it one-way. Shiny toggles are not a strategy.*
