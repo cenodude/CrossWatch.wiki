@@ -1,14 +1,14 @@
 # Emby Sync Module
 
-> Status: **Experimental** — the Emby adapter is young and subject to change. Prefer dry runs first and review results before enabling writes in production. This module lets CrossWatch read and write **Watchlist** today, with **Ratings** and **History** slated next. It can be used as a source and/or a destination in sync pairs (e.g., Emby ↔ SIMKL).
+> Status: **Experimental** — the Emby adapter is young and subject to change. Prefer dry runs first and review results before enabling writes in production. This module lets CrossWatch read and write **Watchlist** and **History**. It can be used as a source and/or a destination in sync pairs (e.g., Emby ↔ SIMKL).
 
 ---
 ## Capabilities at a glance
 - **Bidirectional provider** (module-level) with feature toggles:
   - **Watchlist**: ✅ (favorites, playlist, or collection modes)
-  - **Ratings**: 🚧 (implemented as “Likes”; currently **disabled** via feature flag)
-  - **History**: 🚧 (implemented; currently **disabled** via feature flag)
-  - **Playlists**: 🚧 (internal helpers exist; not exposed as a standalone feature)
+  - **History**: ✅  (implemented)
+  - **Ratings**: 🚧 (currently **disabled**)
+  - **Playlists**: 🚧 (currently **disabled**)
 - **Present‑state indexing** (no full GUID authority — prefers external IDs where available)
 - **Per‑feature knobs** for query limits, write delays, ID priority, and optional library scoping
 
@@ -28,10 +28,7 @@ Three supported modes:
 
 Reads enumerate the chosen container (favorites / playlist / collection). Writes set/unset favorites (or add/remove playlist/collection entries). The module can apply a small **write delay** for stability and performs lightweight **read‑back verification** for favorites.
 
-### Ratings (planned exposure)
-Emby supports **thumbs** (Like/Dislike/Clear) and a **numeric user rating**. This adapter currently indexes Likes, mapping them to a **10‑point scale** for parity (Like ⇒ `rating=10.0`). Numeric ratings, if present in Emby, are also detected and up‑scaled from 0–5 to 0–10. Writes are implemented as **thumbs** only with an optional `ratings_like_threshold` (default 6.0) when converting numeric inputs to thumbs (≥ threshold ⇒ Like; below ⇒ Clear). Feature flag is off by default while this stabilizes.
-
-### History (planned exposure)
+### History
 Reads recent **Movie** and **Episode** plays using `IsPlayed` filters, turning each into a normalized **event** with `watched_at` (ISO‑8601 Z). Writes mark items played with an optional timestamp; the code tries the dedicated “played” endpoint and falls back to a user‑data write when needed. A small in‑module **shadow** helps merge short‑term gaps across providers. Feature flag is off by default while this stabilizes.
 
 ---
