@@ -3,7 +3,7 @@
 > My personal best-practice playbook. Use this as your default baseline; deviate only with intent.
 
 ## Generic
-- **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record—no committee meetings, Source decides.
+- **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record, no committee meetings, Source decides.
   - If **both changed** the same item since last sync → keep **Source** state; mirror to Target.
   - **Add vs Remove:** if Source removed and Target added → **remove** (Source wins).
 - **Watchlist:** start **one-way**. If it looks sane after a few runs, switch to **two-way**.
@@ -12,21 +12,22 @@
 - **Scope:** only enable what you actually need, not everything CrossWatch can do.
 
 ## Trackers vs. Media Servers: Different Jobs, Different Flows
-A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it—across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
+A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it, across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
 
 These are **not** the same job.
+
 ## Why **Media Server → Tracker** makes perfect sense
 - The server knows what **actually played** at home.
 - The tracker turns that into a **portable history and recommendations**.
-- Multiple servers? Doesn’t matter—**one tracker** keeps the full picture.
+- Multiple servers? Doesn’t matter, **one tracker** keeps the full picture.
 - Ratings entered on the server can feed the tracker’s **global ecosystem**.
 
 ## Why **Tracker → Media Server** usually backfires and therefore not recommended
 - The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
 - **Superset → subset problem (missing items on the server):**
-  A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV)—a **superset** of titles. Your media server only knows **what’s on disk**—a **subset**.  
+  A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV), a **superset** of titles. Your media server only knows **what’s on disk**, a **subset**.  
   Syncing **Tracker → Media Server** tries to write history/ratings for items the server **doesn’t have** (streaming-only, not yet added, different cuts/editions). Results:
-  - **Ghost history:** “watched” appears later when you finally add the file—out of context.
+  - **Ghost history:** “watched” appears later when you finally add the file, out of context.
   - **Flip-flops:** items come/go with rescans; history toggles unpredictably.
 
 ---
@@ -36,7 +37,7 @@ These are **not** the same job.
   - Both sides show **stable IDs** (IMDb/TMDb/TVDB) for the same items.
   - A **few clean runs** show no surprise re-adds/removes.
   - You’ve tested both **adds and deletes** in each direction.
-- **Conflict policy:** decide your **source-of-truth** up front. If both changed, which wins? 
+- **Conflict policy:** decide your **source-of-truth** up front. If both changed, which wins?
 - **Quarantine / grace:** consider a short quarantine for new/just-removed items to avoid churn during premieres and metadata flips.
 
 ## 2) History & Ratings
@@ -45,7 +46,7 @@ These are **not** the same job.
 - If you must run two-way:
   - Pick a **source-of-truth** for conflicts.
   - Align **rating scales** (e.g., 1–10 vs. hearts/stars) and round consistently.
-  - Expect **more chatter** in logs—this is normal.
+  - Expect **more chatter** in logs, this is normal.
 
 ## 3) Pairs & Configuration Hygiene
 - **Do not** constantly change pair modes, directions, or features.
@@ -76,7 +77,7 @@ Before enabling two-way or after a major change:
 ## 8) When to Reset State
 - You altered **library filters/whitelists** or provider credentials.
 - You merged/split pairs or introduced new features to an existing pair.
-> Resetting clears the planner’s memory so the next run rebuilds deltas from zero. With delta providers (e.g., SIMKL), avoid frequent resets—they defeat incremental sync and carry a possible risk of an API ban.
+> Resetting clears the planner’s memory so the next run rebuilds deltas from zero. With delta providers (e.g., SIMKL), avoid frequent resets, they defeat incremental sync and carry a possible risk of an API ban.
 
 ## 9) When **NOT** to Reset State
 - You changed pair **direction** or **mode** (one-way ⇄ two-way).
