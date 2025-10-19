@@ -88,10 +88,17 @@ Before enabling two-way or after a major change:
 - **Endless “almost done”:** Overlapping schedules. Fix: space runs or add jitter.
 
 ---
+
 ## Suggested Default Setup (safe starter)
-- **Watchlist:** start **one-way** from your Media server to your tracker → verify → flip to **two-way** if stable.
-- **History:** **one-way** from Media server → tracker
-- **Ratings:** **one-way** from Media server → tracker
-- **Maintenance:** if you change modes/direction, **Reset state & statistics**, then run once and review.
+
+- **Watchlist:** Start **one-way** from your media server → tracker → verify → flip to **two-way** if stable.  
+- **History:** Run **one-way** from media server → tracker **once** for the initial seed, then **disable History** and rely on **Webhook/Watcher** for new items.  
+- **Ratings:** **One-way** from media server → tracker.  
+- **Maintenance:** If you change modes/direction, **reset state & statistics**, run once, review results.
+
+> **Heads-up:** As i cant stress this enough, don’t run constant **History** sync alongside **Webhook** and/or **Watcher**. 
+Use History **once** to seed, then switch to Webhook/Watcher for ongoing updates. It make absolutely no sense to run both unless you have specific requirements.
+
 
 *If in doubt, keep it one-way. Shiny toggles are not a strategy.*
+
