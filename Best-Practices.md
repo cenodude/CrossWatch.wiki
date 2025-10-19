@@ -2,6 +2,23 @@
 
 > My personal best-practice playbook. Use this as your default baseline; deviate only with intent.
 
+## Suggested Default Setup
+- **Recommended syncs:** Media server → tracker
+- **Watchlist:** Start **one-way** (server → tracker). Verify, then flip to **two-way** if stable.
+- **History:** Run **one-way** once to seed. Then **disable History** and use **Webhook/Watcher** for new items.
+- **Ratings:** Keep **one-way** (server → tracker).
+- **Maintenance:** If you change modes/direction, **reset state & statistics**, run once, review results.
+- **Alternative syncs (advanced):**
+  - **Directions:**
+    - Tracker ↔ tracker (SIMKL ↔ Trakt)
+    - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin)
+  - **Reality check:** Possible, but expect quirks
+
+> **Heads-up:** I can’t stress this enough—don’t run constant **History** sync alongside **Webhook** and/or **Watcher**.  
+> Use History **once** to seed, then switch to Webhook/Watcher for ongoing updates. Running both in parallel makes no sense unless you have very specific needs.
+
+*If in doubt, keep it one-way. Shiny toggles are not a strategy.*
+
 ## Generic
 - **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record, no committee meetings, Source decides.
   - If **both changed** the same item since last sync → keep **Source** state; mirror to Target.
@@ -86,19 +103,3 @@ Before enabling two-way or after a major change:
 - **Re-adds every run:** ID mismatch (title/year indexing vs. external IDs). Fix: prefer external IDs; let a couple of runs settle.
 - **“It deleted my item!”** Two-way without a clear source-of-truth. Fix: set the conflict policy or drop back to one-way.
 - **Endless “almost done”:** Overlapping schedules. Fix: space runs or add jitter.
-
----
-
-## Suggested Default Setup (safe starter)
-
-- **Watchlist:** Start **one-way** from your media server → tracker → verify → flip to **two-way** if stable.  
-- **History:** Run **one-way** from media server → tracker **once** for the initial seed, then **disable History** and rely on **Webhook/Watcher** for new items.  
-- **Ratings:** **One-way** from media server → tracker.  
-- **Maintenance:** If you change modes/direction, **reset state & statistics**, run once, review results.
-
-> **Heads-up:** As i cant stress this enough, don’t run constant **History** sync alongside **Webhook** and/or **Watcher**. 
-Use History **once** to seed, then switch to Webhook/Watcher for ongoing updates. It make absolutely no sense to run both unless you have specific requirements.
-
-
-*If in doubt, keep it one-way. Shiny toggles are not a strategy.*
-
