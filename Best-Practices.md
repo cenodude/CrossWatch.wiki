@@ -10,10 +10,9 @@
 - **Maintenance:** If you change modes/direction, **reset state & statistics**, run once, review results.
 - **Alternative syncs (advanced):**
   - **Directions:**
-    - Tracker ↔ tracker (SIMKL ↔ Trakt)
-    - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin)
-    - Tracker → media server: **Not recommended** - reliable media server backups can be tricky. Do this only if you absolutely sure what you are doing!
-  - **Reality check:** Possible, but expect quirks
+    - Tracker ↔ tracker (SIMKL ↔ Trakt) - Possible
+    - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin) -   Possible, but expect quirks
+    - Tracker → media server: **Not recommended** - Media-server backups are tricky—proceed only if you’re 100% sure.
 
 > **Heads-up:** I can’t stress this enough—don’t run constant **History** sync alongside **Webhook** and/or **Watcher**.  
 > Use History **once** to seed, then switch to Webhook/Watcher for ongoing updates. Running both in parallel makes no sense unless you have very specific needs.
