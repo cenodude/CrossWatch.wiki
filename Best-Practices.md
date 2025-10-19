@@ -12,6 +12,7 @@
   - **Directions:**
     - Tracker ↔ tracker (SIMKL ↔ Trakt)
     - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin)
+    - **Tracker → media server:** Not recommended - reliable media server backups can be tricky. Do this only if you absolutely sure what you are doing!
   - **Reality check:** Possible, but expect quirks
 
 > **Heads-up:** I can’t stress this enough—don’t run constant **History** sync alongside **Webhook** and/or **Watcher**.  
