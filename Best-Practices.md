@@ -1,4 +1,4 @@
-# CrossWatch — Sync Best Practices
+# CrossWatch - Sync Best Practices
 
 > My personal best-practice playbook. Use this as your default baseline; deviate only with intent.
 
