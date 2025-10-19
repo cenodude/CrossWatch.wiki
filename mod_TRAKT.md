@@ -78,8 +78,9 @@ Common ID fields:
 **Add**
 - POST `/sync/history`
 - Accepts mixed inputs:
-  1) Movies/Episodes with concrete `ids` → `{"movies":[{"ids":...,"watched_at":...}], "episodes":[...]}`
-  2) Episodes by **show scope** → `{"shows":[{"ids":{...}, "seasons":[{"number":1,"episodes":[{"number":3,"watched_at":"..."}]}]}]}`
+  1) Movies/Episodes with concrete `ids` → `{"movies":[{"ids":...,"watched_at":...}], "episodes":[...]}`  
+  2) Episodes by **show scope** →  
+     `{"shows":[{"ids":{...}, "seasons":[{"number":1,"episodes":[{"number":3,"watched_at":"..."}]}]}]}`
 - Multiple plays are supported by providing multiple distinct `watched_at` timestamps.
 
 **Remove**
@@ -88,6 +89,19 @@ Common ID fields:
 **Unresolved tracking**
 - Persisted at `/.cw_state/trakt_history.unresolved.json`. The module only freezes on **permanent** validation failures (missing ids, missing `watched_at`, invalid scope), not on transient HTTP errors.
 
+### Advanced (Trakt • History)
+> Both options are **off by default** and hydrate from config.
+
+#### 1) Add collections to Trakt
+- **What it does:** When syncing History **to Trakt**, also writes the item’s collection membership (from your media server) into Trakt.
+- **Enable/disable (UI):** Pair → **History → Advanced** → toggle **“Add collections to Trakt.”**
+  Set `true` to enable, `false` to disable.
+- **Scope:** Applies during History **Add/Remove** flows when Trakt is the target. Can increase write volume on large libraries.
+
+#### 2) Number Fallback (History)
+- **What it does:** If episode **IDs are missing** but we have **show IDs + season/episode numbers**, the sync posts via the **numbers payload** (`shows → seasons → episodes`) instead of resolving per-episode IDs first.  
+  No title conversions. No digits↔words tricks.
+- **Enable/disable (UI):** Pair → **History → Advanced** → toggle **“Number Fallback.”**
 ---
 ## Logging & Observability
 - Feature‑scoped logs appear as:
