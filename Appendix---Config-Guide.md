@@ -1,3 +1,4 @@
+# CrossWatch Configuration (config.json)
 
 > **Recommendation:** Use the **UI** to configure CrossWatch. It validates values, persists the right shapes, and protects you from foot‑guns. Hand‑editing is for power users—double‑check spelling and types.
 
@@ -42,19 +43,21 @@ Settings for Plex (PMS). Required for Plex‑based sync.
 - **`max_retries`** (`integer`, default `3`)
   - **What:** Retry budget for PMS calls.
 
+- **`fallback_GUID`** (`boolean`, default `false`)
+  - **What:** Opt‑in GUID/Discover fallback for **missing library items** in history/ratings flows.
+
 - **`history.libraries`** (`array[string]`, default `[]`)
   - **What:** Whitelist of Plex library sections for **history**. Empty = use **all**.
-  - **When to change:** Scope large servers to specific libraries.
   - **Gotchas:** The UI writes the right identifiers; avoid typos if editing by hand.
 
 - **`ratings.libraries`** (`array[string]`, default `[]`)
   - **What:** Whitelist for **ratings**. Empty = all.
 
 - **`rating_workers`** (`integer`, default `12`)
-  - **What:** Parallelism for Plex ratings indexing (12–16 good on a local NAS).
+  - **What:** Parallelism for Plex **ratings** indexing (12–16 good on a local NAS).
 
 - **`history_workers`** (`integer`, default `12`)
-  - **What:** Parallelism for Plex history indexing (12–16 typical).
+  - **What:** Parallelism for Plex **history** indexing (12–16 typical).
 
 - **`watchlist_allow_pms_fallback`** (`boolean`, default `false`)
   - **What:** Allow fallback to PMS watchlist when Discover isn’t usable.
@@ -67,8 +70,7 @@ Settings for Plex (PMS). Required for Plex‑based sync.
   - **What:** Optional delay between Discover writes (ms). Set `50–150` if you hit 429/5xx.
 
 - **`watchlist_guid_priority`** (`array[string]`)
-  - **What:** ID match order: `tmdb`, `imdb`, `tvdb`, then agent‑style IDs.
-  - **When to change:** Rarely; tune if your library agents differ.
+  - **What:** ID match order: `tmdb`, `imdb`, `tvdb`, then agent‑style IDs (`agent:themoviedb:en`, `agent:themoviedb`, `agent:imdb`).
 
 ---
 
@@ -128,11 +130,15 @@ Trakt account/API access + sync tuning.
 
 - **`history_per_page`** (`integer`, default `100`)
   - **What:** Page size for history pulls (max allowed by Trakt).
-- **`history_max_pages`** (`integer`, default `100000`)
+- **`history_max_pages`** (`integer`, default `10000`)
   - **What:** Safety cap for huge libraries.
 - **`history_unresolved`** (`boolean`, default `false`)
   - **What:** Handling of items that can’t be mapped immediately.
   - **Behavior:** When **false** (default), unresolved items are written to a *freeze file* for review. When **true**, they are surfaced inline (more noise, faster triage).
+- **`history_number_fallback`** (`boolean`, default `false`)
+  - **What:** Allow **SxxEyy** episode‑number fallback when explicit episode IDs are missing.
+- **`history_collection`** (`boolean`, default `false`)
+  - **What:** Mirror **history adds** into your **Trakt Collection**.
 
 **Device flow scratch space**
 
@@ -158,8 +164,8 @@ Jellyfin server/API settings.
   - **What:** Required auth details.
 - **`device_id`** (`string`, default `"crosswatch"`)
   - **What:** Client device ID sent to Jellyfin.
-- **`username`** (`string`, default `""`)
-  - **What:** Optional, not required for sync.
+- **`username`** (`string`, default `""`) / **`user`** (`string`, default `""`)
+  - **What:** Optional login/display names (UI hydrates `user` after auth).
 - **`verify_ssl`** (`boolean`, default `false`)
   - **What:** Verify TLS certificates for HTTPS.
 - **`timeout`** (`float`, default `15.0`) / **`max_retries`** (`integer`, default `3`)
@@ -189,11 +195,44 @@ Jellyfin server/API settings.
   - **What:** Delay between writes (ms).
 - **`history_guid_priority`** (`array[string]`)
   - **What:** ID match order.
+- **`libraries`** (`array[string]`, default `[]`)
+  - **What:** Whitelist of library GUIDs (from `/api/jellyfin/libraries.key`); empty = all.
 
 **Ratings** (`jellyfin.ratings`)
 
 - **`ratings_query_limit`** (`integer`, default `2000`)
   - **What:** How many ratings to fetch per query.
+- **`libraries`** (`array[string]`, default `[]`)
+  - **What:** Whitelist of library GUIDs; empty = all.
+
+---
+
+### `emby` (object)
+Emby server/API settings. Mirrors Jellyfin.
+
+- **`server`** (`string`, default `""`)
+- **`access_token`** (`string`, default `""`) / **`user_id`** (`string`, default `""`)
+- **`device_id`** (`string`, default `"crosswatch"`)
+- **`username`** (`string`, default `""`) / **`user`** (`string`, default `""`)
+- **`verify_ssl`** (`boolean`, default `false`)
+- **`timeout`** (`float`, default `15.0`) / **`max_retries`** (`integer`, default `3`)
+
+**Watchlist** (`emby.watchlist`)
+- **`mode`** (`"favorites" | "playlist" | "collections"`, default `"favorites"`)
+- **`playlist_name`** (`string`, default `"Watchlist"`)
+- **`watchlist_query_limit`** (`integer`, default `25`)
+- **`watchlist_write_delay_ms`** (`integer`, default `0`)
+- **`watchlist_guid_priority`** (`array[string]` same semantics as Plex)
+
+**History** (`emby.history`)
+- **`history_query_limit`** (`integer`, default `25`)
+- **`history_write_delay_ms`** (`integer`, default `0`)
+- **`history_guid_priority`** (`array[string]`)
+- **`libraries`** (`array[string]`, default `[]`, from `/api/emby/libraries.key`)
+
+**Ratings** (`emby.ratings`)
+- **`ratings_query_limit`** (`integer`, default `2000`)
+- **`libraries`** (`array[string]`, default `[]`)
 
 ---
 
@@ -297,7 +336,7 @@ Operational knobs and logging.
 ---
 
 ## Scrobble (`scrobble` object)
-Real‑time Plex watcher → Trakt sink.
+Real‑time watcher → Trakt sink.
 
 - **`enabled`** (`boolean`, default `false`)
   - **What:** Master toggle.
@@ -308,14 +347,23 @@ Real‑time Plex watcher → Trakt sink.
 
 - **`autostart`** (`boolean`, default `false`)
   - **What:** Start watcher on boot when enabled.
+- **`provider`** (`string`, default `"plex"`)
+  - **What:** Source of real‑time events: `"plex"` or `"emby"`.
 - **`pause_debounce_seconds`** (`integer`, default `5`)
   - **What:** Ignore micro‑pauses right after start.
 - **`suppress_start_at`** (`integer`, default `99`)
   - **What:** Drop near‑end “start” flaps (credits) at ≥ this percent.
 - **`filters.username_whitelist`** (`array[string]`, default `[]`)
-  - **What:** Limit events to specific Plex users (`"name"`, `"id:123"`, `"uuid:abcd"`).
+  - **What:** Limit events to specific users (`"name"`, `"id:123"`, `"uuid:abcd"`).
 - **`filters.server_uuid`** (`string`, default `""`)
   - **What:** Restrict events to a specific PMS UUID.
+
+**Webhook** (`scrobble.webhook`)
+
+- **`pause_debounce_seconds`** (`integer`, default `5`)
+- **`suppress_start_at`** (`integer`, default `99`)
+- **`filters_plex.username_whitelist`** (`array[string]`, default `[]`)
+- **`filters_plex.server_uuid`** (`string`, default `""`)
 
 **Trakt sink** (`scrobble.trakt`)
 
@@ -345,7 +393,7 @@ Periodic syncs.
 ## Pairs (`pairs` array)
 UI‑driven connections, e.g. PLEX → JELLYFIN, with **feature toggles** per pair.
 
-- **What:** Each item defines `source`, `target`, `mode` (one‑way/two‑way), `enabled`, and feature blocks like:
+- **What:** Each item defines `source`, `target`, `mode` (one‑way/two‑way), `enabled`, and a `features` map like:
   ```json
   {
     "watchlist": {"enable": true, "add": true, "remove": false},
@@ -354,4 +402,18 @@ UI‑driven connections, e.g. PLEX → JELLYFIN, with **feature toggles** per pa
     "playlists": {"enable": false, "add": true, "remove": false}
   }
   ```
+- **Notes:**
+  - Values can be plain booleans (`true`/`false`) or objects. Booleans are normalized to an object with sensible defaults.
+  - **Ratings** supports extras:
+    - **`types`**: subset of `["movies","shows","seasons","episodes"]` or `"all"`.
+    - **`mode`**: `"only_new"` (default), `"from_date"`, or `"all"`.
+    - **`from_date`**: `YYYY‑MM‑DD` (used only when `mode="from_date"`).
 - **Tip:** Let the **UI** manage pairs. It computes valid modes and guards dangerous removes.
+
+---
+
+## File location & overrides
+
+- CrossWatch stores config at: `CONFIG_BASE/config.json`.
+- In containers, `CONFIG_BASE` defaults to **`/config`** (mounted volume).
+- Override with env var **`CONFIG_BASE=/your/path`** if you know what you’re doing.
