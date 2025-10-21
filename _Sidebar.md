@@ -19,6 +19,7 @@
   * [[Webhook|Webhook]]
   * [[Watcher|Watcher]]
 * [[Analyzer]]
+* [[Exporter]]
 * [[Troubleshooting]]
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
