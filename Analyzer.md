@@ -71,20 +71,6 @@ Rule of thumb: **fix at the source** of your sync pair.
 - **Audit**: use `ratings-audit` (API) to spot rating mismatches (PLEX vs TRAKT).
 
 ---
-
-## API quick reference
-
-```http
-GET  /api/analyzer/state           # items + counts
-GET  /api/analyzer/problems        # list of issues (see types above)
-POST /api/analyzer/suggest         # body: { provider, feature, key }
-POST /api/analyzer/fix             # problem-driven local fixes (normalize/add IDs)
-PATCH /api/analyzer/item           # { provider, feature, key, updates:{ title?,year?,ids? } }
-DELETE /api/analyzer/item          # delete local item
-GET  /api/analyzer/ratings-audit   # PLEX vs TRAKT rating index audit
-```
-
----
 ## Troubleshooting
 - **Issues count looks too high**  
   → Check your `pairs` in `config.json`. Only `missing_peer` counts—and only according to your pairs.
