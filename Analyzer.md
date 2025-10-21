@@ -1,5 +1,5 @@
 # What it is, what you need, how to use it
-Analyzer scans your libraries (PLEX, JELLYFIN, TRAKT, SIMKL), finds **broken or missing matches/IDs**, and tells you **where** to fix them (usually **in Plex/Jellyfin**). No magic sync hacks—just clear pointers.
+Analyzer scans your libraries, finds **broken or missing matches/IDs**, and tells you **where** to fix them (usually **in Plex/Jellyfin/Emby**). No magic sync hacks—just clear pointers.
 
 ---
 
@@ -42,8 +42,8 @@ Analyzer scans your libraries (PLEX, JELLYFIN, TRAKT, SIMKL), finds **broken or 
 ## Where do I fix stuff?
 
 Rule of thumb: **fix at the source** of your sync pair.
-- PLEX/JELLYFIN → SIMKL/TRAKT  
-  → Use **Match** in Plex/Jellyfin (correct title/year and set **IMDb/TMDb/TVDb**).  
+- PLEX/JELLYFIN/EMBY → SIMKL/TRAKT  
+  → Use **Match** in Plex/Jellyfin/Emby (correct title/year and set **IMDb/TMDb/TVDb**).  
   → Run **sync** again.
 
 - SIMKL/TRAKT only  
