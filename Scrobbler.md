@@ -8,7 +8,7 @@ Live progress tracking. While you watch, the app can report:
 This keeps your “Up Next” and history correct across services and devices.
 
 ## How it works
-1. Detect playback from the source (Plex/Jellyfin).
+1. Detect playback from the source.
 2. Map the item to canonical IDs.
 3. Send periodic progress (“heartbeats”).
 4. Mark as completed once thresholds are met.
