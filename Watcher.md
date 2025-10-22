@@ -25,6 +25,7 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 ### Filters (Plex & Emby)
 - **Username whitelist** – only scrobble listed users. Supports plain names and IDs: `id:<accountID>` or `uuid:<accountUUID>`.
 - **Server UUID** – restrict to one server. Plex can auto-fill from incoming events; Emby’s watcher auto-detects the server ID.
+- **Auto-remove from Plex Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Plex Watchlist. It’s Plex-only and currently movies-only. It honors your Plex filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your Plex library and other services remain untouched.
 
 ### Advanced
 - **Pause debounce (s)** – ignore rapid pause/unpause flaps (default **5**).
