@@ -69,14 +69,34 @@ Emby will POST a JSON body per event.
 - **Auto-remove from Plex Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Plex Watchlist. It’s Plex-only and currently movies-only. It honors your Plex filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your Plex library and other services remain untouched.
 
 ### Advanced
-- **Pause debounce (s)** – ignore back-to-back pauses (default **5**).  
-- **Suppress start @ (%)** – skip “start” when progress is already near the end (default **99**).  
-- **Regress tol (%)** – ignore small position jumps backward (default **5**).  
-- **Stop pause ≥ (%)** – treat STOP as PAUSE below this progress (default **80**).  
-- **Force stop @ (%)** – always STOP at/after this progress (default **95**).
 
-### Optional: Plex signature check
-- If you configure a **webhook secret**, CrossWatch verifies Plex’s `X-Plex-Signature`. Leave blank to accept unsigned payloads.
+<img width="752" height="102" alt="image" src="https://github.com/user-attachments/assets/e63e0158-fec1-4458-9a2a-10e6640cb762" />
+
+Pause debounce (sec) (default **5**)
+- Ignores rapid, duplicate **pause** events within N seconds.
+- Mapping: scrobble.webhook.pause_debounce_seconds
+
+Suppress start @ (%) (default **99**)
+- If a **play/resume** arrives at or above this %, **don’t send /scrobble/start**.
+- Avoids noisy “starts” near end credits.
+- Mapping: scrobble.webhook.suppress_start_at
+
+Regress tol % (default **5**)
+- Anti-rollback clamp: if new progress drops by > this %, keep the last higher value.
+- Protects against 0%/backseek glitches. (Not applied on a true fresh start.)
+- Mapping: scrobble.trakt.regress_tolerance_percent
+
+Stop pause ≥ (%) (default **80**)
+- When a **STOP** comes in **below** this %, treat it as **PAUSE** (don’t mark watched).
+- “Minimum progress before a STOP is even considered.”
+- Mapping: scrobble.trakt.stop_pause_threshold
+
+Force stop @ (%) (default **80**)
+- At or above this %, a **STOP** is sent as **/scrobble/stop** → marks watched.
+- Between the two thresholds, STOPs are still demoted to PAUSE.
+- Mapping: scrobble.trakt.force_stop_at
+
+Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam near the end, small backseek glitches are clamped.
 
 ---
 ## ID handling (why Trakt finds the right item)
