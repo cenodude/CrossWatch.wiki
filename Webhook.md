@@ -17,11 +17,11 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
 ## Quick start
 1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh.
 2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook**.
-3. **Copy the endpoints** shown in the UI and paste them into your server:
+3. **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
+4. **Copy the endpoints** shown in the UI and paste them into your server:
    - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
    - **Jellyfin**: see **Configure Jellyfin** below.
    - **Emby**: see **Configure Emby** below.
-4. - **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
 
 > **User filters (Jellyfin/Emby):** Prefer whitelisting users in the server’s Webhook/Notification settings. CrossWatch also supports an optional username allow‑list, but source‑side filtering is cleaner.
 
