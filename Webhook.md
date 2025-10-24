@@ -11,6 +11,7 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
 - Maps server events to Trakt: **play/resume → start**, **pause → pause**, **stop → stop**.
 - Stabilizes progress: debounces quick pauses, clamps small regress jumps, and demotes sketchy **STOP** events to **PAUSE** until you’re really done.  
   Defaults — pause debounce **5s**, suppress **start ≥99%**, demote **STOP <80%**, hard **STOP @95%+**, regress tolerance **5%**.
+- **Auto-remove from Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Watchlist. It’s currently movies-only. It honors your filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your libraries and other services remain untouched.
 
 ---
 ## Quick start
@@ -20,6 +21,7 @@ Real-time, low-noise scrobbling from your media server to Trakt. Works with **Pl
    - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
    - **Jellyfin**: see **Configure Jellyfin** below.
    - **Emby**: see **Configure Emby** below.
+4. - **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
 
 > **User filters (Jellyfin/Emby):** Prefer whitelisting users in the server’s Webhook/Notification settings. CrossWatch also supports an optional username allow‑list, but source‑side filtering is cleaner.
 
@@ -66,7 +68,6 @@ Emby will POST a JSON body per event.
 ### Filters (Plex only)
 - **Username whitelist** – only scrobble events from listed Plex usernames.  
 - **Server UUID** – restrict to one Plex server. **Fetch** can auto-fill it from incoming events.
-- **Auto-remove from Plex Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Plex Watchlist. It’s Plex-only and currently movies-only. It honors your Plex filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your Plex library and other services remain untouched.
 
 ### Advanced
 
