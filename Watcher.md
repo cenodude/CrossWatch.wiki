@@ -5,10 +5,22 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 ---
 ## What it does
 - **Plex:** connects via `AlertListener` and consumes real-time “Playing” alerts.
-- **Emby:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status.
+- **Emby:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status. 
+- **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
 - Translates activity into **start / pause / stop** events and runs it through the same smart pipeline used by webhooks.
 - Keeps Trakt clean with stabilizers: pause debounce, near-end start suppression, regress tolerance, and smart STOP handling.  
   Defaults: debounce **5s**, suppress start **99%**, regress **5%**, demote STOP **<80%**, hard STOP **@95%**.
+
+---
+## Quick start
+1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh.
+2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook**.
+
+4. **Copy the endpoints** shown in the UI and paste them into your server:
+   - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
+   - **Jellyfin**: see **Configure Jellyfin** below.
+   - **Emby**: see **Configure Emby** below.
+
 
 ---
 ## Quick start
@@ -16,6 +28,7 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 2. **Configure Plex and/or Emby** (Settings → Authentication). The Watcher reads these from config.
 3. Go to **Settings → Scrobbler → Watcher** and **Enable** it.
 4. (Optional) Toggle **Autostart** so Watcher runs automatically when CrossWatch starts.
+5. (Optional) Toggle **Auto-remove from Watchlist** – CrossWatch will automatically remove that title from your Watchlist. 
 
 > No Plex Pass or Emby Premiere required. Webhooks are optional and separate; Watcher works with any account.
 
@@ -25,7 +38,6 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 ### Filters (Plex & Emby)
 - **Username whitelist** – only scrobble listed users. Supports plain names and IDs: `id:<accountID>` or `uuid:<accountUUID>`.
 - **Server UUID** – restrict to one server. Plex can auto-fill from incoming events; Emby’s watcher auto-detects the server ID.
-- **Auto-remove from Plex Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Plex Watchlist. It’s Plex-only and currently movies-only. It honors your Plex filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your Plex library and other services remain untouched.
 
 ### Advanced
 
