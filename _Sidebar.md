@@ -24,7 +24,7 @@
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
 * [[Appendix - Directory tree]]
-* [[Appendix - TRAKT vs SIMKL free plan comparison]]
+* [[Appendix - TRAKT vs SIMKL free plan]]
 
 
 ---
