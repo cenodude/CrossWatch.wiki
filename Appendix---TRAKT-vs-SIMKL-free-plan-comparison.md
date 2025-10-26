@@ -1,6 +1,6 @@
 # Trakt vs SIMKL (Free plans)
 
-> rakt Free caps hard; SIMKL Free is far looser (watchlist = uncapped).
+> Trakt Free caps hard; SIMKL Free is far looser (watchlist = uncapped).
 
 | Limit                     | TRAKT — Free                          | SIMKL — Free                                                           |
 |---------------------------|---------------------------------------|------------------------------------------------------------------------|
