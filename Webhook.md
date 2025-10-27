@@ -106,7 +106,7 @@ Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam
 - **Emby:** same approach as Jellyfin — reads `ProviderIds` and episode context when available; falls back to title+year when IDs are missing.
 
 ---
-# Plex autoplay quarantine (webhook‑only)
+## Plex autoplay quarantine (PLEX‑only)
 
 **Problem it solves**  
 With Plex **credits‑skip + autoplay**, Plex **doesn’t send a fresh “play/resume”** for the next episode.  
