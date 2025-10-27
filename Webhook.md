@@ -106,6 +106,23 @@ Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam
 - **Emby:** same approach as Jellyfin — reads `ProviderIds` and episode context when available; falls back to title+year when IDs are missing.
 
 ---
+# Plex autoplay quarantine (webhook‑only)
+
+**Problem it solves**  
+With Plex **credits‑skip + autoplay**, Plex **doesn’t send a fresh “play/resume”** for the next episode.  
+Result: Trakt shows nothing “Now Watching” until the final **STOP** hits or the user paused/play. 
+
+**How it works**  
+When a new item starts **0–5%** right after a finished one, CrossWatch:
+1. **Quarantines** that start for a few seconds,  
+2. **Probes Plex /status/sessions** to confirm the player is actually *playing*,  
+3. If yes → sends **`/scrobble/start`** so Trakt shows “Now Watching”; if not → the event is **dropped**.
+
+## Defaults & tuning
+- `scrobble.webhook.suppress_autoplay_seconds` → **15**  
+  *Tip:* set to your Plex autoplay countdown **+ 3–5s** (e.g., autoplay 10s ⇒ set 13–15).
+
+---
 ## Expected behavior
 - **Near the end?** A “start” at 99% is ignored.  
 - **Tiny backtracks?** Regressions are clamped to avoid flip‑flopping.  
