@@ -107,9 +107,3 @@ All dependent controls are visually disabled to prevent accidental edits.
 - **Turned Debug to Full but logs are quiet** → Some flags apply on the next run or after a service restart.
 - **Pair modal doesn’t save** → Check your connection to the service and try again.
 - **Errors after saving** → Review your server URL/user/library scope and try a small dry-run first.
-
-### Providers (advanced tuning - enabled for all Pairs!)
-**Plex** — `rating_workers`, `history_workers`, `watchlist_allow_pms_fallback`, `discover query limit`, `write delay (ms)`, `GUID priority` (CSV).
-**Jellyfin** — TLS verify, `watchlist/history/ratings` limits + delays.
-**Trakt** — Watchlist: `use ETag`, `batch size`, `log rate limits`, `freeze details`, `shadow TTL (h)`; Ratings: `per page`, `max pages`, `chunk size`; History: `per page`, `max pages`, `unresolved freeze`.
-**SIMKL** — no extra knobs here.
