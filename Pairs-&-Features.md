@@ -44,11 +44,11 @@ Basic enablement and behavior for “plan-to-watch” items.
 | **Add** | Adds items missing on the target. |
 | **Remove** | Removes items not present on the source. |
 
-**Jellyfin specifics** (no native watchlist)
+**Jellyfin/Emby specifics** (no native watchlist)
 - **Mode** – Choose **Favorites**, **Playlist**, or **Collections** as the watchlist mechanism.
 - **Name** – For playlist/collection mode, set the name (default “Watchlist”).
 
-> Tip: Prefer **Favorites** or **Collections** for simplicity and stability.
+> Tip: Prefer **Favorites** or **Collections**
 
 ---
 
