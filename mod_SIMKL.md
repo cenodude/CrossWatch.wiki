@@ -1,6 +1,6 @@
-# SIMKL Provider — Synchronization Module
+# SIMKL Synchronization Module
 
-This document describes how CrossWatch integrates with **SIMKL** and how the SIMKL provider works under the hood. It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
+This Wiki page describes how CrossWatch integrates with **SIMKL** and how the SIMKL provider works under the hood. It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
 
 > **Please be kind to SIMKL’s API.** SIMKL purposefully limits load to keep the service reliable. **Do not schedule this provider more than once every 12 hours (daily is even better).** The module is built to minimize requests, but aggressive scheduling can still create unnecessary load.
 
