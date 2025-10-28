@@ -16,7 +16,7 @@ Analyzer scans your libraries, finds **broken or missing matches/IDs**, and tell
   - From the **key** (if the key is `tmdb:123`, then TMDb=123 is a decent hint).
   - From **TMDb** and **Trakt** lookups (if you’ve set up API keys).
 
-> Heads-up: Analyzer **does not edit** SIMKL/TRAKT. You fix metadata in **Plex/Jellyfin**, then run a sync again.
+> Heads-up: Analyzer **does not edit** SIMKL/TRAKT. You fix metadata in **Plex/Jellyfin/Emby**, then run a sync again.
 
 ---
 
@@ -32,7 +32,7 @@ Analyzer scans your libraries, finds **broken or missing matches/IDs**, and tell
 - **Search** across title/year/provider/feature.  
 - Toggle **IDs shown/hidden**.  
 - Hit **Analyze** to run checks. The footer shows **Issues: N**.  
-- Click a row to see **suggestions** and **what to do where** (usually: fix in Plex/Jellyfin).
+- Click a row to see **suggestions** and **what to do where** (usually: fix in Plex/Jellyfin/Emby).
 
 **Footer**
 - Shows **Issues: N** (counts **all `missing_peer`** across your configured pairs).
@@ -66,7 +66,7 @@ Rule of thumb: **fix at the source** of your sync pair.
 
 ## What can I do with the info?
 - **Triage fast**: filter by provider/feature and tackle top `missing_peer`s.
-- **Fill smart**: copy suggested ID chips, fix in Plex/Jellyfin.
+- **Fill smart**: copy suggested ID chips, fix in Plex/Jellyfin/Emby.
 - **Verify**: compare footer counts with what you expect after a sync.
 - **Audit**: use `ratings-audit` (API) to spot rating mismatches (PLEX vs TRAKT).
 
