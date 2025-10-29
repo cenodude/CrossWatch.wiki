@@ -34,7 +34,7 @@ Requires the **Webhook** plugin.
 3. **Notification types (enable):**
    - Playback Start
    - Playback Stop
-   - Playback Progress — if you want mid‑play updates
+   - Playback Progress — mid‑play updates;
 4. **Users:** select the Jellyfin user(s) to scrobble.
 5. **Send all properties (ignores template):** **ON** (recommended).
 6. **Request headers:** add one header — **Content-Type: application/json**
@@ -52,7 +52,7 @@ Requires the **Webhook** plugin and **Emby Premiere**.
 4. **Events (enable):**
    - Playback Start
    - Playback Stop
-   - *(Optional)* Playback Progress — mid‑play updates; not required.
+   - Playback Progress — mid‑play updates;
 5. **Users:** select the Emby user(s) to scrobble.
 6. **Headers:** **Content-Type: application/json**
 7. **Save**.
