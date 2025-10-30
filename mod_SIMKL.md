@@ -5,7 +5,7 @@ This Wiki page describes how CrossWatch integrates with **SIMKL** and how the SI
 > **Please be kind to SIMKL’s API.** SIMKL purposefully limits load to keep the service reliable. **Do not schedule this provider more than once every 12 hours (daily is even better).** The module is built to minimize requests, but aggressive scheduling can still create unnecessary load.
 
 ---
-## Capabilities at a Glance
+## Capabilities
 - **Features:** Watchlist, Ratings, History (playlists are not supported).
 - **Auth:** Requires both **API Key** (`simkl-api-key`) and **Access Token** (Bearer).
 - **Delta sync:** SIMKL endpoints support `date_from`; the provider maintains **watermarks** per feature and uses SIMKL **activities** to skip no‑op runs.
@@ -71,7 +71,7 @@ Before building an index, the provider calls **`/sync/activities`** and compares
 - **Shadow cache:** `/config/.cw_state/simkl.watchlist.shadow.json` keeps the last merged snapshot. If activities are unchanged and cache is fresh (<= TTL), it’s reused without calling the API.  
 - **Write endpoints:**  
   - Add: `/sync/add-to-list`  
-  - Remove: `/sync/history/remove` (SIMKL’s remove path is shared)
+  - Remove: `/sync/history/remove`
 - **Unresolved stash:** `/config/.cw_state/simkl.watchlist.unresolved.json` to avoid hammering problematic items.
 - **IDs sent:** Uses best available among `simkl`, `imdb`, `tmdb`, `tvdb` (episodes also provide `show_ids` when necessary).
 
