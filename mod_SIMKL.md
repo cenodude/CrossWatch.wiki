@@ -64,8 +64,7 @@ Before building an index, the provider calls **`/sync/activities`** and compares
 
 ### 1) Watchlist
 - **Read endpoints:**  
-  - Primary: `/sync/all-items/{bucket}/plantowatch` with `extended=full|ids_only`  
-  - Fallback: `/sync/all-items/plantowatch?type={bucket}` (used when the bucket route returns 400/404)
+  - `/sync/all-items/{bucket}/plantowatch` with `extended=full|ids_only`  
 - **Buckets:** `movies`, `shows`, `anime`
 - **Delta:** Uses `date_from` from watermarks to incrementally fetch *additions*.  
   - If activities report **removals**, the provider rebuilds the bucket using `ids_only` (cheap) and updates the watermark.
