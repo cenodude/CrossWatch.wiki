@@ -1,6 +1,6 @@
 # Watcher Scrobbling (Plex & Emby — no Pass/Premiere)
 
-Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions) and maps play/pause/stop to Trakt — no webhooks needed.
+Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions) and maps play/pause/stop to Trakt and/or SIMKL, no webhooks needed.
 
 ---
 ## What it does
@@ -8,23 +8,12 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 - **Emby:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status. 
 - **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
 - Translates activity into **start / pause / stop** events and runs it through the same smart pipeline used by webhooks.
-- Keeps Trakt clean with stabilizers: pause debounce, near-end start suppression, regress tolerance, and smart STOP handling.  
+- Keeps Trakt and SIMKL clean with stabilizers: pause debounce, near-end start suppression, regress tolerance, and smart STOP handling.  
   Defaults: debounce **5s**, suppress start **99%**, regress **5%**, demote STOP **<80%**, hard STOP **@95%**.
 
----
+
 ## Quick start
-1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh.
-2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook**.
-
-4. **Copy the endpoints** shown in the UI and paste them into your server:
-   - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
-   - **Jellyfin**: see **Configure Jellyfin** below.
-   - **Emby**: see **Configure Emby** below.
-
-
----
-## Quick start
-1. **Link Trakt** in CrossWatch (Settings → Authentication → Trakt). Tokens auto-refresh.
+1. **Link Trakt and/or SIMKL** in CrossWatch (Settings → Authentication → Trakt and/or SIMKL). Tokens auto-refresh for Trakt
 2. **Configure Plex and/or Emby** (Settings → Authentication). The Watcher reads these from config.
 3. Go to **Settings → Scrobbler → Watcher** and **Enable** it.
 4. (Optional) Toggle **Autostart** so Watcher runs automatically when CrossWatch starts.
@@ -75,7 +64,7 @@ Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam
 - **Emby mapping:** Uses `ProviderIds` (Imdb/Tmdb/Tvdb) and episode context (`SeriesProviderIds`, `ParentIndexNumber`, `IndexNumber`) when available. Progress is derived from ticks (`PositionTicks`/`RunTimeTicks`).
 - **Progress probe (Plex):** In debug, Watcher can probe `/status/sessions` to refine progress if the alert looked off.
 - **Duplicate/early STOP guards:** Drops duplicates and debounces early STOPs unless past the force-stop threshold.
-- **Trakt side smarts:** If Trakt can’t match an episode by IDs, the sink retries using a GUID/title search as a last resort.
+- **Trakt/SIMKL side smarts:** If Trakt/SIMKL can’t match an episode by IDs, the sink retries using a GUID/title search as a last resort.
 
 ---
 ## Expected behavior
@@ -87,7 +76,7 @@ Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam
 ## Troubleshooting
 - **Watcher not connecting:** Verify **Server URL** and **Token** are set (Plex API / Emby base URL + token).
 - **No scrobbles:** Ensure **Scrobbler → Watcher → Enabled**, **Mode = Watch**, and filters aren’t excluding the user/server.
-- **Wrong item on Trakt:** Ensure your server exposes external IDs. Plex can fall back to search; Emby should provide `ProviderIds`.
+- **Wrong item on Trakt/Simkl:** Ensure your server exposes external IDs. Plex can fall back to search; Emby should provide `ProviderIds`.
 - **Token expired (Trakt):** It refreshes automatically and is persisted when possible.
 
 ---
