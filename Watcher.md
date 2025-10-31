@@ -30,7 +30,7 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 - **provider** - Plex or Emby
 
 when using Trakt you can see realtime what you're watching in Trakt app or website.
-when using SIMKL you can see you stopped/paused sessions at https://simkl.com/7649769/history/playback-progress-manager/
+when using SIMKL you can see you stopped/paused sessions at the [SIMKL website](https://simkl.com/7649769/history/playback-progress-manager/)
 Manage your playback progress pause\stop data for unfinished watches. At the moment SIMKL does not provide realtime status in SIMKL app or website.
 
 ### Filters (Plex & Emby)
