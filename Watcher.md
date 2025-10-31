@@ -24,6 +24,11 @@ Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watc
 ---
 ## UI fields
 
+<img width="765" height="84" alt="image" src="https://github.com/user-attachments/assets/91f8199d-5f16-4723-876c-9bfe3376a63d" />
+
+- **sink** - trakt, SIMKL or both 
+- **provider** - Plex or Emby
+
 ### Filters (Plex & Emby)
 - **Username whitelist** – only scrobble listed users. Supports plain names and IDs: `id:<accountID>` or `uuid:<accountUUID>`.
 - **Server UUID** – restrict to one server. Plex can auto-fill from incoming events; Emby’s watcher auto-detects the server ID.
