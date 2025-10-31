@@ -71,7 +71,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - Stale UI data after long runs: **Ctrl+F5** again.
 - **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://<IP>:32400` to avoid SSL issues. Still blank? Hard-refresh.
 - **Emby webhooks** require **Emby Premiere**. If you don’t have it, use the **Watcher** instead.
-- **SIMKL & Jellyfin/Emby** integrations are still maturing; edge cases are expected.
+- **Jellyfin/Emby** integrations are still maturing; edge cases are expected.
 - **Statistics** may not always display the exact numbers yet.
 
 ---
