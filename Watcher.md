@@ -1,4 +1,4 @@
-# Watcher Scrobbling (Plex & Emby — no Pass/Premiere)
+# Watcher Scrobbling (Plex & Emby, no Pass/Premiere required)
 
 Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions) and maps play/pause/stop to Trakt and/or SIMKL, no webhooks needed.
 
