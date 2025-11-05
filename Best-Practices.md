@@ -14,9 +14,6 @@
     - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin) -   Possible, but expect quirks
     - Tracker → media server: **Not recommended** - Media-server backups are tricky—proceed only if you’re 100% sure.
 
-> **Heads-up:** I can’t stress this enough—don’t run constant **History** sync alongside **Webhook** and/or **Watcher**.  
-> Use History **once** to seed, then switch to Webhook/Watcher for ongoing updates. Running both in parallel makes no sense unless you have very specific needs.
-
 *If in doubt, keep it one-way. Shiny toggles are not a strategy.*
 
 ## Generic
