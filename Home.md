@@ -24,7 +24,7 @@
           <li><strong>Trackers:</strong>
             <img alt="SIMKL" src="https://img.shields.io/badge/SIMKL-0AAEEF?labelColor=1f2328" />
             &nbsp;<img alt="Trakt" src="https://img.shields.io/badge/Trakt-ED1C24?logo=trakt&logoColor=white&labelColor=1f2328" />
-            &nbsp;<img alt="MDBList" src="https://img.shields.io/badge/MDBList-00C853?labelColor=1f2328" />
+            &nbsp;<img alt="MDBList" src="https://img.shields.io/badge/MDBList-3B73B9?labelColor=1f2328" />
           </li>
           <li><strong>Media servers:</strong>
             <img alt="Plex" src="https://img.shields.io/badge/Plex-FFA620?logo=plex&logoColor=black&labelColor=1f2328" />
@@ -36,6 +36,7 @@
     </tr>
   </table>
 </div>
+
 
 ---
 ## 🧩 Architecture
