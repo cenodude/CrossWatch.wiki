@@ -20,6 +20,9 @@ Approve the app (OAuth or device PIN). You get a **long‑lived access token**. 
 ## Trakt
 Approve the app in your browser. If access is revoked or expired, reconnect. We attempt **automatic refresh** where supported.
 
+## Mdblist
+Connect your API, that's it.
+
 ---
 ## Where credentials live
 Tokens are stored **locally**. You can remove a connection at any time; the next sync will prompt you to sign in again.
