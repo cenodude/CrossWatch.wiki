@@ -1,6 +1,6 @@
 # How it works — Auth & Tokens
 
-- Connect each provider once (**Plex, Jellyfin, Emby, Trakt, SIMKL**).
+- Connect each provider once (**Plex, Jellyfin, Emby, Trakt, SIMKL and Mdblist**).
 - We store a token locally and use it for API calls during sync.
 - If a token dies, you’ll reconnect. No drama.
 
