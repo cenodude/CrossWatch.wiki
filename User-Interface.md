@@ -26,9 +26,8 @@
 - **Features** – Enable per pair: Watchlist, History, Ratings, Playlists.
   - For each feature, choose whether **Add** and/or **Remove** is allowed.
 
-<img width="796" height="232" alt="image" src="https://github.com/user-attachments/assets/24860da8-f057-4825-b6e2-748f15172fbc" />
+<img width="788" height="236" alt="image" src="https://github.com/user-attachments/assets/704463da-3455-46ff-be81-9bf64f664a03" />
 <img width="830" height="580" alt="image" src="https://github.com/user-attachments/assets/ac81493d-445f-45f2-aead-7234a217ecef" />
-
 
 ## Important knobs you’ll see
 - **Debug level** – How chatty logs are.
