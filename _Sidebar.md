@@ -11,6 +11,7 @@
   * [[mod_EMBY|mod_EMBY]]
   * [[mod_TRAKT|mod_TRAKT]]
   * [[mod_SIMKL|mod_SIMKL]]
+  * [[mod_MDBLIST|mod_MDBLIST]]
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
