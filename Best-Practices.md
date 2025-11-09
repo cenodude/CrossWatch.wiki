@@ -44,6 +44,15 @@ These are **not** the same job.
   - **Ghost history:** “watched” appears later when you finally add the file, out of context.
   - **Flip-flops:** items come/go with rescans; history toggles unpredictably.
 
+## Why **Media Server → Media Server** is fragile (and when it’s okay)
+
+- **Backup first.** Make a backup of each server’s **database/app data** before you sync (Plex, Jellyfin, Emby). Test you can **restore** it. If you can’t restore, don’t do two-way. Risks: lost/overwritten watched history, ratings, and lists if IDs shift.
+- **Not actually the same library.** Different folders, editions/cuts, partial seasons, extras, 4K vs 1080p. A “mirror” is a myth; things **drift** as soon as paths or editions differ.
+- **ID mismatches = chaos.** Plex GUIDs, Jellyfin/Emby IDs, TMDB/TVDB/IMDb remaps, season/episode offsets, specials vs. regular seasons. Small mismatch → **big, silent mis-writes** to the wrong item.
+- **Cascade mistakes.** One bad match on Server A copies to B; later rematch on A makes B look “wrong,” you “fix” B, then A flips back. Hello **yo-yo**.
+
+> Tip: Prefer **one-way** sync with a single source of truth. Two-way only if you’ve backed up, tested restore, **and accept the risks.**
+
 ---
 ## 1) Watchlist Sync
 - **Start simple:** configure **one-way** from your tracker → server (or vice versa). Verify adds/removes are expected.
