@@ -1,22 +1,25 @@
-# MDBList Synchronization Module
+# MDBList Synchronization Module (CrossWatch)
 
-This module integrates **MDBList** with CrossWatch’s sync engine. It can **index** your state on MDBList (**watchlist**, **ratings**) and **apply changes** (add/remove watchlist items, upsert/unrate ratings). It’s designed to be **idempotent**, **rate‑limit aware**, and **observable** via structured logs and per‑feature progress.
+> **⚠️ Important:** MDBList currently provides **no backup/import/export** for user data. Use writes and deletes **with caution** 
 
+This module integrates **MDBList** with CrossWatch’s sync engine. It can **index** MDBList state (**watchlist**, **ratings**) and **apply changes** (add/remove watchlist items, upsert/unrate ratings). It’s idempotent, rate‑limit aware, and emits structured logs + progress ticks.
+  
 ---
 ## Capabilities
 - **Bidirectional sync** (engine decides direction per pair).
 - **Present‑state indexing** for:
-  - **Watchlist**: `GET /watchlist/items` (paged via `limit/offset`, supports `unified=1`).
-  - **Ratings**: `GET /sync/ratings` (paginated; movies + shows).
+  - **Watchlist** – `GET /watchlist/items`
+  - **Ratings** – `GET /sync/ratings` (paginated; **movies**, **shows**, **seasons**, **episodes**).
 - **Writes**:
-  - **Watchlist**: `POST /watchlist/items/add` and `POST /watchlist/items/remove`.
-  - **Ratings**: `POST /sync/ratings` and `POST /sync/ratings/remove` (1–10 scale).
-- **Provides IDs**: normalization exposes `ids` with keys: `imdb`, `tmdb`, `tvdb`, and `mdblist` (internal). Watchlist writes use **IMDb/TMDb** only.
-- **Instrumentation**: all HTTP calls flow through a retry wrapper; snapshot progress uses a feature‑scoped progress factory.
+  - **Watchlist** – `POST /watchlist/items/add`, `POST /watchlist/items/remove`.
+  - **Ratings** – `POST /sync/ratings`, `POST /sync/ratings/remove` (1–10 scale; supports movies/shows/seasons/episodes).
+- **IDs normalized**: `imdb`, `tmdb`, `tvdb`. Watchlist writes send **IMDb/TMDb** only.
+- **Instrumentation**: all HTTP calls use a retry wrapper; snapshot progress emits per‑feature ticks.
+
+> **Update (2025‑11‑11):** MDBList fixed a server‑side bug where **show‑level ratings** were ignored. Show ratings now index and upsert correctly.
 
 ---
 ## Configuration
-
 ```json
 {
   "mdblist": {
@@ -33,16 +36,19 @@ This module integrates **MDBList** with CrossWatch’s sync engine. It can **ind
   }
 }
 ```
-
 > The module refuses to start without `mdblist.api_key`.
 
 ---
 ## Data model
-Canonical, minimal items keyed by external IDs:
+Canonical minimal items keyed by external IDs:
 
 - **Common IDs**: `imdb`, `tmdb`, `tvdb` (plus `mdblist` when present).
 - **Watchlist item** → `{ "type": "movie|show", "ids": {...}, "title": "...", "year": 2024 }` (title/year when derivable).
-- **Rating item** → `{ "type": "movie|show", "ids": {...}, "rating": 1..10, "rated_at": "ISO-8601Z?" }`.
+- **Rating items** (normalized):
+  - Movie → `{ "type": "movie", "ids": {...}, "rating": 1..10, "rated_at": "ISO-8601Z?" }`
+  - Show → `{ "type": "show", "ids": {...}, "rating": 1..10, "rated_at": "ISO-8601Z?" }`
+  - Season → `{ "type": "season", "ids": {...(tmdb|tvdb or show ids)}, "season": N, "rating": 1..10, "rated_at": "?" }`
+  - Episode → `{ "type": "episode", "ids": {...(tmdb|tvdb or show ids)}, "season": S, "number": E, "rating": 1..10, "rated_at": "?" }`
 
 ---
 ## Watchlist
@@ -50,7 +56,7 @@ Canonical, minimal items keyed by external IDs:
 ### Index
 - `GET /watchlist/items` with `limit`, `offset`, `unified=1`.
 - Rows normalize to minimal items; keys prefer `imdb|tmdb|tvdb|mdblist`, fallback to `title|year` only if needed.
-- **Shadow cache**: `/config/.cw_state/mdblist_watchlist.shadow.json` (TTL in hours; optional validation via a live “peek”).
+- **Shadow cache**: `/config/.cw_state/mdblist_watchlist.shadow.json` (TTL in hours; optional live validation).
 - **Unresolved**: `/config/.cw_state/mdblist_watchlist.unresolved.json` freezes repeated failures (`not_found`, invalid ids). Successful runs thaw matches.
 
 ### Add / Remove
@@ -59,45 +65,50 @@ Canonical, minimal items keyed by external IDs:
   ```json
   { "movies": [{ "imdb": "tt123", "tmdb": 123 }], "shows": [{ "imdb": "tt456", "tmdb": 456 }] }
   ```
-- Only **IMDb/TMDb** are sent for writes. Results aggregate `added/existing` or `deleted/removed`. `not_found.*` are frozen with hints. Shadow is **busted** after successful writes.
+- Only **IMDb/TMDb** are sent for writes. Results aggregate `added/existing` or `deleted/removed`. Shadow is **busted** after successful writes.
 
 ---
 ## Ratings
 
-> Heads-up: MDBList **does not support episodes for ratings**. Only **movies** and **shows**.
-
 ### Index
-- `GET /sync/ratings` (paginated). Merges movies + shows into a single keyed map, keeping the newest `rated_at` per key.
+- `GET /sync/ratings` (paginated). MDBList returns:
+  - `movies[]`
+  - `shows[]` (each may include `seasons[].episodes[]`)
+  - Top‑level `seasons[]` and `episodes[]` (server convenience)
+- The module flattens all four into a keyed map, keeping the newest `rated_at` per key.
 - Cache: `/config/.cw_state/mdblist_ratings.index.json` for faster subsequent runs.
 - Page size: `ratings_per_page` (default 200).
 
 ### Upsert / Unrate
 - **Endpoints:** `POST /sync/ratings` and `POST /sync/ratings/remove`.
+- **Supported kinds:** movies, shows, seasons, episodes.
 - **Rules:** rating must be **1–10**; optional `rated_at` respected.
+- **IDs:**
+  - Show‑level: send `imdb|tmdb|tvdb` on the **show**.
+  - Season‑level: send `tmdb|tvdb` on season if available; otherwise the **show** ids plus `number` are accepted.
+  - Episode‑level: send `tmdb|tvdb` on episode if available; otherwise **show** ids with `season` + `number`.
 - Batches chunked via `ratings_chunk_size` with adaptive delay `ratings_write_delay_ms` and backoff on `429/503` up to `ratings_max_backoff_ms`.
 - Cache is updated or pruned after successful writes.
 
 ---
 ## Logging & Observability
-- Feature‑scoped logs: `[MDBLIST:watchlist] …` / `[MDBLIST:ratings] …` when `CW_DEBUG` or `CW_MDBLIST_DEBUG` are set.
-- Health: single `GET /watchlist/items` reports `status`, `latency_ms`, rate‑limit headers, and `retry_after` on throttle. Feature flags reflect module presence.
+- Feature logs: `[MDBLIST:watchlist] …` / `[MDBLIST:ratings] …` when `CW_DEBUG` or `CW_MDBLIST_DEBUG` are set.
+- Health: pings endpoints to report `status`, `latency_ms`, rate‑limit headers, and `retry_after` on throttle.
 - Progress ticks emitted via the snapshot progress factory.
 
 ---
 ## Rate limits & Retries
-- All requests go through a shared `request_with_retries` helper (timeouts + exponential backoff).
+- All requests use the shared `request_with_retries` helper (timeouts + exponential backoff).
 - `X-RateLimit-*` and `Retry-After` are honored. Ratings writes back off on `429/503` and resume chunking.
 
 ---
 ## Edge cases & Behavior
 - **Missing API key** → init fails, health `down`.
-- **IDs** → watchlist writes require **IMDb/TMDb**; TVDb is read for normalization but not sent in write payloads.
+- **IDs** → watchlist writes require **IMDb/TMDb**; TVDb is read for normalization but not sent for watchlist writes.
 - **De‑duplication** → ratings index keeps the newest `rated_at` per key; write batches de‑dupe by chunk.
 - **Timestamps** → `rated_at` normalized to ISO‑8601 Z when provided.
 - **Scope** → **History** and **Playlists** are not implemented for MDBList.
 
 ---
-## Troubleshooting
-- **401/403 on health**: verify `mdblist.api_key`.
-- **Repeated `not_found`**: ensure source items have **IMDb/TMDb** IDs; MDBList must recognize the title for watchlist writes.
-- **Slow ratings scans**: raise `ratings_per_page` moderately; tune `ratings_chunk_size` and `ratings_write_delay_ms` if you hit throttling.
+## Safety note
+MDBList offers **no data export/import or backup tools**. If you push ratings/watchlist data here, **keep a copy** (e.g., CrossWatch `state.json` exports, CSV elsewhere).
