@@ -37,20 +37,37 @@
   </table>
 </div>
 
+---
+
+<h2 align="center">🧩 Architecture</h2>
+
+<div align="center">
+  <table style="margin:0 auto;text-align:left;">
+    <tr>
+      <td width="60%" valign="top">
+        <ul>
+          <li><strong>FastAPI</strong> backend (<code>crosswatch.py</code>) at port <code>8787</code></li>
+          <li><strong>FastAPI</strong> frontend (<code>FastAPI.py</code>)</li>
+          <li><strong>Vanilla JS/CSS</strong> UI served from <code>/assets/</code></li>
+          <li>Pluggable <strong>providers</strong>:
+            <ul>
+              <li><code>auth</code> (Plex, Jellyfin, Emby, SIMKL, TRAKT, Mdblist)</li>
+              <li><code>sync</code> (PLEX ⇄ Jellyfin ⇄ Emby ⇄ SIMKL ⇄ TRAKT ⇄ Mdblist)</li>
+              <li><code>metadata</code> (TMDb enrichment)</li>
+            </ul>
+          </li>
+          <li>All state/config stored as JSON in <code>CONFIG_BASE</code></li>
+        </ul>
+      </td>
+      <td width="40%" valign="top" align="center">
+        <img width="268" height="408" alt="architecture diagram" src="https://github.com/user-attachments/assets/c3461874-e1e3-4b3a-b4ed-c4fab0e7bc5b" />
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
-## 🧩 Architecture
 
-- **FastAPI** backend (`crosswatch.py`) at port `8787`
-- **FastAPI** frontend (`FastAPI.py`)
-- **Vanilla JS/CSS** UI served from `/assets/`
-- Pluggable **providers**:  
-  - `auth` (Plex, Jellyfin, Emby, SIMKL, TRAKT, Mdblist)
-  - `sync` (PLEX ⇄ Jellyfin ⇄ Emby ⇄ SIMKL ⇄ TRAKT ⇄ Mdblist)
-  - `metadata` (TMDb enrichment)
-- All state/config stored as JSON in `CONFIG_BASE`
-
----
 ## ⚠️ Limitations
 CrossWatch is intentionally lightweight: no database, JSON files only. That keeps it simple but caps scale.
 - **Not for very large libraries.** JSON state and provider rate limits become the bottleneck.
@@ -71,7 +88,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - Some UI sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** (Windows) for a clean reload.
 - Sync progress bar can behave oddly due to real-time updates. **Ctrl+F5** helps.
 - Stale UI data after long runs: **Ctrl+F5** again.
-- **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://<IP>:32400` to avoid SSL issues. Still blank? Hard-refresh.
+- **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://&lt;IP&gt;:32400` to avoid SSL issues. Still blank? Hard-refresh.
 - **Emby webhooks** require **Emby Premiere**. If you don’t have it, use the **Watcher** instead.
 - **Jellyfin/Emby/Mdblist** integrations are still maturing; edge cases are expected.
 - **Statistics** may not always display the exact numbers yet.
