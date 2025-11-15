@@ -15,13 +15,7 @@
 - **Ratings** – Typically 1–10; removing may affect list membership on some services.
 - **Playlists** – Ordered; may need to create and then append unique items.
 
-## Provider specifics (high level)
-- **Jellyfin** – External IDs may be sparse. A write-through shadow helps avoid repeated re-adds. Post-write reads can lag; merge live index with shadow.
-- **Plex** – Scope by user/libraries. Prefer external IDs when available; title+year as a fallback.
-- **SIMKL** – Activity timestamps enable efficient deltas; force a fresh read after recent changes to avoid stale caches.
-- **Trakt** – Last-activity stamps support incrementals; refresh reads after writes to avoid stale cache responses.
-
-## Knobs for stability
+## settings for stability
 - **Snapshot cache** for present reads.
 - **Batch size & pause** for writes.
 - **Shadows/Tombstones** to prevent flip-flopping.
