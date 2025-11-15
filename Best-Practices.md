@@ -26,7 +26,7 @@
 - **Scope:** only enable what you actually need, not everything CrossWatch can do.
 
 ## Trackers vs. Media Servers: Different Jobs, Different Flows
-A **tracker** (SIMKL, Trakt) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it, across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
+A **tracker** (SIMKL, Trakt, MDBlist) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it, across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
 
 These are **not** the same job.
 
@@ -36,7 +36,7 @@ These are **not** the same job.
 - Multiple servers? Doesn’t matter, **one tracker** keeps the full picture.
 - Ratings entered on the server can feed the tracker’s **global ecosystem**.
 
-## Why **Tracker → Media Server** usually backfires and therefore not recommended
+## Why **Tracker → Media Server** can backfires for history/ratings and therefore not recommended
 - The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
 - **Superset → subset problem (missing items on the server):**
   A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV), a **superset** of titles. Your media server only knows **what’s on disk**, a **subset**.  
