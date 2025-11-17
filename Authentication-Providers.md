@@ -17,12 +17,13 @@ Sign in and approve the app. We store your **account token** (not your password)
 
 ![Plex connection screen](https://github.com/user-attachments/assets/88d19074-d979-4a23-8f12-ce94dce725ad)
 
-1. Step 1: Click on **CONNECT PLEX**.
-2. Step 2: A new tab/browser will open with Plex to enter the PIN. Copy/paste the PIN from the **Link code (PIN)** field.
-3. Step 3: Within ~10 seconds the **Current Token** should have a value. If not, repeat step 1 after 5 minutes.
-4. Step 4: Click on **Settings**.
-5. Step 5: Make sure your **Server URL**, **Username** and **Account ID** are filled in. For PMS owner this should be **ID 1**.
-6. Step 6: Click on **Load Libraries**. If you see your libraries, you're good to go. Click on the **Save** button.
+**Below are the required steps.**
+1. Click on **CONNECT PLEX**.
+2. A new tab/browser will open with Plex to enter the PIN. Copy/paste the PIN from the **Link code (PIN)** field.
+3. Within ~10 seconds the **Current Token** should have a value. If not, repeat step 1 after 5 minutes.
+4. Click on **Settings**.
+5. Make sure your **Server URL**, **Username** and **Account ID** are filled in. For PMS owner this should be **ID 1**.
+6. Click on **Load Libraries**. If you see your libraries, you're good to go. Click on the **Save** button.
 
 *Tip: if you have issues, use your local server IP address, such as `http://192.168.1.1:32400`.*
 
