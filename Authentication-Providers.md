@@ -6,7 +6,17 @@
 
 ---
 ## Jellyfin
-Connect with your **Server URL** and a **User token** (or generate from username/password). Pick the correct **user** and (optionally) **library scope**. If things get weird, re‑generate the token and verify the URL.
+
+Connect with your **Server URL** and a **user token** (or generate one from username/password). Pick the correct **user** and (optionally) **library scope**. If things get weird, regenerate the token and verify the URL.
+
+![Jellyfin connection screen](https://github.com/user-attachments/assets/eab7d3b8-bb23-4cea-80ea-b728878a430a)
+
+**Required steps**
+1. Fill in your **Server URL**, **Username**, and **Password**.
+2. Click **Sign In**; you should see the *Jellyfin Connected* banner. If not, repeat step 1.
+3. Click **Settings**.
+4. Make sure your **Server URL**, **Username**, and **User ID** are filled in. Click **Auto-Fetch** to retrieve your User ID.
+5. If you don’t see your libraries, click **Load Libraries**. If you see your libraries, you're good to go. Click the **Save** button.
 
 ## Emby
 
@@ -27,7 +37,7 @@ Sign in and approve the app. We store your **account token** (not your password)
 
 ![Plex connection screen](https://github.com/user-attachments/assets/88d19074-d979-4a23-8f12-ce94dce725ad)
 
-**Below are the required steps.**
+**Required steps**
 1. Click on **CONNECT PLEX**.
 2. A new tab/browser will open with Plex to enter the PIN. Copy/paste the PIN from the **Link code (PIN)** field.
 3. Within ~10 seconds the **Current Token** should have a value. If not, repeat step 1 after 5 minutes.
