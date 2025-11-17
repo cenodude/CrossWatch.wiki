@@ -9,7 +9,17 @@
 Connect with your **Server URL** and a **User token** (or generate from username/password). Pick the correct **user** and (optionally) **library scope**. If things get weird, re‑generate the token and verify the URL.
 
 ## Emby
-Same playbook as Jellyfin. Use your **Server URL** and **API key / User token**. Select the right **user** and (optionally) **library scope**. If requests fail, issue a new token from the dashboard and confirm the base URL (HTTP/HTTPS) is reachable from CrossWatch.
+
+Same playbook as Jellyfin: use your **Server URL** and **API key / user token**. Select the right **user** and (optionally) **library scope**. If requests fail, issue a new token from the dashboard and confirm the base URL (HTTP/HTTPS) is reachable from CrossWatch.
+
+![Emby connection screen](https://github.com/user-attachments/assets/0af1c3ba-8d14-4ee5-84cb-b930d85d997a)
+
+**Required steps**
+1. Fill in your **Server URL**, **Username**, and **Password**.
+2. Click **Sign In**; you should see the *Emby Connected* banner. If not, repeat step 1.
+3. Click **Settings**.
+4. Make sure your **Server URL**, **Username**, and **User ID** are filled in. Click **Auto-Fetch** to retrieve your User ID.
+5. If you don’t see your libraries, click **Load Libraries**. If you see your libraries, you're good to go. Click the **Save** button.
 
 ## Plex
 
