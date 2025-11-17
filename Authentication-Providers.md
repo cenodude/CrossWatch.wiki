@@ -9,7 +9,7 @@
 
 Connect with your **Server URL** and a **user token** (or generate one from username/password). Pick the correct **user** and (optionally) **library scope**. If things get weird, regenerate the token and verify the URL.
 
-![Jellyfin connection screen](https://github.com/user-attachments/assets/eab7d3b8-bb23-4cea-80ea-b728878a430a)
+![Jellyfin connection screen](https://github.com/user-attachments/assets/f6e4c9f6-ffaf-48be-a4c5-f4f619d922bd)
 
 **Required steps**
 1. Fill in your **Server URL**, **Username**, and **Password**.
