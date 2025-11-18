@@ -118,9 +118,21 @@ This cannot happen:
 
 ---
 ## 5. Troubleshooting
-**I still see insight dashboard has a large amount of ratings/history.
+**I still see insight dashboard has a large amount of ratings/history.**
 - Because the Insights dashboard is built around the orchestrator instead of individual pairs, this affects what it shows. For example, if you have no whitelist at server level but do have a whitelist in a pair, the Insights dashboard will still show all items
 - Best is to match server-level whitelisting with your pair-level whitelisting as close as possible.
+
+**I have whitelisting in a pair, but it doesn’t seem to work?**
+- Check your `config.json` for that pair and make sure you have a `libraries` block in **history** and/or **ratings**, for example:
+  ```json
+"pairs": [
+  ...
+  ...
+  "libraries": {
+    "PLEX": [
+      "9"
+    ]
+  }
 
 **I don’t see some libraries in the Pair modal.**
 - Check server-level whitelist in **Settings → Authentication Providers**.
