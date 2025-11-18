@@ -119,7 +119,7 @@ This cannot happen:
 ---
 ## 5. Troubleshooting
 **I still see insight dashboard has a large amount of ratings/history.
-- Insight dashboards depends on state.json and thats maintained by the orchestrator. If you dont have any whitelisting on server-level (auth Providers) you still see all the items.
+- Because the Insights dashboard is built around the orchestrator instead of individual pairs, this affects what it shows. For example, if you have no whitelist at server level but do have a whitelist in a pair, the Insights dashboard will still show all items
 - Best is to match server-level whitelisting with your pair-level whitelisting as close as possible.
 
 **I don’t see some libraries in the Pair modal.**
