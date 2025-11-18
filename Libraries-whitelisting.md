@@ -1,0 +1,139 @@
+# Whitelisting – Controlling which libraries are synced
+
+Whitelisting tells CrossWatch **which libraries to touch** for each provider and feature.
+
+You have two layers:
+1. **Server-level whitelist** – lives in provider settings; applies to **all pairs** that use that provider.
+2. **Pair-level whitelist** – lives in the pair modal; applies only to **that specific pair**.
+
+If you never touch any whitelist, CrossWatch will try to see **all libraries** it can reach for a provider.
+
+---
+## Why whitelisting exists
+- You don’t want CrossWatch to crawl **20 libraries** if you only care about *Movies* and *TV-Shows*.
+- Some libraries (e.g. *Live TV*, *Music*, *Photos*) are noise for history/ratings.
+- Large libraries cost time and API calls.
+
+Whitelists keep sync focused and predictable.
+
+---
+## 1. Server-level whitelisting (provider settings)
+Server-level whitelists live in **Settings → Authentication Providers** **for Plex, Emby and Jellyfin.**
+
+They define, per authentication provider and per feature (currently **history** and **ratings**):
+- Which libraries CrossWatch is **allowed** to use for that provider.
+- What becomes the **default scope** for all Pairs using that provider.
+
+### How to set server-level whitelists
+
+For **Plex / Jellyfin / Emby**:
+
+1. Go to **Settings → Authentication Providers → [Plex | Jellyfin | Emby]**.
+2. Make sure the server / user is connected.
+3. Click **Load Libraries**.
+4. Use the **chips** under **History** and **Ratings** to pick the libraries you want.
+5. Click **Save**.
+
+What the values mean:
+- `libraries` **empty**  
+  → *No server-level filtering*. All visible libraries for that provider can be used by Pairs.
+- `libraries` contains IDs (e.g. `["19","3"]`)  
+  → Only those libraries are allowed for that provider/feature.
+
+These whitelists are used by the orchestrator and by the pair UI.
+
+---
+## 2. Pair-level whitelisting (per sync pair)
+
+Pair-level whitelists live inside the **Pair configuration modal**.
+
+You’ll see a block like:
+
+> **Pair library whitelist**  
+> Empty = use server-level whitelist.
+
+With rows for:
+
+- **History**
+- **Ratings**
+
+and chips for each library (Films, Kids, Anime, etc.).
+
+### How to use pair-level whitelists
+1. Go to **Pairs**.
+2. Click **Edit** on the pair you care about (e.g. `PLEX → SIMKL`).
+3. Click on **Providers** and then **Plex, Emby or Jellyfin**
+4. Click **Load Libraries** if it isnt populated allready.
+5. For **History** and/or **Ratings**, click the chips to toggle them **on/off**.
+6. Save the pair.
+
+Pair-level selection is stored inside the pair config and only applies to that one pair.
+
+---
+## 3. How server- and pair-level whitelists interact
+
+Think of it as:
+> **Server-level = maximum allowed scope**  
+> **Pair-level = per-pair subset**
+
+The orchestrator effectively uses:
+
+> `libraries_used_for_pair = intersection(server_whitelist, pair_whitelist or all_server_allowed)`
+
+### Use Cases
+**1) No server whitelist, no pair whitelist**
+
+- Server `libraries` = empty/missing.
+- Pair whitelist row left empty.
+
+Result:  
+➡️ All libraries for that provider are used for that feature.
+
+---
+**2) Server whitelist set, pair whitelist empty**
+
+- Server `libraries = ["19","3"]`.
+- Pair whitelist row left empty.
+
+Result:  
+➡️ Pair uses **all libraries from the server-level whitelist** (19 and 3).  
+➡️ Nothing outside the server whitelist can be used.
+
+---
+**3) Server whitelist set, pair whitelist set**
+
+- Server `libraries = ["19","3"]`.
+- In the pair you only enable library `19`.
+
+Result:  
+➡️ Pair uses only **library 19**.  
+➡️ Library 3 is allowed globally, but not for this pair.
+
+---
+**4) Pair tries to pick a library outside server-level scope**
+
+This cannot happen:
+- The pair modal only shows libraries that are allowed by the **server-level whitelist**.
+- If you want a library to show up in a pair, you must first allow it in the provider settings.
+
+---
+## 5. Troubleshooting
+
+**I don’t see some libraries in the Pair modal.**
+- Check server-level whitelist in **Settings → Authentication Providers**.
+- If a library is not enabled there, it won’t appear at pair level.
+
+**Sync ignores a library even though it appears in the pair.**
+
+- Confirm:
+  - Library is selected in **provider settings** *and*
+  - Library chip is **on** in the **Pair library whitelist**.
+- Re-run sync and check logs for the provider; whitelisting is logged as part of the query.
+
+**I want to reset and let CrossWatch see everything again.**
+- In provider settings, clear all selected libraries for that feature so `libraries` becomes `[]`.
+- In each pair, clear the Pair whitelist for that feature (no chips selected).
+- Save and re-run sync.
+
+---
+Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact.
