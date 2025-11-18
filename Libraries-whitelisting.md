@@ -125,19 +125,19 @@ This cannot happen:
 **I have whitelisting in a pair, but it doesn’t seem to work?**
 - Check your `config.json` for that pair and make sure you have a `libraries` block in **history** and/or **ratings**, for example:
   ```json
-"pairs": [
-  ...
-  ...
-  "libraries": {
-    "PLEX": [
-      "9"
-    ]
-  }
-
-**I don’t see some libraries in the Pair modal.**
-- Check server-level whitelist in **Settings → Authentication Providers**.
-- If a library is not enabled there, it won’t appear at pair level.
-
+  "pairs": [
+    {
+      "source": "PLEX",
+      "target": "SIMKL",
+      "features": {
+        "history": {
+          "enable": true,
+          "add": true,
+          "remove": false,
+          "libraries": {
+            "PLEX": [
+              "9"         <-- check for a number!
+ 
 **Sync ignores a library even though it appears in the pair.**
 
 - Confirm:
