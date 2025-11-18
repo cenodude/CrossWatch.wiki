@@ -85,18 +85,6 @@ Add-only synchronization of plays.
 
 > Deletions are deliberately disabled to avoid accidental loss of history.
 
----
-
-### Playlists (experimental)
-Sync of ordered lists.
-
-| Control | What it does |
-|---|---|
-| **Enable** | Turns playlists sync on/off. |
-| **Add** | Adds missing items to playlists. |
-| **Remove** | Removes items not present on the source. |
-
-> Marked **Experimental** — behavior may evolve over time.
 
 ---
 
