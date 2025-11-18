@@ -151,4 +151,4 @@ This cannot happen:
 - Save and re-run sync.
 
 ---
-Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you have pair specific requirements, than add whitelisting at server-level. Add both whitelisting at server-level and Pair-level if you need more customization.
+Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you dont have pair specific requirements, than only add whitelisting at server-level. Only add both whitelisting at server-level and Pair-level if you need more customization. Best is whitelisting on server-level as you will lose correct insight on the dashboard when using pair-level whitelisting.
