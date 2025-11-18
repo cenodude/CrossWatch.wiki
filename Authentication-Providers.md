@@ -2,7 +2,6 @@
 
 - Connect each provider once (**Plex, Jellyfin, Emby, Trakt, SIMKL and MDBList**).
 - We store a token locally and use it for API calls during sync.
-- If a token dies, you’ll reconnect. No drama.
 
 ---
 ## Jellyfin
