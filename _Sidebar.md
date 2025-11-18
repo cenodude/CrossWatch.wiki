@@ -15,6 +15,7 @@
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
+* [[Library whitelisting]]
 * [[Scheduling]]
 * [[Scrobbler]]
   * [[Webhook|Webhook]]
