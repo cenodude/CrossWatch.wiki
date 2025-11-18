@@ -118,6 +118,9 @@ This cannot happen:
 
 ---
 ## 5. Troubleshooting
+**I still see insight dashboard has a large amount of ratings/history.
+- Insight dashboards depends on state.json and thats maintained by the orchestrator. If you dont have any whitelisting on server-level (auth Providers) you still see all the items.
+- Best is to match server-level whitelisting with your pair-level whitelisting as close as possible.
 
 **I don’t see some libraries in the Pair modal.**
 - Check server-level whitelist in **Settings → Authentication Providers**.
@@ -136,4 +139,4 @@ This cannot happen:
 - Save and re-run sync.
 
 ---
-Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact.
+Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you have pair specific requirements, than add whitelisting at server-level. Add both whitelisting at server-level and Pair-level if you need more customization.
