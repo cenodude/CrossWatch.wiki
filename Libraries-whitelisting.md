@@ -8,6 +8,8 @@ You have two layers:
 
 If you never touch any whitelist, CrossWatch will try to see **all libraries** it can reach for a provider.
 
+**Important: ** server-level is maintained by the orchestrator and pair-level by the sync modules/adapters. 
+
 ---
 ## Why whitelisting exists
 - You don’t want CrossWatch to crawl **20 libraries** if you only care about *Movies* and *TV-Shows*.
@@ -40,7 +42,7 @@ What the values mean:
 - `libraries` contains IDs (e.g. `["19","3"]`)  
   → Only those libraries are allowed for that provider/feature.
 
-These whitelists are used by the orchestrator and by the pair UI.
+These whitelists are used by the orchestrator and will follow the selections for the pair UI.
 
 ---
 ## 2. Pair-level whitelisting (per sync pair)
@@ -57,7 +59,7 @@ With rows for:
 - **History**
 - **Ratings**
 
-and chips for each library (Films, Kids, Anime, etc.).
+and chips for each library (Movies, Kids, etc.).
 
 ### How to use pair-level whitelists
 1. Go to **Pairs**.
@@ -73,18 +75,11 @@ Pair-level selection is stored inside the pair config and only applies to that o
 ## 3. How server- and pair-level whitelists interact
 
 Think of it as:
-> **Server-level = maximum allowed scope**  
-> **Pair-level = per-pair subset**
-
-The orchestrator effectively uses:
-
-> `libraries_used_for_pair = intersection(server_whitelist, pair_whitelist or all_server_allowed)`
+> **Server-level = maximum allowed scope** maintained by the orchestrator
+> **Pair-level = per-pair subset** maintained by each sync module/adapter
 
 ### Use Cases
 **1) No server whitelist, no pair whitelist**
-
-- Server `libraries` = empty/missing.
-- Pair whitelist row left empty.
 
 Result:  
 ➡️ All libraries for that provider are used for that feature.
@@ -119,7 +114,7 @@ This cannot happen:
 ---
 ## 5. Troubleshooting
 **I still see insight dashboard has a large amount of ratings/history.**
-- Because the Insights dashboard is built around the orchestrator instead of individual pairs, this affects what it shows. For example, if you have no whitelist at server level but do have a whitelist in a pair, the Insights dashboard will still show all items
+- Because the Insights dashboard is mainly built around the orchestrator instead of individual sync modules/adapters, this affects what it shows. For example, if you have no whitelist at server level but do have a whitelist in a pair, the Insights dashboard will still show all items
 - Best is to match server-level whitelisting with your pair-level whitelisting as close as possible.
 
 **I have whitelisting in a pair, but it doesn’t seem to work?**
@@ -151,4 +146,4 @@ This cannot happen:
 - Save and re-run sync.
 
 ---
-Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you dont have pair specific requirements, than only add whitelisting at server-level. Only add both whitelisting at server-level and Pair-level if you need more customization. Best is whitelisting on server-level as you will lose correct insight on the dashboard when using pair-level whitelisting.
+Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you dont have pair specific requirements, than only add whitelisting at server-level. Only add both whitelisting at server-level and Pair-level if you need more customization. Best is whitelisting only at server-level as you will lose correct insight on the dashboard when using pair-level whitelisting. Also analyze and export is less usefull when using pair-level whitelisting, as these functions also depends on the orchestrator state.json
