@@ -8,7 +8,7 @@ You have two layers:
 
 If you never touch any whitelist, CrossWatch will try to see **all libraries** it can reach for a provider.
 
-**Important: ** server-level is maintained by the orchestrator and pair-level by the sync modules/adapters. 
+**IMPORTANT:** server-level is maintained by the orchestrator and pair-level by the sync modules/adapters. Many features such as dashboard, analyzer, export depends on the orchestrator state.json. So when using pair-level whitelisting, it will effect these functions!
 
 ---
 ## Why whitelisting exists
