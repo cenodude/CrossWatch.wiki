@@ -112,7 +112,7 @@ This cannot happen:
 - If you want a library to show up in a pair, you must first allow it in the provider settings.
 
 ---
-## 5. Troubleshooting
+## 4. Troubleshooting
 **I still see insight dashboard has a large amount of ratings/history.**
 - Because the Insights dashboard is mainly built around the orchestrator instead of individual sync modules/adapters, this affects what it shows. For example, if you have no whitelist at server level but do have a whitelist in a pair, the Insights dashboard will still show all items
 - Best is to match server-level whitelisting with your pair-level whitelisting as close as possible.
