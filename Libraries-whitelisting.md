@@ -8,7 +8,7 @@ You have two layers:
 
 If you never touch any whitelist, CrossWatch will try to see **all libraries** it can reach for a provider.
 
-**IMPORTANT:** server-level is maintained by the orchestrator and pair-level by the sync modules/adapters. Many features such as dashboard, analyzer, export depends on the orchestrator state.json. So when using pair-level whitelisting, it will effect these functions!
+**IMPORTANT:** server-level is maintained by the orchestrator and pair-level by the sync modules/adapters. Some features such as the dashboard depends on the orchestrator state.json. So when using pair-level whitelisting, it can effect these functions.
 
 ---
 ## Why whitelisting exists
@@ -146,4 +146,4 @@ This cannot happen:
 - Save and re-run sync.
 
 ---
-Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you dont have pair specific requirements, than only add whitelisting at server-level. Only add both whitelisting at server-level and Pair-level if you need more customization. Best is whitelisting only at server-level as you will lose correct insight on the dashboard when using pair-level whitelisting. Also analyze and export is less usefull when using pair-level whitelisting, as these functions also depends on the orchestrator state.json
+Whitelisting is optional, but once you have large or messy setups it’s a good idea to scope things down here first, instead of hunting issues after the fact. If you dont have pair specific requirements, than only add whitelisting at server-level. Only add both whitelisting at server-level and Pair-level if you need more customization. Best is whitelisting only at server-level as you will lose correct insight on the dashboard when using pair-level whitelisting.
