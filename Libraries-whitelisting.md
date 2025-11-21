@@ -1,8 +1,8 @@
-# Whitelisting – Controlling which libraries are synced - **NOT YET RELEASED: v0.4.0**
+# Whitelisting – Controlling which libraries are synced**
 
 Whitelisting tells CrossWatch **which libraries to touch** for each provider and feature.
 
-You have two layers:
+We have two layers:
 1. **Server-level whitelist** – lives in provider settings; applies to **all pairs** that use that provider.
 2. **Pair-level whitelist** – lives in the pair modal; applies only to **that specific pair**.
 
