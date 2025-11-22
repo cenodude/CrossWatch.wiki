@@ -86,12 +86,12 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 
 ## 🐛 Known Issues
 
-- Some UI sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** (Windows) for a clean reload.
-- Sync progress bar can behave oddly due to real-time updates. **Ctrl+F5** helps.
+- Sync bar is not well integrated:
+  - Sync progress bar can behave oddly due to real-time updates. **Ctrl+F5** helps.
+  - Will be improved in the future. 
+- Some UI sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** for a clean reload.
 - Stale UI data after long runs: **Ctrl+F5** again.
-- **Plex libraries:** Not seeing them in Settings? Verify the server URL—use your LAN IP with `http://&lt;IP&gt;:32400` to avoid SSL issues. Still blank? Hard-refresh.
 - **Emby webhooks** require **Emby Premiere**. If you don’t have it, use the **Watcher** instead.
-- **Jellyfin/Emby/Mdblist** integrations are still maturing; edge cases are expected.
 - **Statistics** may not always display the exact numbers yet.
 
 ---
