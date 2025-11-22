@@ -10,7 +10,7 @@ This Wiki page describes how CrossWatch integrates with **SIMKL** and how the SI
 - **Auth:** Requires both **API Key** (`simkl-api-key`) and **Access Token** (Bearer).
 - **Delta sync:** SIMKL endpoints support `date_from`; the provider maintains **watermarks** per feature and uses SIMKL **activities** to skip no‑op runs.
 - **Conservative calls:** Activities gate + shadow caches + watermarks drastically reduce API usage.
-- **IDs:** Matches using `simkl`, `imdb`, `tmdb`, `tvdb` (and for ratings also `mal`, `anidb`); episodes include `show_ids` when needed.
+- **IDs:** Matches using `simkl`, `imdb`, `tmdb`, `tvdb`; episodes include `show_ids` when needed.
 
 ---
 ## Configuration
@@ -27,7 +27,7 @@ You can configure SIMKL either through your app config or environment variables.
 - **Watchlist shadow tuning**:  
   - `CW_SIMKL_SHADOW_TTL` (seconds, default `300`) — reuse cached list if activities unchanged and cache is fresh  
   - `CW_SIMKL_WATCHLIST_CLEAR=1` — clear watchlist shadow on next run  
-  - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|anime|all|true|1`) — force “present” fetch path (debug/diagnostics)
+  - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|all|true|1`) — force “present” fetch path (debug/diagnostics)
 
 ---
 ## Rate‑Limit Hygiene (Important)
@@ -43,8 +43,8 @@ SIMKL supports (or requires) **delta windows** via the `date_from` query paramet
 /config/.cw_state/simkl.watermarks.json
 ```
 Each feature (and sometimes per‑bucket) has its own watermark key, for example:
-- `watchlist`, `watchlist:movies`, `watchlist:shows`, `watchlist:anime`
-- `ratings:movies`, `ratings:shows`, `ratings:anime`
+- `watchlist`, `watchlist:movies`, `watchlist:shows`
+- `ratings:movies`, `ratings:shows``
 - `history:movies`, `history:shows`
 
 ### How the module chooses `date_from`
@@ -65,7 +65,7 @@ Before building an index, the provider calls **`/sync/activities`** and compares
 ### 1) Watchlist
 - **Read endpoints:**  
   - `/sync/all-items/{bucket}/plantowatch` with `extended=full|ids_only`  
-- **Buckets:** `movies`, `shows`, `anime`
+- **Buckets:** `movies`, `shows`, _there is currently no Anime support included._
 - **Delta:** Uses `date_from` from watermarks to incrementally fetch *additions*.  
   - If activities report **removals**, the provider rebuilds the bucket using `ids_only` (cheap) and updates the watermark.
 - **Shadow cache:** `/config/.cw_state/simkl.watchlist.shadow.json` keeps the last merged snapshot. If activities are unchanged and cache is fresh (<= TTL), it’s reused without calling the API.  
@@ -76,14 +76,14 @@ Before building an index, the provider calls **`/sync/activities`** and compares
 - **IDs sent:** Uses best available among `simkl`, `imdb`, `tmdb`, `tvdb` (episodes also provide `show_ids` when necessary).
 
 ### 2) Ratings
-- **Read endpoints:** `/sync/ratings/{movies|shows|anime}?date_from=...`
+- **Read endpoints:** `/sync/ratings/{movies|shows}?date_from=...`
 - **Activities gate:** If latest rated timestamps haven’t advanced beyond the watermarks, the run is a no‑op.
 - **Write endpoints:**  
   - Add/Update: `/sync/ratings` (1–10 scale; `0` means “remove”)  
   - Remove: `/sync/ratings/remove`
 - **Write‑through shadow:** `/config/.cw_state/simkl.ratings.shadow.json` keeps locally written ratings so your next read reflects them even before SIMKL’s deltas catch up.
 - **Unresolved stash:** `/config/.cw_state/simkl_ratings.unresolved.json`
-- **IDs:** `simkl`, `imdb`, `tmdb`, `tvdb`, plus `mal` and `anidb` supported for improved match on anime content.
+- **IDs:** `simkl`, `imdb`, `tmdb`, `tvdb`.
 
 ### 3) History
 - **Read endpoints:**  
