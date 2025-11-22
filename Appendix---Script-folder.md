@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains **standalone helper scripts** for CrossWatch.
+The folder /scripts/ contains **standalone helper scripts** for CrossWatch.
 
 They are **not used by the CrossWatch app or sync engine**.  
 You run them manually when you need to fix/clean something in a provider.
