@@ -78,6 +78,7 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
 - Above these ranges you may see slower planning, large state files, and long first-run times.
 - Heavy backfills (full history/ratings) can take hours. Prefer incremental windows when possible.
 - **Ratings** can take a long time; we don’t cache ratings (by design).
+- **Only for Movies and Shows** currently there is no Anime support.
 
 > Small/medium home setups = fine. Massive media hoards = use with caution.
 
