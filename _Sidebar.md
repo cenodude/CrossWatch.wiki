@@ -26,6 +26,7 @@
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
 * [[Appendix - Directory tree]]
+* [[Appendix - Script folder]]
 * [[Appendix - TRAKT vs SIMKL free plan]]
 
 
