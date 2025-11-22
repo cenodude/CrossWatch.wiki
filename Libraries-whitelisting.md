@@ -36,6 +36,9 @@ For **Plex / Jellyfin / Emby**:
 4. Use the **chips** under **History** and **Ratings** to pick the libraries you want.
 5. Click **Save**.
 
+<img  alt="image" src="https://github.com/user-attachments/assets/283464ab-cae4-4c5b-91fd-040546c86403" />
+
+
 What the values mean:
 - `libraries` **empty**  
   → *No server-level filtering*. All visible libraries for that provider can be used by Pairs.
@@ -68,6 +71,8 @@ and chips for each library (Movies, Kids, etc.).
 4. Click **Load Libraries** if it isnt populated allready.
 5. For **History** and/or **Ratings**, click the chips to toggle them **on/off**.
 6. Save the pair.
+
+<img alt="image" src="https://github.com/user-attachments/assets/553fbac5-1b4e-4c63-a81c-33c60062b51f" />
 
 Pair-level selection is stored inside the pair config and only applies to that one pair.
 
