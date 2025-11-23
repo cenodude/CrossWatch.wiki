@@ -34,7 +34,7 @@ Requires the **Webhook** plugin.
 3. **Notification types (enable):**
    - Playback Start
    - Playback Stop
-   - Playback Progress — mid‑play updates;
+  _- Playback Progress — mid‑play updates;_ optional, as this will increase network traffic
 4. **Users:** select the Jellyfin user(s) to scrobble.
 5. **Send all properties (ignores template):** **ON** (recommended).
 6. **Request headers:** add one header — **Content-Type: application/json**
@@ -47,15 +47,14 @@ Jellyfin will POST a JSON body per event.
 Requires the **Webhook** plugin and **Emby Premiere**. Please **Don’t use the Emby webhook; use the watcher instead.** The webhook currently doesn’t work.
 **Steps (Server Dashboard):**  
 1. **Dashboard → Plugins → Catalog → Webhook** (install/enable if needed)  
-2. **Dashboard → Plugins → Webhook → Add Destination**  
-3. **Webhook URL:** `http://<your-crosswatch-host>/webhook/embytrakt`  
-4. **Events (enable):**
-   - Playback Start
-   - Playback Stop
-   - Playback Progress — mid‑play updates;
-5. **Users:** select the Emby user(s) to scrobble.
-6. **Headers:** **Content-Type: application/json**
-7. **Save**.
+2. **User Preferences → Notifations → Add Notification → Webhooks**  
+3. **Name** CrossWatch 
+4. **Webhook URL:** `http://<your-crosswatch-host>/webhook/embytrakt`  
+5. **Request content type:** application/json
+6. **Events - Playback**
+   - Start, Pause, Unpause, Stop
+7. **Limit User Events:** select the Emby user(s) to scrobble.
+8. **Add Notification**.
 
 Emby will POST a JSON body per event.
 
