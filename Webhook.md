@@ -44,7 +44,8 @@ Jellyfin will POST a JSON body per event.
 
 ---
 ## Configure Emby → `/webhook/embytrakt`
-Requires the **Webhook** plugin and **Emby Premiere**. Please **Don’t use the Emby webhook; use the watcher instead.** The webhook currently doesn’t work.
+Requires the **Webhook** plugin and **Emby Premiere**.
+
 **Steps (Server Dashboard):**  
 1. **Dashboard → Plugins → Catalog → Webhook** (install/enable if needed)  
 2. **User Preferences → Notifations → Add Notification → Webhooks**  
