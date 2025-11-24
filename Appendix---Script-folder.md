@@ -74,12 +74,9 @@ Utility for Jellyfin to **inspect/reset history and ratings**, plus snapshot/res
 
 **What it can do**
 - Show Jellyfin watched history
-- Show Jellyfin personal ratings
 - Remove Jellyfin watched history
-- Remove Jellyfin ratings
-- Full Jellyfin clean (history + ratings)
-- Snapshot Jellyfin (history + ratings)
-- Restore Jellyfin from snapshot (history / ratings / both)
+- Backuop Jellyfin (history)
+- Restore Jellyfin from backup (history)
 
 **What it needs in config**
 ```json
