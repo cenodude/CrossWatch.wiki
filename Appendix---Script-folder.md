@@ -34,7 +34,7 @@ Scripts read your existing CrossWatch config:
 So you don’t need to re-enter credentials, **but provider blocks must be present**.
 
 Backups are stored in:
-`/config/backups/`
+`/config/backup/`
 
 ---
 
