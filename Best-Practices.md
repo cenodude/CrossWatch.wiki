@@ -65,6 +65,7 @@ These are **not** the same job.
 
 ## 2) History & Ratings
 - Default to **one-way** (**Media server → tracker**).
+- For History and Ratings, **don’t enable Remove** it only makes sense in rare, specific cases.
 - **Two-way** is technically possible but often **creates log noise** and “flip-flops” when providers disagree on episodes, cuts, or rating scales.
 - If you must run two-way:
   - Pick a **source-of-truth** for conflicts.
