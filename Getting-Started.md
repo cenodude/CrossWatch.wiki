@@ -3,7 +3,7 @@
 <div align="center">
 <strong>⚠️ EARLY DEVELOPMENT</strong><br>
 This project is unstable and may break.<br>
-<strong>Always back up your data before use.</strong>
+<strong>Always back up your data before use. For Plex, Emby and Jellyfin in /scripts i've created some snapshot/backup tools.</strong>
 </div>
 
 ## 🐳 Run as Container
