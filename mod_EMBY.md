@@ -1,7 +1,5 @@
 # Emby Sync Module
 
-> Status: **Experimental** — the Emby adapter is young and subject to change. Prefer dry runs first and review results before enabling writes in production. This module lets CrossWatch read and write **Watchlist** and **History**. It can be used as a source and/or a destination in sync pairs (e.g., Emby ↔ SIMKL).
-
 ---
 ## Capabilities at a glance
 - **Bidirectional provider** (module-level) with feature toggles:
