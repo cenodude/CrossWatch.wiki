@@ -23,6 +23,7 @@
   * [[Watcher|Watcher]]
 * [[Analyzer]]
 * [[Exporter]]
+* [[Maintenance]]
 * [[Troubleshooting]]
 * [[Appendix – Example Pair]]
 * [[Appendix - Config Guide]]
