@@ -68,6 +68,8 @@ Old snapshots are cleaned up automatically based on these settings.
 
 ### Where to find the settings
 
+<img alt="image" src="https://github.com/user-attachments/assets/330a1c4d-6a40-443d-92fa-cb4088da80dd" />
+
 Open the **Settings** section in the app and look for:
 - **Settings → CrossWatch Tracker**
 
