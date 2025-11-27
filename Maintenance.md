@@ -60,7 +60,26 @@ Then you get several actions:
   - Does *not* touch your libraries or watch history on any provider.
 
 ---
+### Remove metadata cache
 
+<img alt="image" src="https://github.com/user-attachments/assets/c68eff65-d82b-4ef0-8ad2-4228cbe404ec" />
+
+- **What it does**
+  - Deletes cached posters, artwork and metadata under `/config/cache`.
+  - Forces CrossWatch to re-fetch artwork and meta from providers the next time items are viewed or processed.
+  - Can free up disk space if the cache has grown large over time.
+
+- **When to use it**
+  - If posters, artwork or metadata look wrong, corrupt, or badly outdated.
+  - After changing provider settings, themes, or artwork rules and you want everything rebuilt cleanly.
+  - When troubleshooting weird visual glitches that might be caused by stale cached images.
+
+- **What it does *not* do**
+  - Does not delete any movies/shows or change provider libraries (Plex, Jellyfin, etc.).
+  - Does not touch CrossWatch tracker files (`watchlist.json`, `history.json`, `ratings.json`) or provider cache under `/config/.cw_state`.
+  - Does not affect Kometa / Plex overlays or other assets stored outside `/config/cache`.
+
+---
 ### Clear CrossWatch tracker
 
 <img  alt="image" src="https://github.com/user-attachments/assets/a2629f57-b0e4-493e-860c-4a62489a035b" />
