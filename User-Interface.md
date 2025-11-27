@@ -26,7 +26,7 @@
 - **Features** – Enable per pair: Watchlist, History, Ratings, Playlists.
   - For each feature, choose whether **Add** and/or **Remove** is allowed.
 
-<img width="788" height="236" alt="image" src="https://github.com/user-attachments/assets/704463da-3455-46ff-be81-9bf64f664a03" />
+<img width="783" height="225" alt="image" src="https://github.com/user-attachments/assets/4337e4b3-b641-4826-9460-d4be441ddc14" />
 <img width="830" height="580" alt="image" src="https://github.com/user-attachments/assets/ac81493d-445f-45f2-aead-7234a217ecef" />
 
 ## Important knobs you’ll see
