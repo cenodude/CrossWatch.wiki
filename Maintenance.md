@@ -22,6 +22,8 @@ You can change this at any time. It does **not** affect your libraries or sync r
 
 Click **Maintenance Tools** to open a compact dialog with one-click cleanup actions. These actions are designed to be **safe** for your media libraries, but they **cannot be undone**, so use them on purpose. 
 
+<img  alt="image" src="https://github.com/user-attachments/assets/0a50f20f-0d96-465f-9d64-dcc12683ea12" />
+
 The dialog shows:
 - **Tracker root** – Where the CrossWatch tracker files live (local snapshots and state).
 - **Provider cache** – Where provider-specific cache and shadow files live.
@@ -29,6 +31,8 @@ The dialog shows:
 Then you get several actions:
 
 ### Clear state
+
+<img alt="image" src="https://github.com/user-attachments/assets/e64da9af-acd5-4ad6-8ad1-9d516832d434" />
 
 - **What it does**
   - Deletes the orchestrator **`state.json`** file.
@@ -44,6 +48,8 @@ Then you get several actions:
 
 ### Clear provider cache
 
+<img alt="image" src="https://github.com/user-attachments/assets/41551b64-c212-4c03-86a7-a41ff37bb83d" />
+
 - **What it does**
   - Clears provider cache and shadow files under **`/config/.cw_state`**.
   - Forces CrossWatch to refetch provider health and “unresolved” items on the next runs.
@@ -56,6 +62,8 @@ Then you get several actions:
 ---
 
 ### Clear CrossWatch tracker
+
+<img  alt="image" src="https://github.com/user-attachments/assets/a2629f57-b0e4-493e-860c-4a62489a035b" />
 
 The CrossWatch tracker is a **local backup tracker** that stores snapshots and current state for:
 
@@ -93,6 +101,8 @@ You can choose one or both options. If both are unchecked, the action will not r
 
 ### Reset statistics
 
+<img  alt="image" src="https://github.com/user-attachments/assets/53a55680-1900-4370-b663-6ae20738d5d7" />
+
 - **What it does**
   - Clears stats, reports and insights caches.
   - Next time stats are loaded, CrossWatch recomputes everything from a clean state.
@@ -105,6 +115,8 @@ You can choose one or both options. If both are unchecked, the action will not r
 ---
 
 ### Reset currently playing
+
+<img alt="image" src="https://github.com/user-attachments/assets/0cb4d80b-f4ce-4b19-a96c-041058d61746" />
 
 - **What it does**
   - Clears **`currently_watching.json`** so stuck “currently playing” entries disappear.
