@@ -4,6 +4,7 @@
 
 ## Suggested Default Setup
 - **Recommended syncs:** Media server → tracker
+- **Snapshots:** use the internal [CrossWatch Tracker](https://github.com/cenodude/CrossWatch/wiki/mod_CROSSWATCH) to keep snapshots of your data.
 - **Watchlist:** Start **one-way** (server → tracker). Verify, then flip to **two-way** if stable.
 - **History:** Run **one-way** once to seed. Then **disable History** and use **Webhook/Watcher** for new items.
 - **Ratings:** Keep **one-way** (server → tracker).
