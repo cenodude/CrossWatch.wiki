@@ -1,7 +1,6 @@
 **CrossWatch** is a lightweight synchronization engine that keeps your **Plex, Jellyfin, Emby, Simkl, Trakt and Mdblist** in sync. It runs locally with a clean web UI to link accounts, configure sync pairs, run them manually or on schedule, and track stats/history. CrossWatch aims to become a one-for-all synchronization system for locally hosted environments. Its modular architecture allows new providers to be added easily. This approach keeps the system maintainable, testable, and easy to extend as new platforms emerge.
 
 <h2 align="center">🚀 Features</h2>
-
 <div align="center">
   <table style="display:inline-block;text-align:left;">
     <tr>
@@ -11,7 +10,7 @@
           <li>Live scrobble (Plex/Jellyfin/Emby → Trakt)</li>
           <li>Sync ratings (one-/two-way)</li>
           <li>Sync watch history (one-/two-way)</li>
-          <li>Sync playlists (one-/two-way — disabled)</li>
+          <li>Keep snapshots with CrossWatch tracker</li>
           <li>Auto-remove from watchlist after finish</li>
         </ul>
       </td>
@@ -22,7 +21,8 @@
           <li>Stats, history, live logs</li>
           <li>Headless scheduled runs</li>
           <li><strong>Trackers:</strong>
-            <img alt="SIMKL" src="https://img.shields.io/badge/SIMKL-0AAEEF?labelColor=1f2328" />
+            <img alt="CrossWatch" src="https://img.shields.io/badge/CrossWatch-7C5CFF?labelColor=1f2328&logoColor=white" />
+            &nbsp;<img alt="SIMKL" src="https://img.shields.io/badge/SIMKL-0AAEEF?labelColor=1f2328" />
             &nbsp;<img alt="Trakt" src="https://img.shields.io/badge/Trakt-ED1C24?labelColor=1f2328" />
             &nbsp;<img alt="MDBList" src="https://img.shields.io/badge/MDBList-3B73B9?labelColor=1f2328" />
           </li>
