@@ -1,7 +1,5 @@
 # Jellyfin Sync Module 
 
-> Status: **Experimental** — the Jellyfin adapter is young and subject to change. Prefer dry runs first and review results before enabling writes in production. This module lets CrossWatch read and write **Watchlist**, **Ratings**, and **History** with a Jellyfin server. It’s designed to be used as a source and/or a destination in sync pairs (e.g., Jellyfin ↔ SIMKL).
-
 ---
 ## Capabilities at a glance
 - **Bidirectional provider** with feature support:
