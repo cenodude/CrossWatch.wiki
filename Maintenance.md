@@ -38,7 +38,7 @@ Then you get several actions:
   - After big manual changes in multiple providers and you want CrossWatch to “re-learn” everything cleanly.
 - **What it does *not* do**
   - Does *not* remove anything from Plex, Jellyfin, Trakt, SIMKL, etc.
-  - Does *not* delete CrossWatch tracker snapshots. :contentReference[oaicite:3]{index=3}
+  - Does *not* delete CrossWatch tracker snapshots.
 
 ---
 
