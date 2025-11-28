@@ -23,6 +23,7 @@
   * [[Watcher|Watcher]]
 * [[Analyzer]]
 * [[Exporter]]
+* [[Editor]]
 * [[Maintenance]]
 * [[Troubleshooting]]
 * [[Appendix – Example Pair]]
