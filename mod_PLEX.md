@@ -1,6 +1,6 @@
 # Plex Synchronization Module
 
-This module provides fast, robust synchronization between a Plex Media Server and other provider(s) in CrossWatch. It can read your Plex state (history, ratings, watchlist), and where enabled, it can write back to Plex (scrobble or unscrobble, rate or unrate, add or remove from the watchlist).  
+This module provides fast, synchronization between a Plex Media Server and other provider(s) in CrossWatch. It can read your Plex state (history, ratings, watchlist), and where enabled, it can write back to Plex (scrobble or unscrobble, rate or unrate, add or remove from the watchlist).  
 It is designed around **present-state indices** and resilient ID resolution, with an optional, **experimental** GUID fallback.
 
 > **Warning – history vs “watched” in Plex**  
