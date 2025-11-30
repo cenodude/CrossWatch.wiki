@@ -177,3 +177,4 @@ Each entry records the minimal item, first and last attempt timestamps, reason(s
   When it shows `__NOHIT__`, that item will be skipped next time. Delete the key or the file to force a retry.
 - No history results at all? Verify `account_id` or `username` scoping and any library filters.
 - Watchlist writes failing through Discover? Consider enabling PMS fallback, or modestly increase the Discover query limit.
+- Not all items are synced. Please note that CrossWatch syncs against Plex play history, not just the little “watched” checkmark in the Plex UI.
