@@ -15,7 +15,7 @@
     - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin) -   Possible, but expect quirks
     - Tracker → media server: **Not recommended** - Media-server backups are tricky—proceed only if you’re 100% sure.
 
-*If in doubt, keep it one-way. Shiny toggles are not a strategy.*
+*If in doubt, keep it one-way*
 
 ## Generic
 - **Conflicts:** **Source wins**. The configured **Source** in the pair is the system of record, no committee meetings, Source decides.
