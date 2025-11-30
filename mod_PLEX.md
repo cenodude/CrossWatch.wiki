@@ -1,17 +1,26 @@
 # Plex Synchronization Module
 
-This module provides fast, synchronization between a Plex Media Server and other provider(s) in CrossWatch. It can read your Plex state (history, ratings, watchlist), and where enabled, it can write back to Plex (scrobble or unscrobble, rate or unrate, add or remove from the watchlist).  
+This module provides fast synchronization between a Plex Media Server and other provider(s) in CrossWatch. It can read your Plex state (history, ratings, watchlist), and where enabled, it can write back to Plex (scrobble or unscrobble, rate or unrate, add or remove from the watchlist).  
 It is designed around **present-state indices** and resilient ID resolution, with an optional, **experimental** GUID fallback.
 
-> **Warning – history vs “watched” in Plex**  
-> CrossWatch syncs against **Plex play history**, not just the little “watched” checkmark in the Plex UI.  
-> If a show was only **marked as watched** in Plex (for example via right-click or bulk actions) and never generated a real play event, Plex may not expose it as proper history. In those cases CrossWatch will treat it as **missing history**, so it may not sync the way you expect.
+> **History vs “marked watched” in Plex**  
+> Plex has two separate concepts:
+> - **Play history**: actual play events recorded by Plex.
+> - The **“watched” checkmark** in the UI (mark/Unmark as Watched)
+>
+> By default, CrossWatch uses both **play history** and **marked watched** for the History feature.  
+> If you disable the **Marked Watched** toggle, CrossWatch will only treat play history items.
+>
+> This is **add-only**:
+> - When something becomes watched in Plex, CrossWatch can sync that out.
+> - When you later *unmark* it as watched in Plex, CrossWatch will **not** automatically “unwatch” or remove that play on Trakt/SIMKL. Watched still wins if provider disagree.
+
 ---
 
 ## Capabilities
 
 - **Features**: Watchlist (via Plex Discover), History (PMS), Ratings (PMS). Playlists are currently disabled in the manifest.
-- **Bidirectional**: Supports two-way sync where applicable, writes are supported for ratings, history, and watchlist.
+- **Bidirectional**: Supports two-way sync where applicable; writes are supported for ratings, history, and watchlist.
 - **Health checks**: Probes Discover and PMS endpoints and reports per-feature readiness.
 
 ---
@@ -19,11 +28,13 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 ## How it works (high level)
 
 1. **Connect**
-   - Uses a single instrumented HTTP session and an optional PMS connection (base URL plus token). Also scopes the active Plex user/profile and is Plex Home aware.
+   - Uses a single instrumented HTTP session and an optional PMS connection (base URL plus token). Also scopes the active Plex user/profile and is Plex Home-aware.
 
 2. **Build indices (present state)**
    - **Watchlist**: pulled from Plex Discover, writes also go through Discover, with an optional PMS fallback path. Uses “GUID-first, ID-true matching (tmdb/imdb/tvdb)” rather than fuzzy titles.
-   - **History**: gathered from PMS `/history`, filtered to a user (by `accountID` or username), then normalized.
+   - **History**:
+     - Base layer is PMS `/history`, filtered to a user (by `accountID` or username), then normalized.
+     - When `plex.history.include_marked_watched = true`, a second layer is added from the Plex **library watched state** (items with `isWatched`/`viewCount > 0`) and merged into the index as extra “watched” entries.
    - **Ratings**: iterates libraries (movies, shows, seasons, episodes), fetches only items with `userRating`, then normalizes.
 
 3. **Apply plan**
@@ -38,7 +49,7 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 
 ### Connection & Identity
 
-- **Token / Account**, Plex account token used for Discover and PMS.  
+- **Token / Account** – Plex account token used for Discover and PMS.  
   If `baseurl` is set, the module also binds to your PMS with that token.  
   User scope is resolved automatically and persisted (username plus `accountID`).
 
@@ -50,6 +61,10 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 - **History filters**
   - `plex.history_ignore_local_guid` and `plex.history_ignore_guid_prefixes` (for example `local://`) to skip local-only metadata.
   - `plex.history_require_external_ids` to require imdb/tmdb/tvdb.
+  - `plex.history.include_marked_watched`
+    - `false` (default): history is built from **Plex play history only**.
+    - `true`: history index = **play history + library items marked as watched** (`isWatched` / `viewCount > 0`), as long as Plex provides a usable timestamp (`lastViewedAt` / `viewedAt`).
+    - This affects **adds only**; unmarking an item as watched in Plex does not trigger a remove on connected services.
 
 - **Watchlist options**
   - `plex.watchlist_allow_pms_fallback` for optional PMS fallback if a Discover write fails.
@@ -66,14 +81,26 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 
 **Indexing**
 
-- Fetch rows from PMS history, filter to the chosen user (`accountID` when available, otherwise username match), de-duplicate, and sort by time.
-- Parallel-fetch metadata for missing keys, then normalize to a minimal form that includes `type`, `title` or `series_title`, `year`, external IDs, library id, and for episodes `season`, `episode`, plus `show_ids`.
-- Optional filters can drop items with local GUIDs or lacking external IDs, depending on your config.
+- Base layer:
+  - Fetch rows from PMS history, filter to the chosen user (`accountID` when available, otherwise username match), de-duplicate, and sort by time.
+  - Parallel-fetch metadata for missing keys, then normalize to a minimal form that includes:
+    - `type`, `title` or `series_title`, `year`
+    - external IDs (imdb/tmdb/tvdb/trakt) and library id
+    - for episodes: `season`, `episode`, plus `show_ids`.
+  - Optional filters can drop items with local GUIDs or lacking external IDs, depending on your config.
+
+- Optional **Marked Watched** layer:
+  - When `plex.history.include_marked_watched = true`:
+    - Scan movie and show libraries for items (movies / episodes) where Plex reports `isWatched` or `viewCount > 0`.
+    - Only include these items if Plex also exposes a usable timestamp (`lastViewedAt` / `viewedAt`).
+    - Normalize them in the same way as regular history rows and merge into the history index, as additional “watched at T” entries.
+  - This is one-way: it lets CrossWatch *discover more watched items*, especially those bulk-marked as watched and missing play events.
 
 **Writes**
 
 - **Add** means “scrobble at a specific timestamp” and requires `watched_at`.
 - **Remove** means “unscrobble”.
+- There is currently **no automatic “unwatch” propagation** from Plex’s “unmark as watched” actions. If you unmark something in Plex, CrossWatch will not remove the matching plays automatically.
 
 ### Ratings
 
@@ -133,10 +160,10 @@ To avoid repeating expensive fallback work and noisy logs, the module keeps a sm
 - **Values**:
   - A **minimal normalized item** (dict) when enrichment succeeded. This contains `type`, `title` or `series_title`, `year`, `ids`, and for episodes `show_ids`, `season`, `episode` when known.
   - The sentinel string `__NOHIT__` when enrichment failed, which prevents repeated attempts on the same orphan.
-- **Read path**: on each fallback attempt the key is checked first. If it maps to `__NOHIT__` the attempt is skipped, if it maps to a dict that cached result is used.
+- **Read path**: on each fallback attempt the key is checked first. If it maps to `__NOHIT__` the attempt is skipped; if it maps to a dict, that cached result is used.
 - **Write path**: after an attempt, the result (success or no-hit) is saved under the key.
 - **Resetting**: delete the file, or remove specific keys, to force the module to try again for those items.
-- **Safety**: the memo only affects fallback discovery or hydration paths, normal PMS-resolved items are not touched.
+- **Safety**: the memo only affects fallback discovery or hydration paths; normal PMS-resolved items are not touched.
 
 > Tip: if you want **strict PMS-backed IDs** and no fallback at all, leave `plex.fallback_GUID` off. If you turn it on, the memo keeps future syncs fast and quiet by remembering both successes and known misses.
 
@@ -144,7 +171,7 @@ To avoid repeating expensive fallback work and noisy logs, the module keeps a sm
 
 ## Performance
 
-- History and Ratings use thread pools, tune with `plex.history_workers` and `plex.rating_workers` (default around 12, hard-clamped to 1–64).
+- History and Ratings use thread pools; tune with `plex.history_workers` and `plex.rating_workers` (default around 12, hard-clamped to 1–64).
 - Watchlist requests support retries, small write delays, and a bounded Discover query size via `watchlist_query_limit`.
 
 ---
@@ -177,4 +204,5 @@ Each entry records the minimal item, first and last attempt timestamps, reason(s
   When it shows `__NOHIT__`, that item will be skipped next time. Delete the key or the file to force a retry.
 - No history results at all? Verify `account_id` or `username` scoping and any library filters.
 - Watchlist writes failing through Discover? Consider enabling PMS fallback, or modestly increase the Discover query limit.
-- Not all items are synced. Please note that CrossWatch syncs against Plex play history, not just the little “watched” checkmark in the Plex UI.
+- “I unmarked something as watched in Plex, but it stayed watched on Trakt/SIMKL etc”:
+  - This is expected with the current design. History sync is **add-only**; CrossWatch does not remove or reset plays when you unmark items in Plex.
