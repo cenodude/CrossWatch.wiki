@@ -30,6 +30,7 @@
 * [[Appendix - Config Guide]]
 * [[Appendix - Directory tree]]
 * [[Appendix - Script folder]]
+* [[Appendix - Security]]
 * [[Appendix - TRAKT vs SIMKL free plan]]
 
 
