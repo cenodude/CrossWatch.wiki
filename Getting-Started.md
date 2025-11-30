@@ -7,6 +7,7 @@ This project is unstable and may break.<br>
 <strong>Use both the provider specific backups (SIMKL, TRAKT etc) and the internal CrossWatch tracker for snapshots</strong>
 </div>
 
+
 > ⚠️ SECURITY WARNING  
 > CrossWatch is **NOT** designed to be exposed directly to the public internet.  
 > **Do not** port-forward `8787` from your router or publish the web UI without proper protection.
