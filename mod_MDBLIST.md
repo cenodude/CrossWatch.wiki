@@ -1,6 +1,6 @@
 # MDBList Synchronization Module (CrossWatch)
 
-> **⚠️ Important:** MDBList currently provides **no backup/import/export** for user data. Use writes and deletes **with caution** 
+> **⚠️ Important:** MDBList currently provides **no backup/import/export** for user data. Use writes and deletes **with caution** Use the CW Tracker to keep some snapshots.
 
 This module integrates **MDBList** with CrossWatch’s sync engine. It can **index** MDBList state (**watchlist**, **ratings**) and **apply changes** (add/remove watchlist items, upsert/unrate ratings). It’s idempotent, rate‑limit aware, and emits structured logs + progress ticks.
   
@@ -17,26 +17,6 @@ This module integrates **MDBList** with CrossWatch’s sync engine. It can **ind
 - **Instrumentation**: all HTTP calls use a retry wrapper; snapshot progress emits per‑feature ticks.
 
 > **Update (2025‑11‑11):** MDBList fixed a server‑side bug where **show‑level ratings** were ignored. Show ratings now index and upsert correctly.
-
----
-## Configuration
-```json
-{
-  "mdblist": {
-    "api_key": "<your-mdblist-api-key>",
-    "timeout": 10,
-    "max_retries": 3,
-    "watchlist_shadow_ttl_hours": 0,
-    "watchlist_shadow_validate": true,
-    "ratings_per_page": 200,
-    "ratings_max_pages": 50,
-    "ratings_chunk_size": 25,
-    "ratings_write_delay_ms": 600,
-    "ratings_max_backoff_ms": 8000
-  }
-}
-```
-> The module refuses to start without `mdblist.api_key`.
 
 ---
 ## Data model
@@ -111,4 +91,4 @@ Canonical minimal items keyed by external IDs:
 
 ---
 ## Safety note
-MDBList offers **no data export/import or backup tools**. If you push ratings/watchlist data here, **keep a copy** (e.g., CrossWatch `state.json` exports, CSV elsewhere).
+MDBList offers **no data export/import or backup tools**. Use the CW Tracker so that you have some snapshots.
