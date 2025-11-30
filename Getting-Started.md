@@ -6,7 +6,7 @@ This project is unstable and may break.<br>
 <strong>Always back up your data before use. For Plex, Emby and Jellyfin in /scripts i've created some snapshot/backup tools.</strong><br>
 <strong>Use both the provider specific backups (SIMKL, TRAKT etc) and the internal CrossWatch tracker for snapshots</strong>
 </div>
-
+<br>
 
 > ⚠️ SECURITY WARNING  
 > CrossWatch is **NOT** designed to be exposed directly to the public internet.  
