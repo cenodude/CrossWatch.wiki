@@ -84,7 +84,6 @@ These are **not** the same job.
 
 ## 5) Scheduling & Runs
 - **Avoid overlaps:** don’t schedule new runs if a previous one is still working.
-- Use your **local timezone**; add **jitter** if you run multiple pairs to reduce simultaneous API spikes.
 - Run watchlist more frequently than history/ratings if needed; they don’t need the same cadence.
 
 ## 6) Logging & Debugging
@@ -106,8 +105,3 @@ Before enabling two-way or after a major change:
 
 ## 9) When **NOT** to Reset State
 - You changed pair **direction** or **mode** (one-way ⇄ two-way).
-
-## 10) Common Pitfalls (and fixes)
-- **Re-adds every run:** ID mismatch (title/year indexing vs. external IDs). Fix: prefer external IDs; let a couple of runs settle.
-- **“It deleted my item!”** Two-way without a clear source-of-truth. Fix: set the conflict policy or drop back to one-way.
-- **Endless “almost done”:** Overlapping schedules. Fix: space runs or add jitter.
