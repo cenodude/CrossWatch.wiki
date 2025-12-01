@@ -34,7 +34,7 @@ Requires the **Webhook** plugin.
 3. **Notification types (enable):**
    - Playback Start
    - Playback Stop
-  _- Playback Progress — mid‑play updates;_ optional, as this will increase network traffic
+   - Playback Progress — mid‑play updates; optional, will increase some network traffic
 4. **Users:** select the Jellyfin user(s) to scrobble.
 5. **Send all properties (ignores template):** **ON** (recommended).
 6. **Request headers:** add one header — **Content-Type: application/json**
