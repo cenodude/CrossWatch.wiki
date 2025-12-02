@@ -11,6 +11,8 @@ A small card at the bottom of the screen that shows **what you’re watching rig
 - Hides itself when nothing is playing or the session is old.
 - You can temporarily hide it with **Hide**, or turn it off in **Settings → UI → Playing Card**.
 
+<img width="790" height="190" alt="image" src="https://github.com/user-attachments/assets/a48216f7-258f-4d7f-b4b6-3655b3837b76" />
+
 ---
 ## What it needs
 
