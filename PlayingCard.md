@@ -1,6 +1,6 @@
 # Now Playing Card
 
-A small card at the bottom of the screen that shows **what you’re watching right now** – poster, title, progress bar, and how much time is left.
+A small card at the bottom of the screen that shows **what you’re watching right now** poster, title, progress bar, and how much time is left.
 
 ---
 ## What it does
