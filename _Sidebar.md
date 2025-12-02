@@ -21,7 +21,7 @@
 * [[Scrobbler]]
   * [[Webhook|Webhook]]
   * [[Watcher|Watcher]]
-  * [[Playing Card]]
+  * [[Playing Card|PlayingCard]]
 * [[Analyzer]]
 * [[Exporter]]
 * [[Editor]]
