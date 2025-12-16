@@ -1,328 +1,164 @@
-# CrossWatch tracker editor
+# CrossWatch editor
 
-The **CrossWatch tracker editor** lets you look inside – and carefully edit – the local tracker data that CrossWatch keeps for:
-- **Watchlist**
-- **History**
-- **Ratings**
+The CrossWatch editor lets you inspect and adjust data that CrossWatch stores inside the container. It has two modes, each with its own rules.
 
-This is *local* CrossWatch data stored inside the container (for backups and insights).  
-Editing here does **not** directly change Plex / Jellyfin / Trakt / SIMKL – it only changes the CrossWatch tracker.
+## Quick start
 
-You’ll find it in the CrossWatch Editor UI under the **Editor** section.
+1. Open CrossWatch, go to **Editor**
+2. Pick **Data**, choose **CW Tracker** or **Current State**
+3. Pick **Kind**, watchlist, history, ratings
+4. In **CW Tracker**, pick **Snapshot**, in **Current State**, pick **Provider**
+5. Make changes, click **Save**
 
----
-## When you would use the editor
+## Modes at a glance
 
-Typical use cases:
-- Fix a clearly wrong title, year or mapping in the tracker.
-- Tweak or correct a **rating**.
-- Adjust a wrong **watched_at** timestamp for a specific item.
-- Remove “junk” rows that you don’t want to show up in insights.
-- Import/export tracker data between CrossWatch instances.
+| Mode | What you edit | Where it lives | Backup you should use | Best for |
+|---|---|---|---|---|
+| **CW Tracker** | CrossWatch local tracker rows | tracker state files inside the container | Tracker ZIP export | fixing tracker data, insights cleanup |
+| **Current State** | manual sync policy on top of provider baselines | `/config/state.manual.json`, applied into `/config/state.json` | Policy export | blocking items, manual adds that should survive rebuilds |
 
-It is not meant as a bulk editor for thousands of rows, more as a precise tool for small clean-ups or to add some movies yourself.
+## CW Tracker mode
 
----
-## Requirements
+CW Tracker is the classic tracker editor. It edits CrossWatch’s local tracker files used for backups and insights.
 
-Before the editor shows useful data:
+### What you can do
 
-- You must have **CrossWatch tracker** enabled in settings.
-- You must have run at least **one sync** so that tracker state and snapshots exist.
+1. Fix wrong title, year, mapping
+2. Adjust ratings
+3. Fix watched timestamps
+4. Remove junk rows from tracker data
+5. Import, export tracker state between instances
 
-If there is no tracker data yet, the right-hand card will show a hint telling you to run a sync first.
+### Requirements
 
----
-## Layout overview
+CW Tracker mode needs tracker enabled, and at least one sync run, otherwise there is no tracker data or snapshots to show.
 
-The editor page is split into two main parts:
+### Snapshot selector
 
-- **Left side – Table**  
-  The editable grid with all rows for the selected dataset.
+Snapshot lets you view **Latest** or an older snapshot.
 
-<img alt="image" src="https://github.com/user-attachments/assets/04364cda-f93e-4c46-b8c4-b9a67e6e2050" />
+Saving always writes to the current state file for that kind, it does not modify old snapshots.
 
-- **Right side – Sidebar**  
-  Filters, metrics, and basic tracker statistics.
+## Current State mode
 
-<img  alt="image" src="https://github.com/user-attachments/assets/c22c4781-25be-429a-9358-06981adbc23b" />
+Current State edits the orchestrator snapshot file at `/config/state.json`, but it does it safely by keeping your manual changes in a separate file.
 
-### Top controls
+### What you are really editing
 
-Above the table you’ll see:
+1. Provider baselines are read from `/config/state.json`
+2. Your manual changes are stored in `/config/state.manual.json`
+3. The editor applies your policy back into `state.json`, so a fresh `state.json` can be “retrained” from policy
 
-- **Filter** – free text search.
-- **Status bar** – shows messages like `Loaded`, `Saving…`, or error messages.
-- **Buttons**
-  - **Reload** – reloads data from disk for the current kind/snapshot.
-  - **Add row** – inserts a new empty row at the top.
-  - **Save changes** – writes your edits into the tracker state file.
+### Provider selector
 
----
+In this mode the snapshot dropdown becomes **Provider**, Plex, SIMKL, Trakt, MDBList, Jellyfin, Emby, and any other providers present in your state.
 
-## Choosing what you want to edit
+### Blocking items
 
-### Kind: Watchlist / History / Ratings
+Blocking is a provider global rule, meaning, if you block something on a provider, it will not be synced out from that provider.
 
-On the right side, under **Editor filters**, you can pick:
+How to block, step by step
 
-- **Watchlist**
-- **History**
-- **Ratings**
+1. Set **Data** to **Current State**
+2. Pick **Kind**
+3. Pick **Provider**
+4. Find the item, click the **trash icon** on the baseline row
+5. Click **Save**
 
-This controls which tracker file is being edited:
+Click the trash icon again to unblock, then save.
 
-- `watchlist.json`
-- `history.json`
-- `ratings.json`
+Important, blocking is policy. The orchestrator must apply policy during planning and execution for it to affect sync.
 
-Changing **Kind** reloads the editor for that dataset.
+### Manual adds
 
-### Snapshot: Latest vs older snapshots
+Manual adds let you introduce items that should be treated as present on the selected provider, even if the baseline snapshot does not include them yet.
 
-Below **Kind** you can choose a **snapshot**:
+1. Click **Add row**
+2. Fill a unique **Key**
+3. Set **Type**, movie, show, episode
+4. Fill **IDs** if possible, IMDb or TMDB is strongly recommended
+5. Click **Save**
 
-- **Latest** – shows the current state file (live tracker data).
-- A dated entry like **`2025-11-28 - 11:43`** – opens that snapshot instead.
+If you only provide title and year, matching can be weaker, and targets may not be writable without IDs.
 
-Notes:
+### Episodes show name
 
-- Snapshots are created automatically when the tracker saves.
-- Selecting a snapshot loads that snapshot into the editor, but when you **Save**, changes are written to the **current** state file for that kind, not back into the old snapshot.
-- Snapshot names are based on their timestamp, but displayed in a human-friendly format.
+For episode rows, the editor shows the **series name** under the episode title when it is available in the data.
 
----
+## Filtering, sorting, types
 
-## Filtering and types
+### Filter
 
-### Text filter
+The filter searches across key, title, type, year, IDs, and series title for episodes.
 
-The **Filter** box above the table searches across:
+### Type chips
 
-- Key
-- Title
-- Type
-- Year
-- IMDb / TMDB / Trakt IDs
-- Series title (for episodes)
+You can toggle Movies, Shows, Episodes. At least one type must stay enabled.
 
-The table + metrics only show rows that match the filter.
+### Sorting
 
-### Type chips (Movies / Shows / Episodes)
+You can sort by Key, Type, Title, Extra. Extra sorting depends on the kind.
 
-In the sidebar under **Types** you can quickly filter by media type:
+## Table columns
 
-- **Movies**
-- **Shows**
-- **Episodes**
+1. Action, trash icon
+2. Key
+3. Type
+4. Title
+5. Year
+6. IMDb
+7. TMDB
+8. Trakt
+9. Extra
 
-You can toggle each type on/off:
+Extra behavior
 
-- At least **one type must stay enabled** (you can’t disable all three).
-- This filter combines with the text filter.
+1. Ratings, rating picker
+2. History, watched_at date and time editor
+3. Watchlist, no extra field
 
----
+## Saving
 
-## Understanding the table
+### CW Tracker save
 
-The main grid has the following columns:
+Save overwrites the current tracker state file for the selected kind and creates a snapshot if snapshotting is enabled.
 
-1. **Delete** – trashcan button to mark/unmark a row for deletion.
-2. **Key**
-3. **Type**
-4. **Title**
-5. **Year**
-6. **IMDb**
-7. **TMDB**
-8. **Trakt**
-9. **Extra** (behavior depends on Kind)
+### Current State save
 
-### Key (required)
+Save writes policy to `/config/state.manual.json`, then applies it into `/config/state.json`.
 
-- **Key** is the internal identifier used by the tracker.
-- Existing rows already have a key – you usually **do not need to touch it**.
-- For **new rows**, **Key is mandatory**:
-  - Rows with an **empty Key are not saved**.
-  - The editor will warn you if you try to save with empty-key rows.
-- Choose any unique, readable key you like (for example: `custom:my-movie-1`).  
-  Just avoid duplicates.
+Provider baselines are not overwritten by this save.
 
-### Type (Movie / Show / Episode)
+## Backup and restore
 
-- The **Type** column is a clickable pill.
-- Click it to open a small popup and choose:
-  - **Movie**
-  - **Show**
-  - **Episode**
-- The row will be highlighted differently when it is an Episode, to make them stand out.
+### CW Tracker backup, restore
 
-If you clear the type, the row is still saved, but it will not be counted in the Movies/Shows/Episodes metrics and may not behave as expected in filters.
+Tracker backup exports a ZIP containing current tracker state files and all tracker snapshots.
 
-### Title and Year
+Tracker import accepts
 
-- Both **Title** and **Year** are editable text fields.
-- These fields affect how CrossWatch displays items in insights and other views.
-- Year is optional, but recommended; it should be a 4-digit number.
+1. A ZIP created by the tracker export
+2. A JSON state file for a kind
+3. A JSON snapshot file for a kind
 
-### IDs: IMDb / TMDB / Trakt
+### Current State policy backup, restore
 
-- These fields map to external IDs used by providers.
-- If present, CrossWatch can use them to match items across services.
-- All of them are optional – do not invent IDs if you are not sure.
+Policy backup exists so you do not lose blocks and manual adds when `state.json` is replaced.
 
----
+1. **Policy Download** exports the policy JSON
+2. **Policy Import** merges an imported policy into the current policy by default
 
-## Extra column (Ratings / History)
+If you start with a fresh `state.json`, import your policy backup to bring back your blocks and manual adds.
 
-The **Extra** column behaves differently per Kind:
+## File locations
 
-### For Ratings
+1. Current State snapshot, `/config/state.json`
+2. Current State policy, `/config/state.manual.json`
 
-- Shows a pill with the current rating, e.g. **`7/10`**.
-- Click it to open a **rating picker**:
-  - Choose a rating from **1–10** using neon pills.
-  - Or use **Clear** to remove the rating.
-- The editor then updates the tracker so that rating is used on the next sync/insight.
-
-### For History
-
-- Shows a pill with the **watched_at** timestamp in a readable format, e.g.  
-  `2023-09-17 18:48`.
-- Click it to open a **date/time picker**:
-  - Use the date field for the calendar.
-  - Use the time field (hours:minutes) for the time.
-  - The editor converts this back into the exact ISO format the tracker expects.
-- Use **Clear** to remove the timestamp altogether.
-
-### For Watchlist
-
-- The Extra column is disabled (there is no special field to edit here).
-
----
-
-## Sorting
-
-You can sort the table by clicking the sortable column headers:
-
-- **Key**
-- **Type**
-- **Title**
-- **Extra**
-
-Behavior:
-
-- First click → sort **ascending**.
-- Second click on the same header → sort **descending**.
-- `Extra` sorting:
-  - For **Ratings**: sorts by numeric rating (1–10).
-  - For **History**: sorts by watched_at timestamp.
-  - For **Watchlist**: sorting by Extra has no effect.
-
-Sorting applies on top of your current filters and type chips.
-
----
-
-## Deleting rows
-
-- Use the **trashcan button** on the left of a row to mark/unmark it as deleted.
-- Deleted rows appear dimmed and struck through.
-- They are only removed from the tracker when you **Save changes**.
-- If you change your mind before saving, click the trashcan again to undo.
-
----
-
-## State metrics and tracker info
-
-On the right-hand **State** card you’ll see live metrics:
-
-- **Total rows**
-- **Rows visible** (after filters)
-- **Movies / Shows / Episodes** counts
-- **State files** (how many tracker state files exist)
-- **Snapshots** (how many snapshots exist)
-
-If CrossWatch tracker has never run, you’ll see a hint telling you that no tracker data was found and that you should run a sync with tracker enabled.
-
----
-
-## Saving changes
-
-When you click **Save changes**:
-
-1. The editor:
-   - Validates keys.
-   - Collects all non-deleted rows into a new `items` object.
-2. A new **snapshot** is created automatically (if snapshotting is enabled).
-3. The current state file for the selected **Kind** is overwritten with your edited version.
-
-Notes:
-
-- Rows with **no Key** are ignored and will not be saved.
-- The status chip will show `Saving…` and then `Saved` or an error message.
-- If something fails, the editor shows an error text in the status bar; your unsaved edits remain in the UI.
-
----
-
-## Download and import (backup & restore)
-
-The editor also includes simple import/export tools to move tracker data around or create backups.
-
-### Download all tracker data (ZIP)
-
-- Use the **Download** action in the editor to export everything as a `.zip` file.
-- The ZIP contains:
-  - Current state files: `watchlist.json`, `history.json`, `ratings.json`
-  - All tracker snapshots under `snapshots/`
-
-You can store this ZIP as a backup or move it to another CrossWatch instance.
-
-### Import JSON or ZIP
-
-You can import:
-
-- A **ZIP** created by the editor export:
-  - State files and snapshots are restored into the tracker folder.
-  - Existing files with the same name are overwritten.
-- A single **JSON** file:
-  - If named `watchlist.json`, `history.json`, or `ratings.json`:
-    - It is treated as a **state file** for that kind.
-  - If named like `YYYYMMDDTHHMMSSZ-watchlist.json` (or history/ratings):
-    - It is treated as a **snapshot** file for that kind.
-
-On import:
-
-- The editor shows a toast summarizing what happened, for example:  
-  `Imported 5 files, 3 state files, 12 snapshots (2 overwritten)`
-- The editor automatically:
-  - Refreshes tracker counts.
-  - Reloads the snapshot list.
-  - Reloads the current table for the selected Kind.
-
-If the file is not valid JSON / ZIP or cannot be mapped to a tracker type, an understandable error message is shown.
-
----
-
-## Local UI memory
-
-The editor remembers some of your choices per browser, such as:
-
-- Last selected **Kind**
-- Last selected **Snapshot**
-- Active **type chips** (Movies/Shows/Episodes)
-- Current **sort column and direction**
-- Last used **filter text**
-
-So when you return to the editor in the same browser, you continue where you left off.
-
----
+Tracker files and snapshots live under the CrossWatch tracker folder inside the container, and are easiest to move via the Tracker ZIP export.
 
 ## Safety notes
 
-- The editor only touches **CrossWatch tracker data**, not your real media libraries.
-- It is still possible to break tracker entries if you remove crucial information (e.g. keys or IDs) – this can affect matching in insights and future sync runs.
-- If you get into trouble, you can:
-  - Restore from a previous snapshot.
-  - Import a ZIP backup you downloaded earlier.
-  - Or let CrossWatch rebuild fresh tracker state via sync (once real providers are correct).
-
-Use the editor as a careful, “advanced user” tool: great for fixing corner cases, but not a replacement for normal provider settings or your media server libraries.
+1. CW Tracker edits affect local tracker data, insights, and anything that reads the tracker
+2. Current State policy can affect sync behavior once the orchestrator uses it, blocking can prevent writes, manual adds can force planned writes
+3. If you break something, restore from backup, or remove policy entries and save again
