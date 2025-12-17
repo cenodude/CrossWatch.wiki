@@ -52,7 +52,8 @@ These are **not** the same job.
 - **ID mismatches = chaos.** Plex GUIDs, Jellyfin/Emby IDs, TMDB/TVDB/IMDb remaps, season/episode offsets, specials vs. regular seasons. Small mismatch → **big, silent mis-writes** to the wrong item.
 - **Cascade mistakes.** One bad match on Server A copies to B; later rematch on A makes B look “wrong,” you “fix” B, then A flips back. Hello **yo-yo**.
 
-> Tip: Prefer **one-way** sync with a single source of truth. Two-way only if you’ve backed up, tested restore, **and accept the risks.**
+> [!TIP]
+> Prefer **one-way** sync with a single source of truth. Two-way only if you’ve backed up, tested restore, **and accept the risks.**
 
 ---
 ## 1) Watchlist Sync
