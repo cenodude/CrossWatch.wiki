@@ -55,7 +55,7 @@ services:
 ```
 ---
 
-## Scenario 1 — Syncing
+## Scenario 1 - Syncing
 
 > Goal: keep **watchlist / ratings / history** aligned between providers.
 
@@ -93,7 +93,7 @@ Run Sync. Review results. Fix IDs where needed. Repeat.
 
 ---
 
-## Scenario 2 — Webhook or Watcher
+## Scenario 2 - Webhook or Watcher
 
 > Goal: real-time scrobbling: **play/pause/stop → Trakt (and/or SIMKL)**.
 
@@ -134,9 +134,9 @@ You need:
 Go to **Settings → Scrobbler**:
 - Enable **Watcher** _or_ **Webhook**
 - Optional:
-  - **Filtering** dont forget to use filtering if you have multiple users active on your media server. 
-    - Emby and Jellyfin webhooks; you filter users on the webhook in emby/jellyfin and NOT in CrossWatch
-    - Plex webhooks doesnt have user filtering in Plex so configure it in CrossWatch
+  - **Filtering** — use this if multiple users share your media server.
+    - **Emby/Jellyfin (Webhook):** filter users in the **Emby/Jellyfin webhook settings**, not in CrossWatch.
+    - **Plex (Webhook):** Plex webhooks don’t support user filtering, so configure filtering **in CrossWatch**.
   - ✅ **Auto-remove from Watchlist** (when a movie is finished)
   - ✅ **Autostart** (starts when CrossWatch starts) Watcher only option as webhooks are automatically started.
 
@@ -146,7 +146,7 @@ CrossWatch exposes endpoints like:
 - Jellyfin → `http://YOUR_HOST:8787/webhook/jellyfintrakt`
 - Emby → `http://YOUR_HOST:8787/webhook/embytrakt`
 
-For Plex you're done but read the WIKI for Jellyfin and Emby webhooks as they require specific configuration.
+For Plex you're done but read the [Webhook WIKI](https://github.com/cenodude/CrossWatch/wiki/Webhook) as they require specific configuration.
 
 ### 4b) If you picked Watcher: you're done. 
 ---
