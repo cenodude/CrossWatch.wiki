@@ -13,8 +13,8 @@ CrossWatch is still evolving and **can break**.
 
 | ✅ I want… | Go here | What you’ll set up |
 |---|---|---|
-| **Sync data** (watchlist / ratings / history) | [Scenario 1 — Syncing](#scenario-1--syncing) | Auth providers → Pair(s) → (Optional) Metadata → Sync |
-| **Real-time scrobbling** (play/pause/stop → Trakt/SIMKL) | [Scenario 2 — Webhook or Watcher](#scenario-2--webhook-or-watcher) | Auth providers → Choose mode → (Optional) auto-remove + autostart |
+| **Sync data** (watchlist / ratings / history) | [Scenario 1 — Syncing](#scenario-1-syncing) | Auth providers → Pair(s) → (Optional) Metadata → Sync |
+| **Real-time scrobbling** (play/pause/stop → Trakt/SIMKL) | [Scenario 2 — Webhook or Watcher](#scenario-2-webhook-or-watcher) | Auth providers → Choose mode → (Optional) auto-remove + autostart |
 
 ---
 
