@@ -1,4 +1,4 @@
-# CrossWatch — Quick Start (Wiki)
+# CrossWatch Quick Start
 
 <div align="center">
 
