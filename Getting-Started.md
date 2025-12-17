@@ -9,7 +9,6 @@ CrossWatch is still evolving and **can break**.
 </div>
 
 ---
-
 ## Pick your path
 
 | ✅ I want… | Go here | What you’ll set up |
@@ -54,7 +53,6 @@ services:
       - /path/to/config:/config
     restart: unless-stopped
 ```
-
 ---
 
 ## Scenario 1 — Syncing
@@ -62,13 +60,12 @@ services:
 > Goal: keep **watchlist / ratings / history** aligned between providers.
 
 ### 1) Configure 1+ authentication providers
-Go to **Settings → Authentication** and connect what you need:
+Go to **Settings → Authentication** and connect what you need, for example:
 - Plex / Jellyfin / Emby (your media server)
-- Trakt / SIMKL (your tracker)
-- MDBList (optional)
+- Trakt / SIMKL / etc. (your tracker)
 
 ### 2) Configure 1+ pairs (start small)
-Go to **Pairs** and create **one pair** first.
+Go to sync providers **Pairs** and create **one pair** first.
 
 **Golden rule:** start **one-way**, default settings, **one feature**.  
 When it behaves, expand.
@@ -80,18 +77,19 @@ When it behaves, expand.
   - ✅ Ratings
   - ✅ History
 - If you’re uncertain: enable **Dry run** (no writes)
+- Sync from your media server to your tracker. For now, ignore the internal CrossWatch tracker, that’s for later.
 
 > [!TIP]
 > Dry run lets you preview the plan. Use **Analyzer** for “why didn’t this sync?” and **Editor** for manual policy / blocking / tracker fixes.
 
 ### 3) (Optional, but highly recommended) Configure a metadata provider
 Go to **Settings → Metadata** and add **TMDb** (API key).  
-This improves matching (IDs), reduces “missing peer”, and generally saves your sanity.
+This improves matching (IDs), reduces “missing peer”.
 
 ### 4) Sync sync sync
 Run Sync. Review results. Fix IDs where needed. Repeat.
 
-**Don’t go from 0 → everything.** That’s how you discover new swear words.
+**Don’t go from 0 to everything.** Scale it up step by step.
 
 ---
 
@@ -99,19 +97,25 @@ Run Sync. Review results. Fix IDs where needed. Repeat.
 
 > Goal: real-time scrobbling: **play/pause/stop → Trakt (and/or SIMKL)**.
 
+Follow the flowchart to choose the right scrobble mode. My advice:
+- **Plex or Emby then use Watcher** (best default and no Plex Pass / Emby Premiere needed)
+- **Jellyfin use Webhook** (cleanest integration) and also there is no watcher option available for Jellyfin
+
 ```mermaid
 flowchart TD
-  A[Connect Trakt/SIMKL] --> B{Pick scrobble mode}
-  B -->|Watcher| C[Plex/Emby: enable Watcher]
-  B -->|Webhook| D[Jellyfin/Emby/Plex: enable Webhook]
-  C --> E[Optional: autostart + auto-remove watchlist]
-  D --> F[Paste endpoint into server plugin/settings]
-  F --> E
+  A[Connect Media server and Trakt and/or SIMKL] --> B{Pick scrobble mode}
+  B -->|Watcher| C[No Emby Premiere or Plex Pass? Use Watcher]
+  B -->|Webhook| D[Have Emby Premiere / Plex Pass or using Jellyfin? Use Webhook]
+  C --> E[Enable Watcher in CrossWatch]
+  D --> F[Enable Webhook in CrossWatch]
+  F --> G[Paste endpoint into server plugin/settings]
+  E --> H[Optional: in watcher autostart + auto-remove watchlist in watcher or webhook]
+  G --> H
 ```
 
 ### 1) Configure authentication providers
 You need:
-- **Trakt or SIMKL** (required for scrobbling in watcher)
+- **Trakt or/and SIMKL** (required for scrobbling in watcher)
 - **Trakt** (required for webhooks)
 - Your media server provider: **Plex / Jellyfin / Emby**
 
@@ -120,8 +124,8 @@ You need:
 | Server | Best choice | Why |
 |---|---|---|
 | **Jellyfin** | **Webhook** | Jellyfin webhook plugin is the clean path |
-| **Plex** | **Watcher** | No Plex Pass needed |
-| **Emby** | **Watcher** | No Emby Premiere needed |
+| **Plex** | **Watcher** | Best practice and No Plex Pass needed |
+| **Emby** | **Watcher** | Best practice and No Emby Premiere needed |
 
 > [!NOTE]
 > CrossWatch intentionally blocks enabling **Watcher and Webhook** at the same time. Pick one scrobble mode.
@@ -130,8 +134,11 @@ You need:
 Go to **Settings → Scrobbler**:
 - Enable **Watcher** _or_ **Webhook**
 - Optional:
+  - **Filtering** dont forget to use filtering if you have multiple users active on your media server. 
+    - Emby and Jellyfin webhooks; you filter users on the webhook in emby/jellyfin and NOT in CrossWatch
+    - Plex webhooks doesnt have user filtering in Plex so configure it in CrossWatch
   - ✅ **Auto-remove from Watchlist** (when a movie is finished)
-  - ✅ **Autostart** (starts when CrossWatch starts)
+  - ✅ **Autostart** (starts when CrossWatch starts) Watcher only option as webhooks are automatically started.
 
 ### 4a) If you picked Webhook: paste the endpoint into your server
 CrossWatch exposes endpoints like:
@@ -139,7 +146,7 @@ CrossWatch exposes endpoints like:
 - Jellyfin → `http://YOUR_HOST:8787/webhook/jellyfintrakt`
 - Emby → `http://YOUR_HOST:8787/webhook/embytrakt`
 
-Read the WIKI for webhooks to configure it correctly.
+For Plex you're done but read the WIKI for Jellyfin and Emby webhooks as they require specific configuration.
 
 ### 4b) If you picked Watcher: you're done. 
 ---
@@ -157,8 +164,3 @@ Read the WIKI for webhooks to configure it correctly.
 - [ ] Expand features/pairs gradually
 
 ---
-
-<div align="center">
-<b>CrossWatch — sync smart, write safe.</b><br/>
-If it breaks, file an issue (and maybe include logs… pretty please).
-</div>
