@@ -1,6 +1,8 @@
 ## What metadata does
 It’s the translator. Different services use different IDs or titles; metadata maps them to canonical identifiers (IMDb/TMDB/TVDB and anime sources) and normalizes titles/years. The Orchestrator relies on this to match items reliably.
 
+Currently we support only TMDB.
+
 ## How it works
 1. **Input** – Title + year, or an external ID.
 2. **Resolve** – Look up canonical IDs in one or more sources.
@@ -10,7 +12,6 @@ It’s the translator. Different services use different IDs or titles; metadata 
 
 **Common sources**
 - Movies/TV: TMDB
-
 
 ## Interface
 
