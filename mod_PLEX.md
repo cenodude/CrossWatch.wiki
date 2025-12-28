@@ -15,6 +15,13 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 > - When something becomes watched in Plex, CrossWatch can sync that out.
 > - When you later *unmark* it as watched in Plex, CrossWatch will **not** automatically “unwatch” or remove that play on Trakt/SIMKL. Watched still wins if provider disagree.
 
+> [!IMPORTANT]
+> **Fallback GUID** and **Marked Watched** are **Plex database (PMS) owner-only** features (user **id:1**).
+> If you need to retrieve/sync data for a **specific Plex user**, **do NOT enable** these options.
+>
+> <img alt="image" src="https://github.com/user-attachments/assets/1860d596-33d1-450b-a3b3-412d00b5901b" />
+
+
 ---
 
 ## Capabilities
