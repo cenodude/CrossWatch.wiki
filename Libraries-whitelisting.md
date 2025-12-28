@@ -1,4 +1,4 @@
-# Whitelisting – Controlling which libraries are synced**
+# Whitelisting - Controlling which libraries are synced
 
 Whitelisting tells CrossWatch **which libraries to touch** for each provider and feature.
 
