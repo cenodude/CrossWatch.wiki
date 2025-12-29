@@ -1,5 +1,3 @@
-# CrossWatch Quick Start
-
 <div align="center">
 
 ### ⚠️ Early development
