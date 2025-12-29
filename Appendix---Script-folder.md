@@ -125,14 +125,3 @@ From inside the container (or wherever the scripts are reachable):
 ```
 
 You’ll get a menu with numbered actions.
-
----
-
-## Safety notes (read before you nuke stuff)
-
-- Deletes are **permanent**. No undo button. No “oops”.
-- You must type `YES` to confirm destructive actions.
-- Actions apply to the configured **user profile**, not the whole server.
-- After clearing, the next CrossWatch sync may re-apply history/ratings/watchlist depending on your pairs.
-
-If you’re unsure, use the **Show** options first.
