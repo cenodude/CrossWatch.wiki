@@ -12,7 +12,7 @@ CrossWatch is still evolving and **can break**.
 
 ## Pick your path
 
-| ✅ I want… | Go here | What you’ll set up |
+| I want… | Go here | What you’ll set up |
 |---|---|---|
 | **Sync data** (watchlist / ratings / history) | [Scenario 1 - Syncing](#scenario-1---syncing) | Auth providers to Pair(s) to Optional metadata to Sync |
 | **Real-time scrobbling** (play/pause/stop to Trakt/SIMKL) | [Scenario 2 - Webhook or Watcher](#scenario-2---webhook-or-watcher) | Auth providers to Choose mode to Optional auto remove and autostart |
@@ -75,9 +75,9 @@ When it behaves, expand.
 **Recommended first run setup**
 - Mode: **One-way**
 - Feature: pick **one**
-  - ✅ Watchlist
-  - ✅ Ratings
-  - ✅ History
+  - Watchlist
+  - Ratings
+  - History
 - If uncertain enable **Dry run** (no writes)
 - Sync from your media server to your tracker. For now ignore the internal CrossWatch tracker. That is for later.
 
@@ -140,8 +140,8 @@ Go to **Settings → Scrobbler**:
   - **Filtering**. Use this if multiple users share your media server.
     - **Emby and Jellyfin Webhook:** filter users in the Emby and Jellyfin webhook settings, not in CrossWatch.
     - **Plex Webhook:** Plex webhooks do not support user filtering, so configure filtering in CrossWatch.
-  - ✅ **Auto remove from Watchlist** when a movie is finished
-  - ✅ **Autostart**. Watcher only. Webhooks are always listening.
+  - **Auto remove from Watchlist** when a movie is finished
+  - **Autostart**. Watcher only. Webhooks are always listening.
 
 ### 4a) If you picked Webhook
 CrossWatch exposes endpoints like:
@@ -154,16 +154,3 @@ https://github.com/cenodude/CrossWatch/wiki/Webhook
 
 ### 4b) If you picked Watcher
 You are done.
-
----
-
-## First-run checklist
-- [ ] Run container and open UI
-- [ ] Connect auth providers in Settings → Authentication
-- [ ] Create **one** pair (one-way)
-- [ ] Enable **one** feature
-- [ ] Optional. Enable **Dry run**
-- [ ] Add TMDb metadata key
-- [ ] Run Sync
-- [ ] Inspect issues in Analyzer, fix IDs where needed
-- [ ] Expand features and pairs gradually
