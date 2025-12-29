@@ -1,19 +1,17 @@
-# CrossWatch - Sync Best Practices
-
 > My personal best-practice playbook. Use this as your default baseline; deviate only with intent.
 
 ## Suggested Default Setup
-- **Recommended syncs:** Media server → tracker
+- **Recommended syncs:** Media server to tracker
 - **Snapshots:** use the internal [CrossWatch Tracker](https://github.com/cenodude/CrossWatch/wiki/mod_CROSSWATCH) to keep snapshots of your data.
-- **Watchlist:** Start **one-way** (server → tracker). Verify, then flip to **two-way** if stable.
+- **Watchlist:** Start **one-way** (server to tracker). Verify, then flip to **two-way** if stable.
 - **History:** Run **one-way** once to seed. Then **disable History** and use **Webhook/Watcher** for new items.
-- **Ratings:** Keep **one-way** (server → tracker).
+- **Ratings:** Keep **one-way** (server to tracker).
 - **Maintenance:** If you change modes/direction, **reset state & statistics**, run once, review results.
 - **Alternative syncs (advanced):**
   - **Directions:**
-    - Tracker ↔ tracker (SIMKL ↔ Trakt) - Possible
-    - Media server ↔ media server (Plex ↔ Emby ↔ Jellyfin) -   Possible, but expect quirks
-    - Tracker → media server: **Not recommended** - Media-server backups are tricky—proceed only if you’re 100% sure.
+    - Tracker ↔ tracker (SIMKL from/to Trakt) - Possible
+    - Media server ↔ media server (Plex from/to Emby from/to Jellyfin) -   Possible, but expect quirks
+    - Tracker to media server: **Not recommended** - Media-server backups are tricky—proceed only if you’re 100% sure and know what you're doing!
 
 *If in doubt, keep it one-way*
 
@@ -27,17 +25,17 @@
 - **Scope:** only enable what you actually need, not everything CrossWatch can do.
 
 ## Trackers vs. Media Servers: Different Jobs, Different Flows
-A **tracker** (SIMKL, Trakt, MDBlist) is your *memory and taste profile*: what you watched, when you watched it, and how you rated it, across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
+A **tracker** (SIMKL, Trakt, MDBlist) is your *taste profile*: what you watched, when you watched it, and how you rated it, across apps and devices, forever. A **media server** (Plex, Jellyfin, Emby) is your *jukebox*: it scans files, matches metadata, plays stuff for whoever’s on the couch today, and occasionally rematches when metadata shifts.
 
 These are **not** the same job.
 
-## Why **Media Server → Tracker** makes perfect sense
+## Why **Media Server to Tracker** makes perfect sense
 - The server knows what **actually played** at home.
 - The tracker turns that into a **portable history and recommendations**.
 - Multiple servers? Doesn’t matter, **one tracker** keeps the full picture.
 - Ratings entered on the server can feed the tracker’s **global ecosystem**.
 
-## Why **Tracker → Media Server** can backfires for history/ratings and therefore not recommended
+## Why **Tracker to Media Server** can backfires for history/ratings and therefore not recommended
 - The server’s library **changes** (rematches, editions, specials), so pushed history/ratings **drift or vanish**.
 - **Superset → subset problem (missing items on the server):**
   A tracker knows **everything you watch** (cinema, Netflix, flights, friends’ TV), a **superset** of titles. Your media server only knows **what’s on disk**, a **subset**.  
@@ -45,7 +43,7 @@ These are **not** the same job.
   - **Ghost history:** “watched” appears later when you finally add the file, out of context.
   - **Flip-flops:** items come/go with rescans; history toggles unpredictably.
 
-## Why **Media Server → Media Server** is fragile (and when it’s okay)
+## Why **Media Server to  Media Server** is fragile (and when it’s okay)
 
 - **Backup first.** Make a backup of each server’s **database/app data** before you sync (Plex, Jellyfin, Emby). Test you can **restore** it. If you can’t restore, don’t do two-way. Risks: lost/overwritten watched history, ratings, and lists if IDs shift.
 - **Not actually the same library.** Different folders, editions/cuts, partial seasons, extras, 4K vs 1080p. A “mirror” is a myth; things **drift** as soon as paths or editions differ.
@@ -90,14 +88,11 @@ These are **not** the same job.
 ## 6) Logging & Debugging
 - Stay in **normal logs** for day-to-day.
 - Turn on **debug** only while investigating.
-- Expect extra log volume with **two-way** and during the **first run** after a reset.
 
 ## 7) First-Run & Change Checklist
 Before enabling two-way or after a major change:
-- ✅ Providers pass health checks (auth OK, libraries reachable).
-- ✅ A clean **one-way** run shows expected **adds/removes** only.
-- ✅ No repeated re-adds (ID mapping is stable).
-- ✅ You documented the **direction**, **conflict rule**, and **schedule**.
+- A clean **one-way** run shows expected **adds/removes** only.
+- No repeated re-adds (ID mapping is stable).
 
 ## 8) When to Reset State
 - You altered **library filters/whitelists** or provider credentials.
