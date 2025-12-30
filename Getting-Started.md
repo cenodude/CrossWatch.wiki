@@ -1,12 +1,3 @@
-<div align="center">
-
-### ⚠️ Early development
-CrossWatch is still evolving and **can break**.  
-**Use provider backups (SIMKL / Trakt / etc.) and CrossWatch tracker exports** before you start experimenting.
-
-</div>
-
----
 
 ## Pick your path
 
