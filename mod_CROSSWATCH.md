@@ -1,6 +1,5 @@
 The CrossWatch tracker is your local safety net. It can take snapshots of your Watchlist, History and Ratings from services like Plex, Trakt, MDBlist, SIMKL, Jellyfin and Emby and store them safely on disk inside CrossWatch. If something goes wrong, such as a bad sync, a wrong setting, or you change provide you can point a sync back from CrossWatch to restore that older state into your services.
 
----
 ## Capabilities
 
 - **Internal backup provider** (no external account, no login needed)
@@ -19,7 +18,6 @@ The CrossWatch tracker is your local safety net. It can take snapshots of your W
 
 CrossWatch tracker behaves like “your own tracking service”, but everything is stored locally as JSON files in your config folder.
 
----
 ## How it works
 
 ### 1. Where CrossWatch stores your data
