@@ -15,6 +15,16 @@ During the current development stage there is also NO authentication built in, s
   - a **VPN** (WireGuard, Tailscale, etc.)
 - Anyone who can reach the web UI can change sync pairs, tokens and settings.
 
+# Dependencies
+- **fastapi** API server  
+- **pydantic** request/response models
+- **uvicorn** ASGI server to run FastAPI  
+- **requests** HTTP client for external APIs  
+- **plexapi** Plex API client - third party project
+- **websocket-client** WebSocket client (sync/events where applicable)  
+- **websockets** asyncio WebSocket support  
+- **python-multipart** multipart/form-data support  
+- **packaging** version parsing/feature gating  
 
 # Additional information 
 _I didn’t think I’d ever need to write this, but here we are_.<br>
