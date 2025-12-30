@@ -1,10 +1,7 @@
-# SIMKL Synchronization Module
-
-This Wiki page describes how CrossWatch integrates with **SIMKL** and how the SIMKL provider works under the hood. It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
+CrossWatch integrates with **SIMKL** It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
 
 > **Please be kind to SIMKL’s API.** SIMKL purposefully limits load to keep the service reliable. **Do not schedule this provider more than once every 12 hours (daily is even better).** The module is built to minimize requests, but aggressive scheduling can still create unnecessary load.
 
----
 ## Capabilities
 - **Features:** Watchlist, Ratings, History (playlists are not supported).
 - **Auth:** Requires both **API Key** (`simkl-api-key`) and **Access Token** (Bearer).
@@ -12,7 +9,6 @@ This Wiki page describes how CrossWatch integrates with **SIMKL** and how the SI
 - **Conservative calls:** Activities gate + shadow caches + watermarks drastically reduce API usage.
 - **IDs:** Matches using `simkl`, `imdb`, `tmdb`, `tvdb`; episodes include `show_ids` when needed.
 
----
 ## Configuration
 You can configure SIMKL either through your app config or environment variables.
 
@@ -29,13 +25,11 @@ You can configure SIMKL either through your app config or environment variables.
   - `CW_SIMKL_WATCHLIST_CLEAR=1` — clear watchlist shadow on next run  
   - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|all|true|1`) — force “present” fetch path (debug/diagnostics)
 
----
 ## Rate‑Limit Hygiene (Important)
 - SIMKL is a **conservatively‑provisioned** API. **Schedule runs at most every 12 hours**; once a day is ideal.
 - The module surfaces **`Retry-After`** when available from health probes; honor it in your scheduler.
 - Activities gating (see below) and watermarks help minimize calls, but **scheduling cadence is still your responsibility**.
 
----
 ## Delta Sync Model: `date_from` + Watermarks
 SIMKL supports (or requires) **delta windows** via the `date_from` query parameter. This module keeps a JSON **watermark store** at:
 
@@ -59,7 +53,6 @@ The selected value is normalized to ISO‑Z (`YYYY-MM-DDTHH:MM:SSZ`). Watermarks
 ### Activities Gate (No‑op Skips)
 Before building an index, the provider calls **`/sync/activities`** and compares the latest “changed at” timestamps to the saved watermarks. If nothing moved forward, the run **short‑circuits** (no network listing calls), keeping API usage minimal.
 
----
 ## Per‑Feature Behavior
 
 ### 1) Watchlist
@@ -95,23 +88,18 @@ Before building an index, the provider calls **`/sync/activities`** and compares
   - Remove (unscrobble): `/sync/history/remove`
 - **Unresolved stash:** `/config/.cw_state/simkl_history.unresolved.json`
 
----
 ## Health Checks
 - A single **core probe** is used: `POST /sync/activities`. It exercises authentication and availability in one call and surfaces any **Retry‑After** and basic rate headers so your scheduler can back off if needed.
-
----
 ## Matching & Normalization
 - The module builds an internal **minimal** record with title/year/type and an `ids` map.  
 - For episodes, `show_ids` are propagated so that writes are fully qualified.  
 - Canonical keys are stable across features, enabling safe merging and shadow reconciliation.
 
----
 ## Scheduling & Best Practices
 - **Run at most twice per day** (every 12h). Prefer **once daily**.  
 - Avoid back‑to‑back runs; rely on the **activities gate** for no‑op detection.  
 - Keep the shadow TTL at the default unless you have a strong reason to reduce it.
 
----
 ## State & Files
 
 All state files live under `/config/.cw_state`:
@@ -121,9 +109,3 @@ All state files live under `/config/.cw_state`:
 - `simkl.watchlist.unresolved.json`, `simkl_ratings.unresolved.json`, `simkl_history.unresolved.json` — unresolved queues
 
 These files are safe to keep across runs and help the module minimize calls and retries.
-
----
-## Troubleshooting
-- If you suspect stale watchlist data: `CW_SIMKL_WATCHLIST_CLEAR=1` (one‑time)  
-- If you need to widen your delta window: set `SIMKL_DATE_FROM` to an older ISO timestamp (watermarks only move forward).  
-- Respect `Retry‑After` if returned by health checks, and **slow down your schedule**.
