@@ -1,4 +1,4 @@
-**CrossWatch** is a lightweight synchronization engine that keeps your **Plex, Jellyfin, Emby, Simkl, Trakt and MDBlist** in sync. It runs locally with a clean web UI to link accounts, configure sync pairs, run them manually or on schedule, and track stats/history. 
+**CrossWatch** is a synchronization engine that keeps your **Plex, Jellyfin, Emby, Simkl, Trakt and MDBlist** in sync. It runs locally with a web UI to link accounts, configure sync pairs, run them manually or on schedule, and track stats/history. 
 
 <h2 align="center">🚀 Features</h2>
 <div align="center">
@@ -37,40 +37,8 @@
   </table>
 </div>
 
-
----
-
-<h2 align="center">🧩 Architecture</h2>
-
-<div align="center">
-  <table style="margin:0 auto;text-align:left;">
-    <tr>
-      <td width="60%" valign="top">
-        <ul>
-          <li><strong>FastAPI</strong> backend (<code>crosswatch.py</code>) at port <code>8787</code></li>
-          <li><strong>FastAPI</strong> frontend (<code>FastAPI.py</code>)</li>
-          <li><strong>Vanilla JS/CSS</strong> UI served from <code>/assets/</code></li>
-          <li>Pluggable <strong>providers</strong>:
-            <ul>
-              <li><code>auth</code> (Plex, Jellyfin, Emby, SIMKL, TRAKT, Mdblist)</li>
-              <li><code>sync</code> (PLEX ⇄ Jellyfin ⇄ Emby ⇄ SIMKL ⇄ TRAKT ⇄ Mdblist)</li>
-              <li><code>metadata</code> (TMDb enrichment)</li>
-            </ul>
-          </li>
-          <li>All state/config stored as JSON in <code>CONFIG_BASE</code></li>
-        </ul>
-      </td>
-      <td width="40%" valign="top" align="center">
-        <img width="268" height="408" alt="architecture diagram" src="https://github.com/user-attachments/assets/c3461874-e1e3-4b3a-b4ed-c4fab0e7bc5b" />
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-## ⚠️ Limitations
-CrossWatch is intentionally lightweight: no database, JSON files only. That keeps it simple but caps scale.
+## Limitations
+CrossWatch is lightweight: no database, JSON files only. That keeps it simple but caps scale.
 - **Not for very large libraries.** JSON state and provider rate limits become the bottleneck.
 - **Soft size guidance** (varies by hardware; SSD + 2 GB RAM recommended for):
   - **Watchlist:** stable up to ~2,500 items total across providers.
@@ -78,26 +46,15 @@ CrossWatch is intentionally lightweight: no database, JSON files only. That keep
   - **Ratings:** stable up to ~10,000 ratings total.
 - Above these ranges you may see slower planning, large state files, and long first-run times.
 - Heavy backfills (full history/ratings) can take hours. Prefer incremental windows when possible.
-- **Ratings** can take a long time; we don’t cache ratings (by design).
+- **Ratings** can take a long time; i don’t cache ratings (by design).
 - **Only for Movies and Shows** currently there is no Anime support.
 
-> Small/medium home setups = fine. Massive media hoards = use with caution.
-
----
-
-## 🐛 Known Issues
-
-- Sync bar is not well integrated:
-  - Sync progress bar can behave oddly due to real-time updates. **Ctrl+F5** helps.
-  - Will be improved in the future. 
+## Known Issues
 - Some UI sections don’t auto-refresh reliably. When in doubt, **Ctrl+F5** for a clean reload.
 - Stale UI data after long runs: **Ctrl+F5** again.
-- **Emby webhooks** require **Emby Premiere**. If you don’t have it, use the **Watcher** instead.
 - **Statistics** may not always display the exact numbers yet.
 
----
-
-### Next steps
+## Next steps
 - Read the wiki: [[Getting Started]]
 - File issues here: https://github.com/cenodude/CrossWatch/issues  
 - Back up before experiments. Don’t say I didn’t warn you. 😉
