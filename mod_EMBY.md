@@ -1,12 +1,9 @@
-# Emby Sync Module
-
----
-## Capabilities at a glance
+## Capabilities
 - **Bidirectional provider** (module-level) with feature toggles:
-  - **Watchlist**: ✅ (favorites, playlist, or collection modes)
-  - **History**: ✅  (implemented)
-  - **Ratings**: 🚧 (currently **disabled**)
-  - **Playlists**: 🚧 (currently **disabled**)
+  - **Watchlist**: (favorites, playlist, or collection modes)
+  - **History**: (implemented)
+  - **Ratings**: (currently **disabled**)
+  - **Playlists**: (currently **disabled**)
 - **Present‑state indexing** (no full GUID authority — prefers external IDs where available)
 - **Per‑feature knobs** for query limits, write delays, ID priority, and optional library scoping
 
@@ -20,8 +17,8 @@ Items are normalized to a minimal, provider‑agnostic shape: `{type, title, yea
 
 ### Watchlist
 Three supported modes:
-1. **Favorites** (default) — uses the user’s `IsFavorite` flag on Movies and Series.
-2. **Playlist** — targets a user playlist by name (default: `Watchlist`) and treats its entries as watchlist items. Movies and Episodes are supported; Series are normalized via their episode’s series context where applicable. **Warning** dont use Playlist unless you have a specific goal.
+1. **Favorites** (default) uses the user’s `IsFavorite` flag on Movies and Series.
+2. **Playlist** targets a user playlist by name (default: `Watchlist`) and treats its entries as watchlist items. Movies and Episodes are supported; Series are normalized via their episode’s series context where applicable. **Warning** dont use Playlist unless you have a specific goal.
 3. **Collection** — targets a named collection as your watchlist. Creation is handled automatically when missing (best‑effort seed for folder creation).
 
 Reads enumerate the chosen container (favorites / playlist / collection). Writes set/unset favorites (or add/remove playlist/collection entries). The module can apply a small **write delay** for stability and performs lightweight **read‑back verification** for favorites.
@@ -30,46 +27,6 @@ Reads enumerate the chosen container (favorites / playlist / collection). Writes
 Reads recent **Movie** and **Episode** plays using `IsPlayed` filters, turning each into a normalized **event** with `watched_at` (ISO‑8601 Z). Writes mark items played with an optional timestamp; the code tries the dedicated “played” endpoint and falls back to a user‑data write when needed. A small in‑module **shadow** helps merge short‑term gaps across providers. Feature flag is off by default while this stabilizes.
 
 ---
-## Configuration
-
-Minimal **config.json** shape (keys relevant to Emby shown; defaults in comments):
-
-```jsonc
-{
-  "emby": {
-    "server": "http://host:8096/",
-    "access_token": "<token>",
-    "user_id": "<emby-user-id>",
-    "device_id": "crosswatch",
-    "verify_ssl": true,
-    "timeout": 15.0,
-    "max_retries": 3,
-
-    "watchlist": {
-      "mode": "favorites",              // "favorites" | "playlist" | "collection(s)"
-      "playlist_name": "Watchlist",
-      "watchlist_query_limit": 25,
-      "watchlist_write_delay_ms": 0,
-      "watchlist_guid_priority": ["tmdb","imdb","tvdb","agent:themoviedb:en","agent:themoviedb","agent:imdb"]
-    },
-    "history": {
-      "history_query_limit": 25,
-      "history_write_delay_ms": 0,
-      "history_guid_priority": ["tmdb","imdb","tvdb","agent:themoviedb:en","agent:themoviedb","agent:imdb"],
-      "libraries": null,                // optional: restrict to library IDs
-      "force_overwrite": false,         // write even when target looks played
-      "backdate": false,                // attempt precise timestamps
-      "backdate_tolerance_s": 300
-    },
-    "ratings": {
-      "ratings_query_limit": 2000,      // UI hint; paging is internal
-      "libraries": null,                // optional: restrict to library IDs
-      "ratings_like_threshold": 6.0     // numeric→thumbs policy
-    }
-  }
-}
-```
-
 ### Important keys
 - **Top‑level**: `server`, `access_token`, `user_id`, `device_id`, `timeout`, `max_retries`, `verify_ssl`.
 - **Watchlist**:
@@ -112,11 +69,3 @@ These avoid infinite retries and expose items that could not be written or verif
 - Some write paths use **read‑back verification**. Under heavy load or slow storage, consider a small write delay.
 - The adapter assumes **user‑scoped** operations; for multiple users, configure separate pairs (`user_id` per pair).
 - The provider index prefers **external IDs** and is cached briefly to reduce pressure on the server.
-
----
-## Safe usage pattern
-1. Configure Emby under **Providers**: set `server`, `access_token`, and `user_id`.
-2. Create a **pair** (e.g., Emby → SIMKL) and enable **Watchlist** first.
-3. Run a **Dry run** to inspect the plan.
-4. Enable **writes** when the plan looks correct. Consider a small write delay.
-5. Review logs and unresolved stores if anything looks off.
