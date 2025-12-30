@@ -33,6 +33,7 @@
 * [[Appendix - Script folder]]
 * [[Appendix - Security]]
 * [[Appendix - TRAKT vs SIMKL free plan]]
+* [[Disclaimer]]
 
 
 ---
