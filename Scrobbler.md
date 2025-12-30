@@ -7,6 +7,10 @@ Live progress tracking. While you watch, the app can report:
 
 This keeps your “Up Next” and history correct across services and devices.
 
+> **Note (Plex users):** I strongly recommend using the **Plex Watcher** instead of the **Webhook**.  
+> The Watcher runs in real time and handles tricky Plex behaviors, like **Skip Credits**, **Autoplay**, and similar playback issues far more reliably than webhook events.
+
+
 ## How it works
 1. Detect playback from the source.
 2. Map the item to canonical IDs.
