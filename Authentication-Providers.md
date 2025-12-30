@@ -1,5 +1,3 @@
-# How it works — Auth & Tokens
-
 - Connect each provider once (**Plex, Jellyfin, Emby, Trakt, SIMKL and MDBList**).
 - We store a token locally and use it for API calls during sync.
 
@@ -55,14 +53,3 @@ Approve the app in your browser. If access is revoked or expired, reconnect. We 
 
 ## MDBList
 Connect your API, that's it.
-
----
-## Where credentials live
-Tokens are stored **locally**. You can remove a connection at any time; the next sync will prompt you to sign in again.
-
----
-## Auth troubleshooting
-- **Connected but sync fails** → Check server URLs, SSL settings, and token validity (Jellyfin/Emby/Plex).  
-- **Keeps asking to sign in** → Remove credentials and reconnect (Trakt/SIMKL/Plex).  
-- **Local‑only server** → Use your LAN IP address; avoid DNS names that your CrossWatch host can’t resolve.  
-- **Multiple users/servers** → Confirm you selected the right user and, if applicable, the correct server UUID or library scope.
