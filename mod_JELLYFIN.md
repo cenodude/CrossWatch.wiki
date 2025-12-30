@@ -1,7 +1,4 @@
-# Jellyfin Sync Module 
-
----
-## Capabilities at a glance
+## Capabilities
 - **Bidirectional provider** with feature support:
   - **Watchlist** (favorites, playlist, or collection modes)
   - **Ratings** (0–10 scale, accepts 0–5 stars input)
@@ -43,33 +40,6 @@ Reads use the `/Users/{userId}/Items` route with filters and sorting for favorit
 
 > Note: Jellyfin does not expose unique “play event IDs” like some cloud providers. We approximate event identity by the canonical item key + timestamp during indexing.
 
----
-## Configuration
-
-Minimal **config.json** shape (only required fields shown):
-
-```jsonc
-{
-    "watchlist": {
-      "mode": "favorites",          // "favorites" | "playlist" | "collection"
-      "playlist_name": "Watchlist", // used when mode = playlist
-      "watchlist_query_limit": 25,
-      "watchlist_write_delay_ms": 0,
-      "watchlist_guid_priority": ["tmdb","imdb","tvdb","agent:themoviedb:en","agent:themoviedb","agent:imdb"]
-    },
-    "history": {
-      "history_query_limit": 25,
-      "history_write_delay_ms": 0,
-      "history_guid_priority": ["tmdb","imdb","tvdb","agent:themoviedb:en","agent:themoviedb","agent:imdb"],
-      "history_libraries": null     // optional: restrict to library IDs
-    },
-    "ratings": {
-      "ratings_query_limit": 2000   // UI default; actual paging is internal
-    }
-  }
-}
-```
-
 ### Important keys
 - **Watchlist**:
   - `mode`: one of `favorites`, `playlist`, or `collection`.
@@ -110,13 +80,5 @@ These help avoid infinite retries and provide a place to inspect items that coul
 - Some write paths do **read‑back verification**. If your server is under heavy load or using slow storage, consider increasing write delays.
 - The adapter assumes **user‑scoped** operations. If syncing for multiple users, create separate configs/pairs (one `user_id` per pair).
 - Playlists as “watchlists” currently use a single, named playlist. Collections mode is supported but depends on consistent server permissions.
-
----
-## Safe usage pattern
-1. Configure Jellyfin under **Providers** and fill `server`, `access_token`, and `user_id`.
-2. Create a **pair** (e.g., Jellyfin → SIMKL) and **enable** one feature at a time.
-3. Run a **Dry run** to inspect the plan (adds/removes).
-4. Enable **writes** once the plan looks correct. Consider a small write delay for stability.
-5. Review logs and unresolved stores if anything looks off.
 
 
