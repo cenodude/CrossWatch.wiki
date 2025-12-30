@@ -45,9 +45,3 @@ The Orchestrator is the brain of the operation. It reads your settings, asks eac
 - Planned vs applied counts.
 - Warnings for items that couldn’t be matched or written (with reasons).
 - A simple end summary.
-
-## Orchestrator troubleshooting
-- **Re-adding the same items** → Enable or review the write-through shadow; check external IDs on that provider.
-- **Recent changes not detected** → Lower the cache window or force a fresh read on the next run.
-- **Rate limits** → Reduce batch size and/or add a small pause between batches.
-- **Need more detail** → Increase debug level temporarily.
