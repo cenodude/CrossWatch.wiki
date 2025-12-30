@@ -9,7 +9,6 @@
 
 _Source of truth: provider manifest & config plumbing._
 
----
 ## How it works
 
 ### Normalization & IDs
