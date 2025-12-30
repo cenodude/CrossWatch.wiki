@@ -1,5 +1,3 @@
-# Plex Synchronization Module
-
 This module provides fast synchronization between a Plex Media Server and other provider(s) in CrossWatch. It can read your Plex state (history, ratings, watchlist), and where enabled, it can write back to Plex (scrobble or unscrobble, rate or unrate, add or remove from the watchlist).  
 It is designed around **present-state indices** and resilient ID resolution, with an optional, **experimental** GUID fallback.
 
@@ -21,16 +19,11 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 >
 > <img alt="image" src="https://github.com/user-attachments/assets/1860d596-33d1-450b-a3b3-412d00b5901b" />
 
-
----
-
 ## Capabilities
 
 - **Features**: Watchlist (via Plex Discover), History (PMS), Ratings (PMS). Playlists are currently disabled in the manifest.
 - **Bidirectional**: Supports two-way sync where applicable; writes are supported for ratings, history, and watchlist.
 - **Health checks**: Probes Discover and PMS endpoints and reports per-feature readiness.
-
----
 
 ## How it works (high level)
 
@@ -49,8 +42,6 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 
 4. **Freeze unresolved**
    - Items that cannot be matched or written are *frozen* into a local JSON “unresolved” file. This prevents repeated noisy retries. Per-feature files live under `/config/.cw_state/`.
-
----
 
 ## Configuration
 
@@ -80,7 +71,6 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 - **Experimental: `plex.fallback_GUID`**  
   Enables GUID fallback when PMS hydration fails or when external IDs are missing. See **Fallback GUID** below.
 
----
 
 ## Feature details
 
@@ -133,8 +123,6 @@ It is designed around **present-state indices** and resilient ID resolution, wit
 
 - If enabled, builds a GUID index from your PMS libraries and uses it when Discover fails.
 
----
-
 ## Experimental: Fallback GUID
 
 ### What it is
@@ -174,14 +162,10 @@ To avoid repeating expensive fallback work and noisy logs, the module keeps a sm
 
 > Tip: if you want **strict PMS-backed IDs** and no fallback at all, leave `plex.fallback_GUID` off. If you turn it on, the memo keeps future syncs fast and quiet by remembering both successes and known misses.
 
----
-
 ## Performance
 
 - History and Ratings use thread pools; tune with `plex.history_workers` and `plex.rating_workers` (default around 12, hard-clamped to 1–64).
 - Watchlist requests support retries, small write delays, and a bounded Discover query size via `watchlist_query_limit`.
-
----
 
 ## Unresolved queues (freeze files)
 
@@ -193,23 +177,8 @@ Per-feature “frozen” items are stored under `/config/.cw_state/`, so the mod
 
 Each entry records the minimal item, first and last attempt timestamps, reason(s), and attempt count.
 
----
-
 ## API Notes
 
 - **History writes** use `/:/scrobble` and `/:/unscrobble` on PMS.
 - **Ratings** use `/:/rate` where `0` clears the rating.
 - **Watchlist** uses Discover actions and can fall back to PMS watchlist methods if enabled.
-
----
-
-## Troubleshooting
-
-- Seeing `hydrate … -> 404` in logs means the Metadata service did not return GUIDs for that `ratingKey`.  
-  If `fallback_GUID` is on, a follow-up `fallback_guid try/ok/miss` line will indicate whether the module could enrich from history and Discover.
-- If sync keeps trying the same item with fallback, check `/config/.cw_state/plex_fallback_memo.json`.  
-  When it shows `__NOHIT__`, that item will be skipped next time. Delete the key or the file to force a retry.
-- No history results at all? Verify `account_id` or `username` scoping and any library filters.
-- Watchlist writes failing through Discover? Consider enabling PMS fallback, or modestly increase the Discover query limit.
-- “I unmarked something as watched in Plex, but it stayed watched on Trakt/SIMKL etc”:
-  - This is expected with the current design. History sync is **add-only**; CrossWatch does not remove or reset plays when you unmark items in Plex.
