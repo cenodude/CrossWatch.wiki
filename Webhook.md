@@ -2,6 +2,9 @@
 
 Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. Smart rules smooth noisy events so Trakt stays clean.
 
+> **Note (Plex users):** I strongly recommend using the **Plex Watcher** instead of the **Webhook**.  
+> The Watcher runs in real time and handles tricky Plex behaviors—like **Skip Credits**, **Autoplay**, and similar playback quirks—far more reliably than webhook events.
+
 ---
 ## What it does
 - Listens on three URLs:  
@@ -128,13 +131,6 @@ When a new item starts **0–5%** right after a finished one, CrossWatch:
 - **Tiny backtracks?** Regressions are clamped to avoid flip‑flopping.  
 - **Trigger-happy remotes?** Rapid pause/unpause is debounced.  
 - **Weird STOPs?** Below 80% (or until 95%), many STOPs are treated as PAUSE to avoid accidental completions.
-
----
-## Troubleshooting
-- **Nothing happens:** Ensure **Scrobble → mode = Webhook** is enabled and Trakt auth is valid.
-- **Plex firing from the wrong server:** Set **Server UUID** (or hit **Fetch**) in the Plex Filters box.
-- **Wrong item on Trakt:** Make sure your server sends external IDs. Plex can fall back to search; Jellyfin/Emby should provide `ProviderIds`.
-- **Signature error (Plex):** Either clear the secret in CrossWatch or ensure it matches Plex’s signing secret.
 
 ---
 ## Notes
