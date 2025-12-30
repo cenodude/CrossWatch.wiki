@@ -85,13 +85,6 @@ Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam
 - **Weird STOPs?** Below 80% many STOPs are demoted to PAUSE; at ≥95% STOP always goes through.
 
 ---
-## Troubleshooting
-- **Watcher not connecting:** Verify **Server URL** and **Token** are set (Plex API / Emby base URL + token).
-- **No scrobbles:** Ensure **Scrobbler → Watcher → Enabled**, **Mode = Watch**, and filters aren’t excluding the user/server.
-- **Wrong item on Trakt/Simkl:** Ensure your server exposes external IDs. Plex can fall back to search; Emby should provide `ProviderIds`.
-- **Token expired (Trakt):** It refreshes automatically and is persisted when possible.
-
----
 ## Notes
 - Watcher and Webhooks can coexist, but the UI blocks enabling both as a safety measure—use one scrobble mode.
 - Changing thresholds is safe; they only affect **noise suppression**, not ID matching.
