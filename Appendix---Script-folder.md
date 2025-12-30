@@ -10,9 +10,6 @@ You run them manually when you need to inspect, fix, clean, or snapshot a provid
 > It does **not** touch or dump provider databases, metadata stores, or server config.  
 > Think of it as a *CrossWatch-level snapshot*, not a disaster-recovery backup.
 
----
-
-## Why these exist
 Sometimes you want a clean provider state without touching CrossWatch itself.
 
 Examples:
@@ -23,8 +20,6 @@ Examples:
 
 These scripts are the “do it once, manually, carefully” tools.
 
----
-
 ## Requirements
 
 Scripts read your existing CrossWatch config:
@@ -32,96 +27,5 @@ Scripts read your existing CrossWatch config:
 `/config/config.json`
 
 So you don’t need to re-enter credentials, **but provider blocks must be present**.
-
-Backups are stored in:
-`/config/backup/`
-
----
-
-## Available scripts
-
-### `plex_cleanup.py`
-
-Utility for Plex to **inspect, reset, backup, or restore user state** (watchlist, history, ratings).
-
-**What it can do**
-- Show Plex watchlist
-- Show Plex watched history
-- Show Plex personal ratings
-- Remove Plex watchlist
-- Remove Plex history (unscrobble)
-- Remove Plex ratings
-- Backup Plex (watchlist + history + ratings)
-- Restore Plex from backup
-- Full Plex clean (watchlist + history + ratings)
-
-**What it needs in config**
-```json
-{
-  "plex": {
-    "server_url": "http://your-plex:32400",
-    "account_token": "TOKEN",
-    "account_id": 12345
-  }
-}
-```
-
----
-
-### `jellyfin_cleanup.py`
-
-Utility for Jellyfin to **inspect/reset history and ratings**, plus snapshot/restore.
-
-**What it can do**
-- Show Jellyfin watched history
-- Remove Jellyfin watched history
-- Backuop Jellyfin (history)
-- Restore Jellyfin from backup (history)
-
-**What it needs in config**
-```json
-{
-  "jellyfin": {
-    "server": "http://your-jellyfin:8096",
-    "access_token": "TOKEN",
-    "user_id": "USER_ID"
-  }
-}
-```
-
----
-
-### `emby_cleanup.py`
-
-Utility for Emby to **inspect/reset watched history**, plus snapshot/restore.
-
-**What it can do**
-- Show Emby watched history
-- Remove Emby watched history
-- Snapshot Emby history
-- Restore Emby history from snapshot
-
-**What it needs in config**
-```json
-{
-  "emby": {
-    "server": "http://your-emby:8096",
-    "access_token": "TOKEN",
-    "user_id": "USER_ID"
-  }
-}
-```
-
----
-
-## How to run
-
-From inside the container (or wherever the scripts are reachable):
-
-```bash
-/scripts/plex_cleanup.py
-/scripts/jellyfin_cleanup.py
-/scripts/emby_cleanup.py
-```
 
 You’ll get a menu with numbered actions.
