@@ -1,4 +1,3 @@
-
 ## Pick your path
 
 | I want… | Go here | What you’ll set up |
@@ -10,7 +9,7 @@
 
 ## Run CrossWatch
 
-### 🐳 Docker (quick run)
+### Docker (quick run)
 
 ```bash
 docker run -d \
@@ -86,7 +85,7 @@ Run Sync. Review results. Fix IDs where needed. Repeat.
 
 ## Scenario 2 - Webhook or Watcher
 
-# Scrobbling mode (real-time)
+### Scrobbling mode (real-time)
 
 > Goal: real-time scrobbling: **play/pause/stop to Trakt and or SIMKL**.
 >
