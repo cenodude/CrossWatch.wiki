@@ -86,23 +86,44 @@ Run Sync. Review results. Fix IDs where needed. Repeat.
 
 ## Scenario 2 - Webhook or Watcher
 
-> Goal: real-time scrobbling: **play/pause/stop to Trakt and or SIMKL**.
+# Scrobbling mode (real-time)
 
-Follow the flowchart to choose the scrobble mode. My advice:
-- **Plex or Emby then use Watcher** (best default and no Plex Pass and no Emby Premiere needed)
-- **Jellyfin use Webhook** (cleanest integration) and there is no watcher option for Jellyfin
+> Goal: real-time scrobbling: **play/pause/stop to Trakt and or SIMKL**.
+>
+> Follow the flowchart to choose the scrobble mode. My advice:
+> - **Plex use Watcher first (always)**
+>   - If Watcher fails **and** you have **Plex Pass** you can fallback to **Webhook**
+> - **Emby use Watcher** (no Emby Premiere needed)
+> - **Jellyfin use Webhook** (there is no Watcher option)
 
 ```mermaid
 flowchart TD
-  A[Connect Media server and Trakt and-or SIMKL] --> B{Pick scrobble mode}
-  B -->|Watcher| C[No Emby Premiere or Plex Pass? Use Watcher]
-  C --> C1[Best option for Plex and Emby]
-  B -->|Webhook| D[Have Emby Premiere or Plex Pass or using Jellyfin? Use Webhook]
-  C --> E[Enable Watcher in CrossWatch]
-  D --> F[Enable Webhook in CrossWatch]
-  F --> G[Paste endpoint into server plugin or server settings]
-  E --> H[Optional: autostart and auto remove watchlist]
-  G --> H
+  A[Connect Media server and Trakt and or SIMKL] --> B{Pick scrobble mode}
+
+  %% Plex logic: always try Watcher first
+  B -->|Plex| P[Use Watcher first]
+  P --> P1[Enable Watcher in CrossWatch]
+  P1 --> P2{Watcher working?}
+  P2 -->|Yes| H[Optional: autostart and auto remove watchlist]
+  P2 -->|No| P3{Have Plex Pass?}
+  P3 -->|Yes| PW[Fallback to Webhook]
+  P3 -->|No| PX[Fix Watcher - Webhook fallback needs Plex Pass]
+
+  %% Emby logic: watcher only
+  B -->|Emby| E[Use Watcher]
+  E --> E1[Enable Watcher in CrossWatch]
+  E1 --> H
+
+  %% Jellyfin logic: webhook only
+  B -->|Jellyfin| J[Use Webhook]
+  J --> JW[Enable Webhook in CrossWatch]
+  JW --> JG[Paste endpoint into server plugin or server settings]
+  JG --> H
+
+  %% Webhook enable + setup (shared)
+  PW --> W1[Enable Webhook in CrossWatch]
+  W1 --> W2[Paste endpoint into server plugin or server settings]
+  W2 --> H
 ```
 
 ### 1) Configure authentication providers
@@ -138,7 +159,7 @@ CrossWatch exposes endpoints like:
 - Jellyfin: `http://YOUR_HOST:8787/webhook/jellyfintrakt`
 - Emby: `http://YOUR_HOST:8787/webhook/embytrakt`
 
-For Plex you are done. Read the Webhook wiki since Plex requires specific configuration:  
+For Plex you are done. For Jellyfin/Emby read the Webhook wiki since it requires specific configuration:  
 https://github.com/cenodude/CrossWatch/wiki/Webhook
 
 ### 4b) If you picked Watcher
