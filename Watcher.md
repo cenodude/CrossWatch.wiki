@@ -3,7 +3,7 @@
 Real-time, low-noise scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions) and maps play/pause/stop to Trakt and/or SIMKL, no webhooks needed.
 
 > **Note (Plex users):** I strongly recommend using the **Plex Watcher** instead of the **Webhook**.  
-> The Watcher runs in real time and handles tricky Plex behaviors—like **Skip Credits**, **Autoplay**, and similar playback quirks—far more reliably than webhook events.
+> The Watcher runs in real time and handles tricky Plex behaviors, like **Skip Credits**, **Autoplay**, and similar playback issues far more reliably than webhook events.
 
 ---
 ## What it does
