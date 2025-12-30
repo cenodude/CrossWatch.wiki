@@ -3,7 +3,7 @@
 Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. Smart rules smooth noisy events so Trakt stays clean.
 
 > **Note (Plex users):** I strongly recommend using the **Plex Watcher** instead of the **Webhook**.  
-> The Watcher runs in real time and handles tricky Plex behaviors—like **Skip Credits**, **Autoplay**, and similar playback quirks—far more reliably than webhook events.
+> The Watcher runs in real time and handles tricky Plex behaviors like **Skip Credits**, **Autoplay**, and similar playback issues more reliably than webhook events.
 
 ---
 ## What it does
