@@ -1,10 +1,7 @@
-# MDBList Synchronization Module (CrossWatch)
-
 > **⚠️ Important:** MDBList currently provides **no backup/import/export** for user data. Use writes and deletes **with caution** Use the CW Tracker to keep some snapshots.
 
 This module integrates **MDBList** with CrossWatch’s sync engine. It can **index** MDBList state (**watchlist**, **ratings**) and **apply changes** (add/remove watchlist items, upsert/unrate ratings). It’s idempotent, rate‑limit aware, and emits structured logs + progress ticks.
   
----
 ## Capabilities
 - **Bidirectional sync** (engine decides direction per pair).
 - **Present‑state indexing** for:
