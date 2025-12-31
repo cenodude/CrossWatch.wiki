@@ -1,7 +1,3 @@
-- Connect each provider once (**Plex, Jellyfin, Emby, Trakt, SIMKL and MDBList**).
-- We store a token locally and use it for API calls during sync.
-
----
 ## Jellyfin
 
 Connect with your **Server URL** and a **user token** (or generate one from username/password). Pick the correct **user** and (optionally) **library scope**. If things get weird, regenerate the token and verify the URL.
@@ -53,3 +49,24 @@ Approve the app in your browser. If access is revoked or expired, reconnect. We 
 
 ## MDBList
 Connect your API, that's it.
+
+## Tautulli
+
+Enter your **Tautulli Server URL** (for example: `http://192.168.2.133:8181`) and your **API key**.
+
+**Where to find the API key**
+In Tautulli go to: **Settings -> Web Interface -> API**
+- Enable the API (if it isn’t already)
+- Copy the API key
+- Paste it into CrossWatch
+
+**User ID (recommended)**
+If you don’t set a User ID, CrossWatch will import **history for all users** on that Tautulli instance.
+
+To find your User ID:
+1. In Tautulli, open **Users**
+2. Click the user you want
+3. Look at the browser URL, it will contain something like:
+
+`/user?user_id=9999999`
+That number (`9999999`) is the **User ID** to enter in CrossWatch.
