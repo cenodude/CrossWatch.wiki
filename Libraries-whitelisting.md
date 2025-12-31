@@ -36,14 +36,11 @@ If the Scrobble whitelist is empty, CrossWatch scrobbles **everything** (default
 ### How to set server-level whitelists
 
 For **Plex / Jellyfin / Emby**:
-
 1. Go to **Settings → Authentication Providers → [Plex | Jellyfin | Emby] → Settings**.
 2. Make sure the server / user is connected.
 3. Click **Load Libraries**.
 4. Use the chips under **History (H)**, **Ratings (R)**, and the **Kermit-the-Frog green Scrobble (S)** to pick the libraries you want.
 5. Click **Save**.
-
-<img  alt="image" src="https://github.com/user-attachments/assets/283464ab-cae4-4c5b-91fd-040546c86403" />
 
 What the values mean (per feature):
 - `libraries` **empty**  
@@ -81,8 +78,6 @@ Scrobble whitelisting is **server-level only**.
 4. Click **Load Libraries** if it isn’t populated already.
 5. For **History** and/or **Ratings**, click the chips to toggle them **on/off**.
 6. Save the pair.
-
-<img alt="image" src="https://github.com/user-attachments/assets/e4337adc-2b45-40d4-826a-1a58f7862f59" />
 
 Pair-level selection is stored inside the pair config and only applies to that one pair.
 
