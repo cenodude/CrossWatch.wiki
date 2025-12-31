@@ -2,8 +2,8 @@
 
 | I want… | Go here | What you’ll set up |
 |---|---|---|
-| **Sync data** (watchlist / ratings / history) | [Scenario 1 - Syncing](#scenario-1---syncing) | Auth providers to Pair(s) to Optional metadata to Sync |
-| **Real-time scrobbling** (play/pause/stop to Trakt/SIMKL) | [Scenario 2 - Webhook or Watcher](#scenario-2---webhook-or-watcher) | Auth providers to Choose mode to Optional auto remove and autostart |
+| **Sync data** (watchlist / ratings / history) | [Scenario 1 - Syncing](#scenario-1---syncing) | Auth providers, Metadata (optional), Pairs |
+| **Real-time scrobbling** (play/pause/stop to Trakt/SIMKL) | [Scenario 2 - Webhook or Watcher](#scenario-2---webhook-or-watcher) | Auth providers , Metadata (optional), Scrobbler - webhooks or watcher |
 
 ---
 
