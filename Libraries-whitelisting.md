@@ -26,6 +26,8 @@ They define, per authentication provider and per feature:
 - **Ratings** (R)
 - **Scrobble** (S)
 
+<img alt="image" src="https://github.com/user-attachments/assets/e4337adc-2b45-40d4-826a-1a58f7862f59" />
+
 ### What “Scrobble” whitelisting does
 Scrobble whitelisting controls which libraries are allowed to generate **real-time scrobbles** via:
 - **Watchers** (polling/stream watchers)
