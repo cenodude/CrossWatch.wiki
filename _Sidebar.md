@@ -13,6 +13,7 @@
   * [[mod_PLEX|mod_PLEX]]
   * [[mod_SIMKL|mod_SIMKL]]
   * [[mod_TRAKT|mod_TRAKT]]
+  * [[mod_TAUTULLI|mod_TAUTULLI]]
 * [[Metadata Providers]]
 * [[User Interface]]
 * [[Pairs & Features]]
