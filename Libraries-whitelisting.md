@@ -3,8 +3,8 @@
 Whitelisting tells CrossWatch **which libraries to touch** for each provider and feature.
 
 We have two layers:
-1. **Server-level whitelist** – lives in provider settings; applies to **all pairs** that use that provider.
-2. **Pair-level whitelist** – lives in the pair modal; applies only to **that specific pair**.
+1. **Server-level whitelist** - lives in provider settings; applies to **all pairs** that use that provider.
+2. **Pair-level whitelist** - lives in the pair modal; applies only to **that specific pair**.
 
 If you never touch any whitelist, CrossWatch will try to see **all libraries** it can reach for a provider.
 
@@ -38,7 +38,7 @@ If the Scrobble whitelist is empty, CrossWatch scrobbles **everything** (default
 ### How to set server-level whitelists
 
 For **Plex / Jellyfin / Emby**:
-1. Go to **Settings → Authentication Providers → [Plex | Jellyfin | Emby] → Settings**.
+1. Go to **Settings - Authentication Providers - [Plex | Jellyfin | Emby] - Settings**.
 2. Make sure the server / user is connected.
 3. Click **Load Libraries**.
 4. Use the chips under **History (H)**, **Ratings (R)**, and the **Kermit-the-Frog green Scrobble (S)** to pick the libraries you want.
@@ -75,7 +75,7 @@ Scrobble whitelisting is **server-level only**.
 
 ### How to use pair-level whitelists
 1. Go to **Pairs**.
-2. Click **Edit** on the pair you care about (e.g. `PLEX → SIMKL`).
+2. Click **Edit** on the pair you care about (e.g. `PLEX to SIMKL`).
 3. Click on **Providers** and then **Plex, Emby or Jellyfin**.
 4. Click **Load Libraries** if it isn’t populated already.
 5. For **History** and/or **Ratings**, click the chips to toggle them **on/off**.
@@ -119,7 +119,7 @@ Think of it as:
   ```
 
 **Scrobble ignores my library selection (Plex/Emby/Jellyfin).**
-- Confirm you selected libraries under **Scrobble (S)** in **Settings - Authentication Providers - [Provider] → Settings**.
+- Confirm you selected libraries under **Scrobble (S)** in **Settings - Authentication Providers - [Provider] - Settings**.
 - Re-run scrobble and check logs: CrossWatch logs whether an event was blocked by scrobble whitelisting.
 
 **I want to reset and let CrossWatch see everything again.**
