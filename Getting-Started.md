@@ -43,14 +43,12 @@ services:
     restart: unless-stopped
 ```
 
----
-
 ## Scenario 1 - Syncing
 
 > Goal: keep **watchlist / ratings / history** aligned between providers.
 
 ### 1) Configure authentication providers
-Go to **Settings → Authentication** and connect what you need, for example:
+Go to **Settings - Authentication** and connect what you need, for example:
 - Plex / Jellyfin / Emby (media server)
 - Trakt / SIMKL / etc. (tracker)
 
@@ -72,58 +70,24 @@ When it behaves, expand.
 > [!TIP]
 > Dry run lets you preview the plan. Use **Analyzer** for troubleshooting. Use **Editor** for manual policy and blocking.
 
-### 3) Configure a metadata provider (recommended)
-Go to **Settings → Metadata** and add **TMDb** (API key).  
-This improves matching, reduces missing peer.
+### 3) Configure a metadata provider (recommended and its free!)
+Go to **Settings - Metadata** and add **TMDb** (API key).  
+This improves matching, reduces missing peer.....just do it!
 
 ### 4) Sync
 Run Sync. Review results. Fix IDs where needed. Repeat.
 
 **Do not go from 0 to everything.** Scale it up step by step.
 
----
-
 ## Scenario 2 - Webhook or Watcher
 
 ### Scrobbling mode (real-time)
 
-> Goal: real-time scrobbling: **play/pause/stop to Trakt and or SIMKL**.
->
-> Follow the flowchart to choose the scrobble mode. My advice:
-> - **Plex use Watcher first (always)**
->   - If Watcher fails **and** you have **Plex Pass** you can fallback to **Webhook**
-> - **Emby use Watcher** (no Emby Premiere needed)
-> - **Jellyfin use Webhook** (there is no Watcher option)
-
-```mermaid
-flowchart TD
-  A[Connect Media server and Trakt and or SIMKL] --> B{Pick scrobble mode}
-
-  %% Plex logic: always try Watcher first
-  B -->|Plex| P[Use Watcher first]
-  P --> P1[Enable Watcher in CrossWatch]
-  P1 --> P2{Watcher working?}
-  P2 -->|Yes| H[Optional: autostart and auto remove watchlist]
-  P2 -->|No| P3{Have Plex Pass?}
-  P3 -->|Yes| PW[Fallback to Webhook]
-  P3 -->|No| PX[Fix Watcher - Webhook fallback needs Plex Pass]
-
-  %% Emby logic: watcher only
-  B -->|Emby| E[Use Watcher]
-  E --> E1[Enable Watcher in CrossWatch]
-  E1 --> H
-
-  %% Jellyfin logic: webhook only
-  B -->|Jellyfin| J[Use Webhook]
-  J --> JW[Enable Webhook in CrossWatch]
-  JW --> JG[Paste endpoint into server plugin or server settings]
-  JG --> H
-
-  %% Webhook enable + setup (shared)
-  PW --> W1[Enable Webhook in CrossWatch]
-  W1 --> W2[Paste endpoint into server plugin or server settings]
-  W2 --> H
-```
+> [!NOTE]
+> My recommendations for choosing between webhooks and watchers:
+> - **Plex users, use Watcher** (no plex pass needed)
+> - **Emby users use Watcher** (no Emby Premiere needed)
+> - **Jellyfin users use Webhook**
 
 ### 1) Configure authentication providers
 You need:
@@ -141,9 +105,11 @@ You need:
 
 > [!NOTE]
 > CrossWatch blocks enabling **Watcher** and **Webhook** at the same time. Pick one scrobble mode.
+> Prefer the **Watcher** when available.  
+> That means **Plex** and **Emby** use the watcher, while **Jellyfin** uses the webhook.
 
 ### 3) Enable the mode in CrossWatch
-Go to **Settings → Scrobbler**:
+Go to **Settings - Scrobbler**:
 - Enable **Watcher** or **Webhook**
 - Optional:
   - **Filtering**. Use this if multiple users share your media server.
