@@ -1,34 +1,28 @@
-# Webhook Scrobbling (Plex, Emby, Jellyfin)
+Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. 
 
-Real-time, low-noise scrobbling from your media server to Trakt. Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. Smart rules smooth noisy events so Trakt stays clean.
-
-> **Note (Plex users):** I strongly recommend using the **Plex Watcher** instead of the **Webhook**.  
+> **Note (Plex and Emby users):** I strongly recommend using the **Plex and Emby Watcher** instead of the **Webhook**.  
 > The Watcher runs in real time and handles tricky Plex behaviors like **Skip Credits**, **Autoplay**, and similar playback issues more reliably than webhook events.
 
----
 ## What it does
 - Listens on three URLs:  
   - **Plex →** `http://YOUR_HOST:8787/webhook/plextrakt`  
   - **Jellyfin →** `http://YOUR_HOST:8787/webhook/jellyfintrakt`  
   - **Emby →** `http://YOUR_HOST:8787/webhook/embytrakt`
-- Maps server events to Trakt: **play/resume → start**, **pause → pause**, **stop → stop**.
-- Stabilizes progress: debounces quick pauses, clamps small regress jumps, and demotes sketchy **STOP** events to **PAUSE** until you’re really done.  
-  Defaults — pause debounce **5s**, suppress **start ≥99%**, demote **STOP <80%**, hard **STOP @95%+**, regress tolerance **5%**.
-- **Auto-remove from Watchlist** – When you finish a movie (STOP at or above your threshold), CrossWatch will automatically remove that title from your Watchlist. It’s currently movies-only. It honors your filters (username/server). If the movie isn’t on your Watchlist, nothing happens—your libraries and other services remain untouched.
+- **Auto-remove from Watchlist** When you finish a movie, CrossWatch will automatically remove that title from your configured Watchlists. It’s currently movies-only. It honors your filters (username/server). If the movie isn’t on your Watchlist, nothing happens, your libraries and other services remain untouched.
+- **Ratings** are supported for the Plex webhook and when enabled, we’ll send ratings to Trakt. Movies, shows, seasons, and episodes are supported.
 
----
 ## Quick start
-1. **Link Trakt in CrossWatch** (Settings → Authentication → Trakt). Tokens auto-refresh.
-2. **Enable “Webhook” mode** in CrossWatch → Settings → **Scrobble → Webhook**.
-3. **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
-4. **Copy the endpoints** shown in the UI and paste them into your server:
+1. **Link Trakt in CrossWatch** (Settings - Authentication - Trakt).
+2. **Enable “Webhook” mode** in CrossWatch - Settings - **Scrobble → Webhook**.
+3. **Auto-remove from Watchlist** - Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
+4. **Ratings** only for Plex, we’ll send ratings to Trakt. Movies, shows, seasons, and episodes are supported.
+5. **Copy the endpoints** shown in the UI and paste them into your server:
    - **Plex**: *Plex Account → Webhooks* (Plex Pass required).
    - **Jellyfin**: see **Configure Jellyfin** below.
    - **Emby**: see **Configure Emby** below.
 
 > **User filters (Jellyfin/Emby):** Prefer whitelisting users in the server’s Webhook/Notification settings. CrossWatch also supports an optional username allow‑list, but source‑side filtering is cleaner.
 
----
 ## Configure Jellyfin → `/webhook/jellyfintrakt`
 Requires the **Webhook** plugin.
 **Steps (Server Dashboard):**  
@@ -43,9 +37,6 @@ Requires the **Webhook** plugin.
 6. **Request headers:** add one header — **Content-Type: application/json**
 7. **Save**.
 
-Jellyfin will POST a JSON body per event.
-
----
 ## Configure Emby → `/webhook/embytrakt`
 Requires the **Webhook** plugin and **Emby Premiere**.
 
@@ -60,17 +51,21 @@ Requires the **Webhook** plugin and **Emby Premiere**.
 7. **Limit User Events:** select the Emby user(s) to scrobble.
 8. **Add Notification**.
 
-Emby will POST a JSON body per event.
 
----
 ## UI fields
 
 ### Endpoints
 - Three boxes (Plex/Jellyfin/Emby) with **Copy**. Paste each into its server’s webhook config.
 
-### Filters (Plex only)
+### Plex specifics
+These options are only valid for the Plex webhook.
+
+Filters (Plex only)
 - **Username whitelist** – only scrobble events from listed Plex usernames.  
 - **Server UUID** – restrict to one Plex server. **Fetch** can auto-fill it from incoming events.
+
+Plex options
+- **Enable ratings** - When enabled, we’ll send ratings to Trakt. Movies, shows, seasons, and episodes are supported.
 
 ### Advanced
 
@@ -102,38 +97,12 @@ Force stop @ (%) (default **80**)
 
 Result: STOP <80% → PAUSE; STOP ≥80% → STOP (watched). No “start” spam near the end, small backseek glitches are clamped.
 
----
-## ID handling (why Trakt finds the right item)
+## ID handling
 - **Plex:** reads GUIDs in payload (IMDb/TMDb/TVDb). If missing, falls back to **Trakt title+year** search; episodes can resolve via **show IDs** and episode numbers.
 - **Jellyfin:** uses `ProviderIds` (and common flattened keys like `Provider_tmdb/imdb/tvdb` if present). Episodes carry season/episode; show‑scoped resolution is supported.
 - **Emby:** same approach as Jellyfin — reads `ProviderIds` and episode context when available; falls back to title+year when IDs are missing.
 
----
-## Plex autoplay quarantine (PLEX‑only)
-
-**Problem it solves**  
-With Plex **credits‑skip + autoplay**, Plex **doesn’t send a fresh “play/resume”** for the next episode.  
-Result: Trakt shows nothing “Now Watching” until the final **STOP** hits or the user paused/play. 
-
-**How it works**  
-When a new item starts **0–5%** right after a finished one, CrossWatch:
-1. **Quarantines** that start for a few seconds,  
-2. **Probes Plex /status/sessions** to confirm the player is actually *playing*,  
-3. If yes → sends **`/scrobble/start`** so Trakt shows “Now Watching”; if not → the event is **dropped**.
-
-## Defaults & tuning
-- `scrobble.webhook.suppress_autoplay_seconds` → **15**  
-  *Tip:* set to your Plex autoplay countdown **+ 3–5s** (e.g., autoplay 10s ⇒ set 13–15).
-
----
-## Expected behavior
-- **Near the end?** A “start” at 99% is ignored.  
-- **Tiny backtracks?** Regressions are clamped to avoid flip‑flopping.  
-- **Trigger-happy remotes?** Rapid pause/unpause is debounced.  
-- **Weird STOPs?** Below 80% (or until 95%), many STOPs are treated as PAUSE to avoid accidental completions.
-
----
 ## Notes
 - **Plex Pass** is required for Plex Webhooks. No Plex Pass? Use the **Watcher** instead.
 - **Emby Premiere** is required for Emby Webhooks. No Premiere? Use the **Watcher** instead.
-- For Jellyfin/Emby, user filtering is best configured **in the server’s Webhook/Notification settings**.
+- For Jellyfin/Emby, user filtering need to be configured **in the server’s Webhook/Notification settings**.
