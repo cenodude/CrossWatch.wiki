@@ -55,8 +55,8 @@ Go to **Settings - Authentication** and connect what you need, for example:
 ### 2) Configure pairs
 Go to **Pairs** and create **one pair** first.
 
-**Golden rule:** start **one-way**, default settings, **one feature**.  
-When it behaves, expand.
+**Golden rule:** start **one-way**, default settings for Globals and Providers, **one feature** such as Watchlist, Ratings or History.  
+For the Globals and Providers the default settings are suitable for most users. Don't change them if you dont know what you're doing.
 
 **Recommended first run setup**
 - Mode: **One-way**
@@ -64,15 +64,14 @@ When it behaves, expand.
   - Watchlist
   - Ratings
   - History
-- If uncertain enable **Dry run** (no writes)
 - Sync from your media server to your tracker. For now ignore the internal CrossWatch tracker. That is for later.
 
 > [!TIP]
 > Dry run lets you preview the plan. Use **Analyzer** for troubleshooting. Use **Editor** for manual policy and blocking.
 
-### 3) Configure a metadata provider (recommended and its free!)
+### 3) Configure a metadata provider (highly recommended!)
 Go to **Settings - Metadata** and add **TMDb** (API key).  
-This improves matching, reduces missing peer.....just do it!
+This improves matching, reduces missing peer and shows some nice artwork.....just do it!
 
 ### 4) Sync
 Run Sync. Review results. Fix IDs where needed. Repeat.
@@ -117,6 +116,7 @@ Go to **Settings - Scrobbler**:
     - **Plex Webhook:** Plex webhooks do not support user filtering, so configure filtering in CrossWatch.
   - **Auto remove from Watchlist** when a movie is finished
   - **Autostart**. Watcher only. Webhooks are always listening.
+  - **Ratings** enable ratings to be sent to Trakt and/or SIMKL (only for Plex) when using watcher you need to add a webhook helper for ratings!
 
 ### 4a) If you picked Webhook
 CrossWatch exposes endpoints like:
@@ -128,4 +128,4 @@ For Plex you are done. For Jellyfin/Emby read the Webhook wiki since it requires
 https://github.com/cenodude/CrossWatch/wiki/Webhook
 
 ### 4b) If you picked Watcher
-You are done.
+You are done. if you enable ratings for Plex then also include the webhook helper in your Plex instance `http://YOUR_HOST:8787/webhook/plexwatcher`
