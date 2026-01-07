@@ -6,6 +6,7 @@
 * [[Orchestrator]]
 * [[Authentication Providers]]
 * [[Synchronization Providers]]
+  * [[mod_ANILIST|mod_ANILIST]]
   * [[mod_CROSSWATCH|mod_CROSSWATCH]]
   * [[mod_EMBY|mod_EMBY]]
   * [[mod_JELLYFIN|mod_JELLYFIN]]
