@@ -3,7 +3,8 @@ CrossWatch integrates with **AniList** via its **GraphQL API**. This provider is
 > [!IMPORTANT]  
 > CrossWatch will never be 100% optimized for anime as the main focus remains **Movies / Shows**.  
 > Combining both worlds in one tool is… difficult. Most providers want **IMDB/TMDB**, but AniList speaks **MAL/AniList**.  
-> Bridging helps a lot, but **exotic anime titles may still fail**.
+> Bridging helps a lot, but **exotic anime titles may still fail**.<br><br>
+> CrossWatch uses TMDB for metadata, but TMDB’s anime coverage isn’t complete. Expect many missing titles and wrong/mismatched metadata for Anime titles.
 
 ## In a nutshell
 - **Anime-compatible providers:** **SIMKL** and **AniList (Watchlist)**
