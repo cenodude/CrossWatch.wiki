@@ -74,7 +74,6 @@ A single probe is used:
 
 It verifies auth + availability and returns latency plus any rate-limit headers it can see.
 
-## Scheduling & Best Practices
+## Best Practices
 - **Normal use:** run **daily**.
-- **Debugging:** avoid tight loops; bulk-add workflows can trigger extra lookups/search queries.
-- If you see rate pressure, slow down and honor `Retry-After` / rate headers from health output.
+- Use **separate pairs** for Anime, and use pair-level library whitelisting to minimize non-anime items.
