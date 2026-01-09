@@ -1,18 +1,18 @@
-Real-time scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions) and maps play/pause/stop to Trakt and/or SIMKL.
-
-> **Note (Plex and Emby users):** I strongly recommend using the **Plex and Emby Watcher** instead of the **Webhook**.  
-> The Watcher runs in real time and handles tricky Plex behaviors like **Skip Credits**, **Autoplay**, and similar playback issues more reliably than webhook events.
+Real-time scrobbling **without Plex Pass or Emby Premiere**. The Watcher attaches directly to your server (Plex Alerts / Emby Sessions / Jellyfin Sessions) and maps play/pause/stop to Trakt and/or SIMKL and/or MDBList.
 
 ## What it does
 - **Plex:** connects via `AlertListener` and consumes real-time “Playing” alerts.
-- **Emby:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status. 
+- **Emby:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status. Updated each 15 seconds
+- **Jellyfin:** polls `/Sessions?ActiveWithinSeconds=15` to detect active playback and status. Updated each 15 seconds
 - **Auto-remove from Watchlist** – Enable or disable. CrossWatch will automatically remove that title from your Watchlist. 
-- **Ratings** Only for Plex Watcher; When enabled, we’ll send ratings to Trakt and/or SIMKL but requires an additional webhook helper!
+- **Ratings** Only for Plex Watcher; When enabled, we’ll send ratings to Trakt and/or SIMKL and/or MDBlist but requires an additional webhook helper!
 
 ## Quick start
-1. **Link Trakt and/or SIMKL** in CrossWatch (Settings - Authentication - Trakt and/or SIMKL).
-2. **Configure Plex and/or Emby** (Settings - Authentication).
+1. **Link Trakt and/or SIMKL and/or MDBList** in CrossWatch (Settings - Authentication - Trakt and/or SIMKL and/or MDBList).
+2. **Configure Plex and/or Emby and/or Jellyfin** (Settings - Authentication).
 3. Go to **Settings - Scrobbler - Watcher** and **Enable** it.
+4. For **Jellyfin and Emby** users, configure Trakt (even when not using Trakt actively!)
+   The Watcher includes a fallback that will try to resolve missing episode IDs via Trakt when it can’t retrieve them from your media server. Without Trakt its unable to fetch the correct IDs.
 4. (Optional) Toggle **Autostart** so Watcher runs automatically when CrossWatch starts.
 5. (Optional) Toggle **Auto-remove from Watchlist** - CrossWatch will automatically remove that title from your Watchlist. 
 6. (Optional) Toggle **Ratings** Only for **Plex watcher**; When enabled, we’ll send ratings to Trakt and/or SIMKL but requires an additional webhook helper!
@@ -21,23 +21,25 @@ Real-time scrobbling **without Plex Pass or Emby Premiere**. The Watcher attache
 
 ## UI fields
 
-<img width="765" height="84" alt="image" src="https://github.com/user-attachments/assets/91f8199d-5f16-4723-876c-9bfe3376a63d" />
+<img width="761" height="77" alt="image" src="https://github.com/user-attachments/assets/cf8b942d-e8cf-40b9-8d3c-5a7456669f28" />
 
-- **sink** - trakt, SIMKL or both 
-- **provider** - Plex or Emby
+- **sink** - Trakt, SIMKL, MDBlist or any combination 
+- **provider** - Plex or Emby or Jellyfin
 
-When using Trakt you can see realtime what you're watching in Trakt app or website.
-When using SIMKL you can see you stopped/paused sessions at the [SIMKL website](https://simkl.com/7649769/history/playback-progress-manager/)
-Manage your playback progress pause\stop data for unfinished watches. At the moment SIMKL does not provide realtime status in SIMKL app or website.
+>When using Trakt you can see realtime what you're watching in Trakt app or website.
+>When using SIMKL you can see you stopped/paused sessions at the [SIMKL website](https://simkl.com/7649769/history/playback-progress-manager/)
+>Manage your playback progress pause\stop data for unfinished watches. At the moment SIMKL does not provide realtime status in SIMKL app or website.
+>When using MDBList realtime playback progress is shown on the main page.
 
 ### Options
 - **Auto-remove from Watchlist** When you finish a movie, CrossWatch will automatically remove that title from your configured Watchlists. It’s currently movies-only. It honors your filters (username/server). If the movie isn’t on your Watchlist, nothing happens, your libraries and other services remain untouched.
 - **Ratings** are supported for the Plex watcher only, when enabled, we’ll send ratings to Trakt and/or SIMKL.
   - This option **needs an extra webhook helper**. Add the following webhook to your Plex instance. `http://YOUR_HOST:8787/webhook/plexwatcher` 
 
-### Filters (Plex & Emby)
+### Filters
 - **Username whitelist** - only scrobble listed users. Supports plain names and IDs: `id:<accountID>` or `uuid:<accountUUID>`.
-- **Server UUID** - restrict to one server. Plex can auto-fill from incoming events; Emby’s watcher auto-detects the server ID.
+- **Server UUID** - Plex only: restrict to one server.
+- **User UUID** - Embby/Jellyfin restrict to one user.
 
 ### Advanced
 
