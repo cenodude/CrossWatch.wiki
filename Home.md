@@ -12,7 +12,7 @@
 
 <ul>
   <li>Sync watchlists (one-/two-way)</li>
-  <li>Live scrobble (Plex/Jellyfin/Emby → Trakt)</li>
+  <li>Live scrobble (Plex/Jellyfin/Emby → Trakt/SIMKL/MDBList)</li>
   <li>Sync ratings (one-/two-way)</li>
   <li>Sync watch history (one-/two-way)</li>
   <li>Keep snapshots with CW tracker</li>
