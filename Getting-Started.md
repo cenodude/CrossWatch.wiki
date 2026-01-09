@@ -83,10 +83,14 @@ Run Sync. Review results. Fix IDs where needed. Repeat.
 ### Scrobbling mode (real-time)
 
 > [!NOTE]
-> My recommendations for choosing between webhooks and watchers:
-> - **Plex users, use Watcher** (no plex pass needed)
-> - **Emby users use Watcher** (no Emby Premiere needed)
-> - **Jellyfin users use Webhook**
+> **As of v0.6.3, the legacy (“traditional”) webhooks are deprecated and no longer maintained or supported.**
+> Use the **Watcher** instead.
+>
+> The Watcher fully replaces webhooks and is the recommended path going forward: it’s more reliable, more capable,
+> and easier to operate than the old webhook setup.
+>
+> If you’re still on legacy webhooks, expect **no fixes** and **no support** for webhook-related issues, migrate to the Watcher now!
+
 
 ### 1) Configure authentication providers
 You need:
@@ -98,25 +102,23 @@ You need:
 
 | Server | Best choice | Why |
 |---|---|---|
-| **Jellyfin** | **Webhook** | Jellyfin webhook plugin is the clean path |
+| **Jellyfin** | **Watcher** | Best practice |
 | **Plex** | **Watcher** | Best practice and no Plex Pass needed |
 | **Emby** | **Watcher** | Best practice and no Emby Premiere needed |
 
 > [!NOTE]
 > CrossWatch blocks enabling **Watcher** and **Webhook** at the same time. Pick one scrobble mode.
 > Prefer the **Watcher** when available.  
-> That means **Plex** and **Emby** use the watcher, while **Jellyfin** uses the webhook.
+> That means **Plex** and **Emby** and **Jellyfin** use the watcher, the traditional webhooks will be obsolute in the future.
 
 ### 3) Enable the mode in CrossWatch
 Go to **Settings - Scrobbler**:
 - Enable **Watcher** or **Webhook**
 - Optional:
   - **Filtering**. Use this if multiple users share your media server.
-    - **Emby and Jellyfin Webhook:** filter users in the Emby and Jellyfin webhook settings, not in CrossWatch.
-    - **Plex Webhook:** Plex webhooks do not support user filtering, so configure filtering in CrossWatch.
   - **Auto remove from Watchlist** when a movie is finished
-  - **Autostart**. Watcher only. Webhooks are always listening.
-  - **Ratings** enable ratings to be sent to Trakt and/or SIMKL (only for Plex) when using watcher you need to add a webhook helper for ratings!
+  - **Autostart**. Watcher only. 
+  - **Ratings** enable ratings to be sent to Trakt and/or SIMKL and/or MDBList (only for Plex) when using watcher you need to add a webhook helper for ratings!
 
 ### 4a) If you picked Webhook
 CrossWatch exposes endpoints like:
