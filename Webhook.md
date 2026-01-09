@@ -1,7 +1,12 @@
-Works with **Plex (via Webhooks; Plex Pass)**, **Emby (Webhook plugin; Emby Premiere)**, and **Jellyfin (Webhook plugin)**. 
+> [!NOTE]
+> **As of v0.6.3, the legacy (“traditional”) webhooks are deprecated and no longer maintained or supported.**
+> Use the **Watcher** instead.
+>
+> The Watcher fully replaces webhooks and is the recommended path going forward: it’s more reliable, more capable,
+> and easier to operate than the old webhook setup.
+>
+> If you’re still on legacy webhooks, expect **no fixes** and **no support** for webhook-related issues, migrate to the Watcher now!
 
-> **Note (Plex and Emby users):** I strongly recommend using the **Plex and Emby Watcher** instead of the **Webhook**.  
-> The Watcher runs in real time and handles tricky Plex behaviors like **Skip Credits**, **Autoplay**, and similar playback issues more reliably than webhook events.
 
 ## What it does
 - Listens on three URLs:  
