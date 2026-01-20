@@ -55,7 +55,7 @@
 ## Limitations
 CrossWatch is lightweight: no database, JSON files only. That keeps it simple but caps scale.
 - **Not for very large libraries.** JSON state and provider rate limits become the bottleneck.
-- **Soft size guidance** (varies by hardware; SSD + 2 GB RAM recommended for):
+- **Soft size guidance** (varies by hardware):
   - **Watchlist:** stable up to ~2,500 items total across providers.
   - **History (plays):** stable up to ~10,000 play events total.
   - **Ratings:** stable up to ~10,000 ratings total.
