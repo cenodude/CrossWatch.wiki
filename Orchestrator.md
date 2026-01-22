@@ -2,7 +2,7 @@ The Orchestrator is the brain of the operation. It reads your settings, asks eac
 
 ## Responsibilities
 - Load and validate configuration (pairs, features, runtime flags).
-- Build **sync pairs** (e.g., Plex → Jellyfin) with feature scopes (watchlist, history, ratings, playlists).
+- Build **sync pairs** (such as Plex to Jellyfin) with feature scopes (watchlist, history, ratings)
 - Query provider modules for **present snapshots** (what exists right now).
 - Compute a **plan** (adds/removes per side) by diffing normalized items.
 - **Apply** the plan in chunks with retries and safety checks.
@@ -17,16 +17,16 @@ The Orchestrator is the brain of the operation. It reads your settings, asks eac
 - **Chunking** – Batch writes to avoid timeouts and rate limits.
 
 ## How a run works
-1. **Initialize** – Read settings; apply runtime flags (debug, batching, cache).
-2. **Health checks** – Validate provider connectivity/auth and feature availability.
-3. **Index** – For each enabled feature, fetch current snapshots from providers.
-4. **Plan** – Build deltas: what to add/remove on each side; resolve conflicts in two-way mode.
-5. **Apply** – Write changes in **chunks**; update shadows/tombstones for stability.
-6. **Summarize** – Emit a final summary (`+X / -Y` per feature, plus unresolved/blocked counts).
+1. **Initialize** - Read settings; apply runtime flags (debug, batching, cache).
+2. **Health checks** - Validate provider connectivity/auth and feature availability.
+3. **Index** - For each enabled feature, fetch current snapshots from providers.
+4. **Plan** - Build deltas: what to add/remove on each side; resolve conflicts in two-way mode.
+5. **Apply** - Write changes in **chunks**; update shadows/tombstones for stability.
+6. **Summarize** - Emit a final summary (`+X / -Y` per feature, plus unresolved/blocked counts).
 
 ## Modes
-- **One-way (A → B)** – A is the source of truth; B follows.
-- **Two-way (A ↔ B)** – Both sides contribute; source wins conflictss.
+- **One-way (A to B)** - A is the source of truth; B follows.
+- **Two-way (A ↔ B)** - Both sides contribute; source wins conflictss.
 
 ## Runtime settings
 These live under `runtime` in `config.json`.
@@ -53,7 +53,7 @@ These live under `runtime` in `config.json`.
 - **debug_mods**: More module/provider debug output (snapshots, planning, decisions).
 - **state_dir**: Where CrossWatch stores state (shadows, tombstones, caches).  
   - Empty (`""`) means “use the default app state directory”.
-- **telemetry.enabled**: Enables anonymous telemetry (if implemented in your build).
+- **telemetry.enabled**: Enables anonymous telemetry (not used yet)
 
 ### Snapshot caching
 - **snapshot_ttl_sec**: Cache TTL (seconds) for “present snapshot” reads inside the orchestrator.  
