@@ -13,7 +13,7 @@ Playlists are not supported.
 >   (starting to watch, moving lists, and sometimes rating/status changes).
 > - **Plex Watchlist** is mostly a standalone “save for later” list and doesn’t really participate in a broader status workflow.
 
-> [!IMPORTANT]
+>
 > **Please be kind to SIMKL’s API.** SIMKL intentionally limits load to keep the service reliable.
 > **Do not schedule this provider more than once every 12 hours (daily is even better).**
 
