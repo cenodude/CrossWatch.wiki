@@ -1,5 +1,13 @@
 CrossWatch integrates with **SIMKL** It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
 
+> [!IMPORTANT]
+> CrossWatch maps **Watchlist** to **SIMKL PTW** (Plan To Watch), but **SIMKL PTW is not the same as for example Plex Watchlist**.
+>
+> - **SIMKL PTW** is a *tracking status* inside SIMKL. Items can move out of PTW automatically due to other actions
+>   (for example: starting to watch, moving between lists, and sometimes rating/status changes).
+> - **Plex Watchlist** is mostly a standalone “save for later” list and generally doesn’t participate in a broader
+>   status workflow.
+
 > **Please be kind to SIMKL’s API.** SIMKL purposefully limits load to keep the service reliable. **Do not schedule this provider more than once every 12 hours (daily is even better).** The module is built to minimize requests, but aggressive scheduling can still create unnecessary load.
 
 ## Capabilities
@@ -10,7 +18,7 @@ CrossWatch integrates with **SIMKL** It covers capabilities, configuration, rate
 - **IDs:** Matches using `simkl`, `imdb`, `tmdb`, `tvdb`; episodes include `show_ids` when needed.
 
 ## Configuration
-You can configure SIMKL either through your app config or environment variables.
+You can configure SIMKL either through UI or config.json.
 
 ### Required
 - **API Key / Client ID**: `simkl.api_key` (alias: `client_id`)
@@ -50,7 +58,7 @@ Each feature (and sometimes per‑bucket) has its own watermark key, for example
 
 The selected value is normalized to ISO‑Z (`YYYY-MM-DDTHH:MM:SSZ`). Watermarks **only move forward**.
 
-### Activities Gate (No‑op Skips)
+### Activities Gate
 Before building an index, the provider calls **`/sync/activities`** and compares the latest “changed at” timestamps to the saved watermarks. If nothing moved forward, the run **short‑circuits** (no network listing calls), keeping API usage minimal.
 
 ## Per‑Feature Behavior
