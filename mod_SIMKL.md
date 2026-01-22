@@ -103,9 +103,9 @@ Before building an index, the provider calls **`/sync/activities`** and compares
 ## State & Files
 
 All state files live under `/config/.cw_state`:
-- `simkl.watermarks.json` — per‑feature `date_from` watermarks
-- `simkl.watchlist.shadow.json` — latest watchlist snapshot (+ timestamp)
-- `simkl.ratings.shadow.json` — write‑through cache for ratings
-- `simkl.watchlist.unresolved.json`, `simkl_ratings.unresolved.json`, `simkl_history.unresolved.json` — unresolved queues
+- `simkl.watermarks.json` - per‑feature `date_from` watermarks
+- `simkl.watchlist.shadow.json` - latest watchlist snapshot (+ timestamp)
+- `simkl.ratings.shadow.json` - write‑through cache for ratings
+- `simkl.watchlist.unresolved.json`, `simkl_ratings.unresolved.json`, `simkl_history.unresolved.json` - unresolved queues
 
 These files are safe to keep across runs and help the module minimize calls and retries.
