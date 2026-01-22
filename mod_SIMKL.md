@@ -1,119 +1,202 @@
-CrossWatch integrates with **SIMKL** It covers capabilities, configuration, rate‑limit hygiene, delta syncing via `date_from` watermarks, and per‑feature behavior (Watchlist, Ratings, History).
+# SIMKL (CrossWatch Provider)
+
+CrossWatch integrates with **SIMKL** to sync three things:
+
+- **Watchlist** (SIMKL *Plan To Watch* / **PTW**)
+- **Ratings**
+- **History** (watched movies + watched episodes)
+
+Playlists are not supported.
 
 > [!IMPORTANT]
-> CrossWatch maps **Watchlist** to **SIMKL PTW** (Plan To Watch), but **SIMKL PTW is not the same as for example Plex Watchlist**.
+> CrossWatch maps **Watchlist** to **SIMKL PTW** (Plan To Watch), but **SIMKL PTW is not the same as (for example) Plex Watchlist**.
 >
 > - **SIMKL PTW** is a *tracking status* inside SIMKL. Items can move out of PTW automatically due to other actions
->   (for example: starting to watch, moving between lists, and sometimes rating/status changes).
-> - **Plex Watchlist** is mostly a standalone “save for later” list and generally doesn’t participate in a broader
->   status workflow.
+>   (starting to watch, moving lists, and sometimes rating/status changes).
+> - **Plex Watchlist** is mostly a standalone “save for later” list and doesn’t really participate in a broader status workflow.
 
-> **Please be kind to SIMKL’s API.** SIMKL purposefully limits load to keep the service reliable. **Do not schedule this provider more than once every 12 hours (daily is even better).** The module is built to minimize requests, but aggressive scheduling can still create unnecessary load.
+> [!IMPORTANT]
+> **Please be kind to SIMKL’s API.** SIMKL intentionally limits load to keep the service reliable.
+> **Do not schedule this provider more than once every 12 hours (daily is even better).**
+
+## What CrossWatch sends to SIMKL
+
+CrossWatch uses standard JSON headers plus SIMKL auth:
+
+- `simkl-api-key: <your api key / client id>`
+- `Authorization: Bearer <your access token>`
+- `User-Agent: CrossWatch/3.0 (SIMKL)` (override with `CW_UA`)
+- `Accept: application/json`
+- `Content-Type: application/json`
 
 ## Capabilities
-- **Features:** Watchlist, Ratings, History (playlists are not supported).
-- **Auth:** Requires both **API Key** (`simkl-api-key`) and **Access Token** (Bearer).
-- **Delta sync:** SIMKL endpoints support `date_from`; the provider maintains **watermarks** per feature and uses SIMKL **activities** to skip no‑op runs.
-- **Conservative calls:** Activities gate + shadow caches + watermarks drastically reduce API usage.
-- **IDs:** Matches using `simkl`, `imdb`, `tmdb`, `tvdb`; episodes include `show_ids` when needed.
+
+- **Features:** Watchlist, Ratings, History
+- **Anime support:** Yes — Watchlist, Ratings (read), and History include anime.
+- **Auth:** Requires both **API Key (Client ID)** and an **Access Token**.
+- **Delta sync:** Uses SIMKL **activities** + `date_from` watermarks to avoid full downloads.
+- **ID matching:** Works best with external IDs (`simkl`, `imdb`, `tmdb`, `tvdb`).  
+  For anime, CrossWatch also accepts anime IDs (like `mal`, `anilist`, `kitsu`, `anidb`) when available.
+
 
 ## Configuration
-You can configure SIMKL either through UI or config.json.
+
+You can configure SIMKL via UI or `config.json`.
 
 ### Required
-- **API Key / Client ID**: `simkl.api_key` (alias: `client_id`)
-- **Access Token**: `simkl.access_token`
 
-### Optional
-- **Timeout / Retries**: `simkl.timeout`, `simkl.max_retries`  
-- **Global baseline**: `SIMKL_DATE_FROM` (ISO 8601, e.g. `2020-01-01T00:00:00Z`)  
-- **Per‑feature baselines**: `SIMKL_WATCHLIST_DATE_FROM`, `SIMKL_RATINGS_DATE_FROM`, `SIMKL_HISTORY_DATE_FROM`, or even more granular keys such as `SIMKL_WATCHLIST:movies_DATE_FROM` if you expose them in your environment (see “Watermarks & date_from” below).
-- **Watchlist shadow tuning**:  
-  - `CW_SIMKL_SHADOW_TTL` (seconds, default `300`) - reuse cached list if activities unchanged and cache is fresh  
-  - `CW_SIMKL_WATCHLIST_CLEAR=1` - clear watchlist shadow on next run  
-  - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|all|true|1`) - force “present” fetch path (debug/diagnostics)
+- `simkl.api_key` (alias: `simkl.client_id`)
+- `simkl.access_token`
+- `simkl.date_from` (baseline ISO timestamp used when no watermark exists)
+- `simkl.timeout` (default ~15s)
+- `simkl.max_retries` (default 3)
 
-## Rate‑Limit Hygiene (Important)
-- SIMKL is a **conservatively‑provisioned** API. **Schedule runs at most every 12 hours**; once a day is ideal.
-- The module surfaces **`Retry-After`** when available from health probes; honor it in your scheduler.
-- Activities gating (see below) and watermarks help minimize calls, but **scheduling cadence is still your responsibility**.
+### Environment overrides (optional)
+- `SIMKL_DATE_FROM` (global baseline)
+- `SIMKL_WATCHLIST_DATE_FROM`
+- `SIMKL_RATINGS_DATE_FROM`
+- `SIMKL_HISTORY_DATE_FROM`
 
-## Delta Sync Model: `date_from` + Watermarks
-SIMKL supports (or requires) **delta windows** via the `date_from` query parameter. This module keeps a JSON **watermark store** at:
+
+## Delta syncing: `date_from` and watermarks
+
+CrossWatch maintains per-feature **watermarks** (timestamps) so it can ask SIMKL only for changes.
+
+Watermarks are stored under:
 
 ```
-/config/.cw_state/simkl.watermarks.json
+/config/.cw_state/
 ```
-Each feature (and sometimes per‑bucket) has its own watermark key, for example:
-- `watchlist`, `watchlist:movies`, `watchlist:shows`
-- `ratings:movies`, `ratings:shows``
-- `history:movies`, `history:shows`
 
-### How the module chooses `date_from`
-1. **Watermark** (most recent successful timestamp)
-2. **Env per‑feature** (e.g. `SIMKL_RATINGS_DATE_FROM`)
-3. **Env global** (`SIMKL_DATE_FROM`)
-4. **Config** (`simkl.date_from`)
-5. **Hard default** (`1970-01-01T00:00:00Z`) - this is only used if there are issues and one-time. 
+…and are **scoped per sync-pair** (filenames get a suffix automatically). Example:
 
-The selected value is normalized to ISO‑Z (`YYYY-MM-DDTHH:MM:SSZ`). Watermarks **only move forward**.
+- `simkl.watermarks.<pair>.json`
 
-### Activities Gate
-Before building an index, the provider calls **`/sync/activities`** and compares the latest “changed at” timestamps to the saved watermarks. If nothing moved forward, the run **short‑circuits** (no network listing calls), keeping API usage minimal.
+### How `date_from` is chosen
 
-## Per‑Feature Behavior
+For each feature, CrossWatch uses the first valid value in this order:
 
-### 1) Watchlist
-- **Read endpoints:**  
-  - `/sync/all-items/{bucket}/plantowatch` with `extended=full|ids_only`  
-- **Buckets:** `movies`, `shows`, _there is currently no Anime support included._
-- **Delta:** Uses `date_from` from watermarks to incrementally fetch *additions*.  
-  - If activities report **removals**, the provider rebuilds the bucket using `ids_only` (cheap) and updates the watermark.
-- **Shadow cache:** `/config/.cw_state/simkl.watchlist.shadow.json` keeps the last merged snapshot. If activities are unchanged and cache is fresh (<= TTL), it’s reused without calling the API.  
-- **Write endpoints:**  
-  - Add: `/sync/add-to-list`  
-  - Remove: `/sync/history/remove`
-- **Unresolved stash:** `/config/.cw_state/simkl.watchlist.unresolved.json` to avoid hammering problematic items.
-- **IDs sent:** Uses best available among `simkl`, `imdb`, `tmdb`, `tvdb` (episodes also provide `show_ids` when necessary).
+1. Stored watermark for that feature
+2. `SIMKL_<FEATURE>_DATE_FROM` (env)
+3. `SIMKL_DATE_FROM` (env)
+4. `simkl.date_from` (config)
+5. Hard fallback: `1970-01-01T00:00:00Z`
+
+Watermarks only move forward.
+
+### Activities gate
+
+Before doing “real” index calls, CrossWatch calls:
+
+- `POST /sync/activities`
+
+If the relevant timestamps didn’t change since the last watermark, CrossWatch will reuse local shadow state and skip extra API calls.
+
+---
+
+## Per-feature behavior
+
+### 1) Watchlist (PTW)
+
+**Buckets:** `movies`, `shows`, `anime`
+
+**Read:**
+- `GET /sync/all-items/{bucket}/plantowatch`
+  - Uses `date_from=<watermark>` for incremental updates
+  - Uses `extended=ids_only` for cheap “present list” rebuilds
+  - Anime uses `extended=full_anime_seasons` when needed
+
+**Remove detection:**
+- If SIMKL activities indicate removals from PTW, CrossWatch rebuilds that bucket using `ids_only` to stay accurate.
+
+**Write:**
+- Add: `POST /sync/add-to-list` (to=`plantowatch`)
+- Remove: `POST /sync/history/remove`
+
+**Caching / shadow:**
+- Shadow file (per pair): `simkl.watchlist.shadow.<pair>.json`
+- TTL: `CW_SIMKL_SHADOW_TTL` (seconds, default `300`)
+- Debug flags:
+  - `CW_SIMKL_WATCHLIST_CLEAR=1` (clears watchlist shadow next run)
+  - `CW_SIMKL_FORCE_PRESENT=movies|shows|anime|all` (forces a “present” reconcile path)
+  - `CW_SIMKL_ENRICH_LIMIT` (default `6`) to fill missing titles/years via `/search/id`
+
+> Note: SIMKL’s watchlist write API uses `movies` + `shows` payloads.  
+> CrossWatch will still read **anime** from the SIMKL anime bucket and keep it in your Watchlist index.
+
+---
 
 ### 2) Ratings
-- **Read endpoints:** `/sync/ratings/{movies|shows}?date_from=...`
-- **Activities gate:** If latest rated timestamps haven’t advanced beyond the watermarks, the run is a no‑op.
-- **Write endpoints:**  
-  - Add/Update: `/sync/ratings` (1–10 scale; `0` means “remove”)  
-  - Remove: `/sync/ratings/remove`
-- **Write‑through shadow:** `/config/.cw_state/simkl.ratings.shadow.json` keeps locally written ratings so your next read reflects them even before SIMKL’s deltas catch up.
-- **Unresolved stash:** `/config/.cw_state/simkl_ratings.unresolved.json`
-- **IDs:** `simkl`, `imdb`, `tmdb`, `tvdb`.
 
-### 3) History
-- **Read endpoints:**  
-  - `/sync/all-items/movies?date_from=...&extended=full`  
-  - `/sync/all-items/episodes?date_from=...&extended=full&episode_watched_at=yes`
-- **Activities gate:** Compares last watched/completed timestamps for movies/shows to per‑bucket watermarks; if unchanged → no‑op.
-- **Write endpoints:**  
-  - Add (scrobble): `/sync/history`  
-  - Remove (unscrobble): `/sync/history/remove`
-- **Unresolved stash:** `/config/.cw_state/simkl_history.unresolved.json`
+**Read (delta):**
+- `POST /sync/ratings/{movies|shows|anime}/1,2,3,4,5,6,7,8,9,10?date_from=<iso>`
 
-## Health Checks
-- A single **core probe** is used: `POST /sync/activities`. It exercises authentication and availability in one call and surfaces any **Retry‑After** and basic rate headers so your scheduler can back off if needed.
-## Matching & Normalization
-- The module builds an internal **minimal** record with title/year/type and an `ids` map.  
-- For episodes, `show_ids` are propagated so that writes are fully qualified.  
-- Canonical keys are stable across features, enabling safe merging and shadow reconciliation.
+CrossWatch normalizes items and stores:
+- `rating` (1–10)
+- `rated_at` timestamp (when available)
+- `type`: `movie`, `show`, or `anime`
 
-## Scheduling & Best Practices
-- **Run at most twice per day** (every 12h). Prefer **once daily**.  
-- Avoid back‑to‑back runs; rely on the **activities gate** for no‑op detection.  
-- Keep the shadow TTL at the default unless you have a strong reason to reduce it.
+**Write:**
+- Add/Update: `POST /sync/ratings`
+- Remove: `POST /sync/ratings/remove`
 
-## State & Files
+> SIMKL’s rating write API accepts `movies` and `shows` payloads.  
+> CrossWatch includes **anime ratings when reading from SIMKL**. Writing anime ratings back depends on how the source provider represents anime (some sources treat anime as “show”).
 
-All state files live under `/config/.cw_state`:
-- `simkl.watermarks.json` - per‑feature `date_from` watermarks
-- `simkl.watchlist.shadow.json` - latest watchlist snapshot (+ timestamp)
-- `simkl.ratings.shadow.json` - write‑through cache for ratings
-- `simkl.watchlist.unresolved.json`, `simkl_ratings.unresolved.json`, `simkl_history.unresolved.json` - unresolved queues
+**Caching / shadow:**
+- Shadow file (per pair): `simkl.ratings.shadow.<pair>.json`
+- Unresolved file: `simkl_ratings.unresolved.<pair>.json`
 
-These files are safe to keep across runs and help the module minimize calls and retries.
+---
+
+### 3) History (watched)
+
+History includes:
+- **Watched movies**
+- **Watched episodes** (TV + Anime)
+
+**Read (delta):**
+- `GET /sync/all-items/movies?extended=full&episode_watched_at=yes&date_from=<iso>`
+- `GET /sync/all-items/shows?extended=full&episode_watched_at=yes&include_all_episodes=yes&date_from=<iso>`
+- `GET /sync/all-items/anime?extended=full_anime_seasons&episode_watched_at=yes&include_all_episodes=yes&date_from=<iso>`
+
+CrossWatch produces per-watch “events” internally (episode/movie + watched timestamp).
+
+**Write:**
+- Add (mark watched): `POST /sync/history`
+- Remove (unwatch): `POST /sync/history/remove`
+
+Anime handling:
+- When CrossWatch detects an anime-like item (type `anime` or anime IDs present), it adds `use_tvdb_anime_seasons=true` to help SIMKL map season numbering correctly.
+
+**Caching / shadow:**
+- Shadow file (per pair): `simkl.history.shadow.<pair>.json`
+- Unresolved file: `simkl_history.unresolved.<pair>.json`
+- Show mapping cache (helps episode writes when IDs are incomplete): `simkl.show.map.<pair>.json`
+
+---
+
+## Health checks
+
+SIMKL health is probed with a single call:
+
+- `POST /sync/activities`
+
+This checks authentication + service availability and helps CrossWatch decide when it can skip work.
+
+---
+
+## State files (per sync-pair)
+
+All state lives in `/config/.cw_state/` and filenames include an automatic pair scope suffix:
+
+- `simkl.watermarks.<pair>.json`
+- `simkl.watchlist.shadow.<pair>.json`
+- `simkl.watchlist.unresolved.<pair>.json`
+- `simkl.ratings.shadow.<pair>.json`
+- `simkl_ratings.unresolved.<pair>.json`
+- `simkl.history.shadow.<pair>.json`
+- `simkl_history.unresolved.<pair>.json`
+- `simkl.show.map.<pair>.json`
+
+These are safe to keep. Deleting them forces CrossWatch to rebuild state and typically causes more SIMKL API calls on the next run.
