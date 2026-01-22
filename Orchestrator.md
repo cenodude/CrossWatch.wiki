@@ -66,7 +66,7 @@ These live under `runtime` in `config.json`.
   Example: SIMKL supports larger payloads, so you can do:
   - `SIMKL: 500` while keeping the global default at `100`.
 
-  Tip: add more providers the same way:
+  You can add more providers the same way, but its untested. Normally the global default of 100 is safe.
   ```json
   "apply_chunk_size_by_provider": {
     "SIMKL": 500,
