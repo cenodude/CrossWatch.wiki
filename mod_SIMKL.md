@@ -1,5 +1,3 @@
-# SIMKL (CrossWatch Provider)
-
 CrossWatch integrates with **SIMKL** to sync three things:
 
 - **Watchlist** (SIMKL *Plan To Watch* / **PTW**)
@@ -32,9 +30,9 @@ CrossWatch uses standard JSON headers plus SIMKL auth:
 ## Capabilities
 
 - **Features:** Watchlist, Ratings, History
-- **Anime support:** Yes — Watchlist, Ratings (read), and History include anime.
+- **Anime support:** Yes - Watchlist, Ratings (read), and History include anime.
 - **Auth:** Requires both **API Key (Client ID)** and an **Access Token**.
-- **Delta sync:** Uses SIMKL **activities** + `date_from` watermarks to avoid full downloads.
+- **Delta sync:** Uses SIMKL **activities** and `date_from` watermarks to avoid full downloads.
 - **ID matching:** Works best with external IDs (`simkl`, `imdb`, `tmdb`, `tvdb`).  
   For anime, CrossWatch also accepts anime IDs (like `mal`, `anilist`, `kitsu`, `anidb`) when available.
 
@@ -92,8 +90,6 @@ Before doing “real” index calls, CrossWatch calls:
 
 If the relevant timestamps didn’t change since the last watermark, CrossWatch will reuse local shadow state and skip extra API calls.
 
----
-
 ## Per-feature behavior
 
 ### 1) Watchlist (PTW)
@@ -124,8 +120,6 @@ If the relevant timestamps didn’t change since the last watermark, CrossWatch 
 > Note: SIMKL’s watchlist write API uses `movies` + `shows` payloads.  
 > CrossWatch will still read **anime** from the SIMKL anime bucket and keep it in your Watchlist index.
 
----
-
 ### 2) Ratings
 
 **Read (delta):**
@@ -147,8 +141,6 @@ CrossWatch normalizes items and stores:
 - Shadow file (per pair): `simkl.ratings.shadow.<pair>.json`
 - Unresolved file: `simkl_ratings.unresolved.<pair>.json`
 
----
-
 ### 3) History (watched)
 
 History includes:
@@ -157,8 +149,10 @@ History includes:
 
 **Read (delta):**
 - `GET /sync/all-items/movies?extended=full&episode_watched_at=yes&date_from=<iso>`
-- `GET /sync/all-items/shows?extended=full&episode_watched_at=yes&include_all_episodes=yes&date_from=<iso>`
-- `GET /sync/all-items/anime?extended=full_anime_seasons&episode_watched_at=yes&include_all_episodes=yes&date_from=<iso>`
+- `GET /sync/all-items/shows?extended=full&episode_watched_at=yes&&date_from=<iso>`
+- `GET /sync/all-items/anime?extended=full_anime_seasons&episode_watched_at=yes&date_from=<iso>`
+
+_Note: special attributes are hidden._
 
 CrossWatch produces per-watch “events” internally (episode/movie + watched timestamp).
 
@@ -174,17 +168,13 @@ Anime handling:
 - Unresolved file: `simkl_history.unresolved.<pair>.json`
 - Show mapping cache (helps episode writes when IDs are incomplete): `simkl.show.map.<pair>.json`
 
----
-
 ## Health checks
 
 SIMKL health is probed with a single call:
 
 - `POST /sync/activities`
 
-This checks authentication + service availability and helps CrossWatch decide when it can skip work.
-
----
+This checks authentication and service availability and helps CrossWatch decide when it can skip work.
 
 ## State files (per sync-pair)
 
