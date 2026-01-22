@@ -21,9 +21,9 @@ You can configure SIMKL either through your app config or environment variables.
 - **Global baseline**: `SIMKL_DATE_FROM` (ISO 8601, e.g. `2020-01-01T00:00:00Z`)  
 - **Per‑feature baselines**: `SIMKL_WATCHLIST_DATE_FROM`, `SIMKL_RATINGS_DATE_FROM`, `SIMKL_HISTORY_DATE_FROM`, or even more granular keys such as `SIMKL_WATCHLIST:movies_DATE_FROM` if you expose them in your environment (see “Watermarks & date_from” below).
 - **Watchlist shadow tuning**:  
-  - `CW_SIMKL_SHADOW_TTL` (seconds, default `300`) — reuse cached list if activities unchanged and cache is fresh  
-  - `CW_SIMKL_WATCHLIST_CLEAR=1` — clear watchlist shadow on next run  
-  - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|all|true|1`) — force “present” fetch path (debug/diagnostics)
+  - `CW_SIMKL_SHADOW_TTL` (seconds, default `300`) - reuse cached list if activities unchanged and cache is fresh  
+  - `CW_SIMKL_WATCHLIST_CLEAR=1` - clear watchlist shadow on next run  
+  - `CW_SIMKL_FORCE_PRESENT` (`movies|shows|all|true|1`) - force “present” fetch path (debug/diagnostics)
 
 ## Rate‑Limit Hygiene (Important)
 - SIMKL is a **conservatively‑provisioned** API. **Schedule runs at most every 12 hours**; once a day is ideal.
