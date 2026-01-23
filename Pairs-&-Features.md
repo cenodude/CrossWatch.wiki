@@ -33,8 +33,6 @@ Core safety and behavior toggles applied to the current pair.
 
 > Blackbox is a **quarantine/staging area** for uncertain changes (e.g., unresolved IDs or rapid changes). It reduces flapping and gives providers time to converge before promoting changes.
 
----
-
 ### Watchlist
 Basic enablement and behavior for “plan-to-watch” items.
 
@@ -49,8 +47,6 @@ Basic enablement and behavior for “plan-to-watch” items.
 - **Name** – For playlist/collection mode, set the name (default “Watchlist”).
 
 > Tip: Prefer **Favorites** or **Collections**
-
----
 
 ### Ratings
 Control rating synchronization and scope.
@@ -72,8 +68,6 @@ Control rating synchronization and scope.
 **Heads-up for some providers**
 - On certain services, rating a **movie** can also mark it **completed** and surface it in “recently watched” or “my list”. Prefer narrow windows when backfilling large libraries.
 
----
-
 ### History
 Add-only synchronization of plays.
 
@@ -85,13 +79,5 @@ Add-only synchronization of plays.
 
 > Deletions are deliberately disabled to avoid accidental loss of history.
 
-
----
-
 ### When a section is disabled
 All dependent controls are visually disabled to prevent accidental edits.
-
-## UI troubleshooting
-- **Turned Debug to Full but logs are quiet** to Some flags apply on the next run or after a service restart.
-- **Pair modal doesn’t save** to Check your connection to the service and try again.
-- **Errors after saving** to Review your server URL/user/library scope and try a small dry-run first.
