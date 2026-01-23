@@ -1,9 +1,9 @@
-The Orchestrator is the brain of the operation. It reads your settings, asks each provider what you have, computes what needs to change, and applies those changes safely (without melting your APIs).
+The Orchestrator is the brain of the operation. It reads your settings, asks each provider what you have, computes what needs to change, and applies those changes safely. The orchestrator is provider-neutral: it coordinates sync logic without hard-coding behavior for any specific service.
 
 ## Responsibilities
 - Load and validate configuration (pairs, features, runtime flags).
-- Build **sync pairs** (such as Plex to Jellyfin) with feature scopes (watchlist, history, ratings)
-- Query provider modules for **present snapshots** (what exists right now).
+- Build **sync pairs** with feature scopes (watchlist, history, ratings)
+- Query provider modules/adapters for **present snapshots** (what exists right now).
 - Compute a **plan** (adds/removes per side) by diffing normalized items.
 - **Apply** the plan in chunks with retries and safety checks.
 - Emit **insights** and logs (changes, failures, durations, API hits).
