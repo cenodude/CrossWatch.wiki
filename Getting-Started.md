@@ -24,7 +24,7 @@ Open the UI:
 **http://localhost:8787**
 
 > [!WARNING]
-> **Security:** CrossWatch has **no built-in authentication**.  
+> **Security:**
 > Do not expose port **8787** to the public internet. Use LAN only, a VPN, or a reverse proxy with auth and HTTPS.
 
 ### Docker Compose (cleaner)
