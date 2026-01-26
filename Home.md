@@ -1,4 +1,4 @@
-# CrossWatch Wiki moved ✅
+# Wiki moved
 
 The CrossWatch documentation is now hosted here:
 
